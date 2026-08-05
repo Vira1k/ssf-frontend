@@ -1,3 +1,8 @@
+// ======================================
+// SSF API CONFIGURATION
+// ======================================
+
+
 const API_BASE_URL =
 
 (
@@ -7,8 +12,10 @@ const API_BASE_URL =
 
 ?
 
+// Local Development Backend
 "http://localhost:5000/api"
 
 :
 
+// Production Render Backend
 "https://ssf-backend-afpj.onrender.com/api";
