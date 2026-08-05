@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | SSF</title>
+
+    <link rel="stylesheet" href="../css/profile.css">
+
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="profile-header">
+
+        <div>
+
+            <h1>Profile</h1>
+
+            <p>Slum Swaraj Foundation</p>
+
+        </div>
+
+        <button
+            class="back-btn"
+            onclick="history.back()">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back
+
+        </button>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="profile-container">
+
+
+        <!-- ================= PROFILE CARD ================= -->
+
+        <section class="profile-card">
+
+            <div class="profile-photo-wrapper">
+
+                <img
+                    id="profilePhoto"
+                    src=""
+                    alt="Profile Photo">
+
+                <div
+                    id="profileInitial"
+                    class="profile-initial">
+
+                    U
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-main-info">
+
+                <h2 id="profileName">
+                    Loading...
+                </h2>
+
+                <span
+                    id="profileRole"
+                    class="role-badge">
+
+                    -
+
+                </span>
+
+                <span
+                    id="profileStatus"
+                    class="status-badge">
+
+                    -
+
+                </span>
+
+                <p id="profileCollege">
+                    -
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PERSONAL INFORMATION ================= -->
+
+        <section class="details-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Personal Information</h2>
+
+                    <p>
+                        Account and contact details
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="editProfileBtn"
+                    class="edit-btn"
+                    type="button">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Edit Profile
+
+                </button>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+
+                    <span>Full Name</span>
+
+                    <strong id="fullName">-</strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Mobile Number</span>
+
+                    <strong id="mobile">-</strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Email</span>
+
+                    <strong id="email">-</strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Gender</span>
+
+                    <strong id="gender">-</strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Role</span>
+
+                    <strong id="role">-</strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Account Status</span>
+
+                    <strong id="accountStatus">-</strong>
+
+                </div>
+
+
+                <div
+                    id="collegeDetail"
+                    class="detail-item">
+
+                    <span>College</span>
+
+                    <strong id="college">-</strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>Member Since</span>
+
+                    <strong id="memberSince">-</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ================= ADMIN VOLUNTEER BUTTON ================= -->
+
+<section
+id="adminVolunteerSection"
+class="details-card"
+style="display:none;">
+
+
+<div class="section-heading">
+
+    <div>
+
+        <h2>
+            Volunteer Management
+        </h2>
+
+        <p>
+            View all volunteer profiles
+        </p>
+
+    </div>
+
+
+    <button
+    id="viewVolunteersBtn"
+    class="edit-btn"
+    type="button">
+
+        <i class="fa-solid fa-users"></i>
+
+        View All Volunteers
+
+    </button>
+
+
+</div>
+
+
+</section>
+
+
+        <!-- ================= TEACHING ASSIGNMENT ================= -->
+
+        <section
+            id="assignmentSection"
+            class="details-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Teaching Assignment</h2>
+
+                    <p>
+                        Current camp, group and teaching schedule
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="assignmentList"
+                class="assignment-list">
+
+                <div class="empty-assignment">
+
+                    Loading assignments...
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= EDIT PROFILE MODAL ================= -->
+
+    <div
+        id="editProfileModal"
+        class="modal">
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+                <h2>Edit Profile</h2>
+
+                <button
+                    id="closeProfileModal"
+                    class="close-btn"
+                    type="button">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="editFullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editFullName"
+                        placeholder="Enter full name">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="editEmail">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="editEmail"
+                        placeholder="Enter email">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="editGender">
+                        Gender
+                    </label>
+
+                    <select id="editGender">
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option value="MALE">
+                            Male
+                        </option>
+
+                        <option value="FEMALE">
+                            Female
+                        </option>
+
+                        <option value="OTHER">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    id="editCollegeGroup"
+                    class="form-group">
+
+                    <label for="editCollege">
+                        College
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editCollege"
+                        placeholder="Enter college">
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="editProfilePhoto">
+                        Profile Photo URL
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editProfilePhoto"
+                        placeholder="Enter image URL">
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    id="saveProfileBtn"
+                    class="save-btn"
+                    type="button">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Changes
+
+                </button>
+
+
+                <button
+                    id="cancelProfileBtn"
+                    class="cancel-btn"
+                    type="button">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+<script src="../js/config.js"></script>
+    <script src="../js/profile.js"></script>
+
+</body>
+
+</html>

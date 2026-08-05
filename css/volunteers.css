@@ -1,0 +1,611 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #333;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+
+    background: #1e3a8a;
+
+    color: white;
+
+    padding: 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+header h1 {
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+}
+
+header a {
+
+    text-decoration: none;
+
+    background: #2563eb;
+
+    color: white;
+
+    padding: 12px 22px;
+
+    border-radius: 8px;
+
+    transition: .3s;
+
+}
+
+header a:hover {
+
+    background: #1d4ed8;
+
+}
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.summary-cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px;
+
+    padding: 25px;
+
+}
+
+.card {
+
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+
+    text-align: center;
+
+}
+
+.card h3 {
+
+    color: #666;
+
+    font-size: 16px;
+
+    margin-bottom: 10px;
+
+    font-weight: 600;
+
+}
+
+.card h2 {
+
+    color: #1e3a8a;
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+}
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.top-bar {
+
+    padding: 25px;
+
+}
+
+#searchVolunteer {
+
+    width: 100%;
+
+    padding: 14px 18px;
+
+    font-size: 16px;
+
+    border-radius: 8px;
+
+    border: 1px solid #ddd;
+
+    outline: none;
+
+}
+
+#searchVolunteer:focus {
+
+    border-color: #2563eb;
+
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+section {
+
+    padding: 0 25px 30px;
+
+}
+
+.table-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: white;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+
+}
+
+table {
+
+    width: 100%;
+
+    min-width: 900px;
+
+    border-collapse: collapse;
+
+}
+
+thead {
+
+    background: #1e3a8a;
+
+    color: white;
+
+}
+
+th {
+
+    padding: 16px;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+}
+
+td {
+
+    padding: 16px;
+
+    border-bottom: 1px solid #eee;
+
+    white-space: nowrap;
+
+}
+
+tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+
+    border: none;
+
+    padding: 8px 15px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    color: white;
+
+    margin: 2px;
+
+    transition: .3s;
+
+}
+
+.approve {
+
+    background: #16a34a;
+
+}
+
+.approve:hover {
+
+    background: #15803d;
+
+}
+
+.reject {
+
+    background: #dc2626;
+
+}
+
+.reject:hover {
+
+    background: #b91c1c;
+
+}
+
+.delete {
+
+    background: #374151;
+
+}
+
+.delete:hover {
+
+    background: #1f2937;
+
+}
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.status {
+
+    display: inline-block;
+
+    padding: 6px 14px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: white;
+
+}
+
+.status.pending {
+
+    background: #f59e0b;
+
+}
+
+.status.active {
+
+    background: #16a34a;
+
+}
+
+.status.inactive {
+
+    background: #dc2626;
+
+}
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:768px){
+
+    header{
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+    header h1{
+
+        font-size: 28px;
+
+    }
+
+    header a{
+
+        width: 100%;
+
+        text-align: center;
+
+    }
+
+    .top-bar{
+
+        padding: 15px;
+
+    }
+    .summary-cards{
+
+    padding:15px;
+
+}
+
+    section{
+
+        padding: 0 15px 20px;
+
+    }
+
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media(min-width:769px) and (max-width:1024px){
+
+    header{
+
+        padding:20px 30px;
+
+    }
+
+    .top-bar{
+
+        padding:25px 30px;
+
+    }
+
+    section{
+
+        padding:0 30px 30px;
+
+    }
+
+}
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media(min-width:1200px){
+
+    body{
+
+        max-width:1600px;
+
+        margin:auto;
+
+    }
+
+}
+/* ======================================
+   VIEW PROFILE BUTTON
+====================================== */
+
+.view-profile {
+
+    background: #166534;
+
+    color: white;
+
+    border: none;
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    margin-bottom: 8px;
+
+    transition: 0.3s;
+
+}
+
+
+.view-profile:hover {
+
+    background: #14532d;
+
+    transform: translateY(-2px);
+
+}
+
+
+
+/* ======================================
+   ACTION BUTTONS ALIGNMENT
+====================================== */
+
+td:last-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    align-items: flex-start;
+
+}
+
+
+
+/* ======================================
+   APPROVE BUTTON
+====================================== */
+
+.approve {
+
+    background: #16a34a;
+
+    color: white;
+
+    border: none;
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.approve:hover {
+
+    background: #15803d;
+
+}
+
+
+
+
+/* ======================================
+   REJECT BUTTON
+====================================== */
+
+.reject {
+
+    background: #dc2626;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 14px;
+
+    border-radius:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+
+
+.reject:hover {
+
+    background:#b91c1c;
+
+}
+
+
+
+
+/* ======================================
+   TABLE STATUS BADGES
+====================================== */
+
+.status {
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    display:inline-block;
+
+}
+
+
+
+.status.approved {
+
+    background:#dcfce7;
+
+    color:#166534;
+
+}
+
+
+
+.status.pending {
+
+    background:#fef3c7;
+
+    color:#92400e;
+
+}
+
+
+
+.status.rejected {
+
+    background:#fee2e2;
+
+    color:#991b1b;
+
+}
+
+
+
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media(max-width:768px){
+
+
+    .table-container {
+
+        overflow-x:auto;
+
+    }
+
+
+    td:last-child {
+
+        min-width:150px;
+
+    }
+
+
+    .view-profile,
+    .approve,
+    .reject {
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+
+}

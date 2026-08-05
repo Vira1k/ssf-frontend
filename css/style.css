@@ -1,0 +1,112 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f7fb;
+    color:#1e293b;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+input,
+button{
+    font-family:'Poppins',sans-serif;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+}
+/* ==========================================
+   GLOBAL RESPONSIVE FOUNDATION
+========================================== */
+
+html{
+
+    font-size:16px;
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    width:100%;
+
+    overflow-x:hidden;
+
+}
+
+*{
+
+    max-width:100%;
+
+}
+
+/* Main Container */
+
+.container{
+
+    width:min(1400px,95%);
+
+    margin:auto;
+
+}
+
+/* Sections */
+
+section{
+
+    width:100%;
+
+}
+
+/* Images */
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+/* Buttons */
+
+button{
+
+    transition:.3s;
+
+}
+
+/* Links */
+
+a{
+
+    text-decoration:none;
+
+}
+.report-card{
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    margin-top:40px;
+
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Create Announcement | SSF</title>
+
+
+<link rel="icon" type="image/png" href="../assets/logo.png">
+
+
+<link rel="stylesheet" href="../css/add-announcement.css">
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="page">
+
+
+
+    <!-- BACK BUTTON -->
+
+    <button 
+    class="back-btn"
+    onclick="history.back()">
+
+        ← Back
+
+    </button>
+
+
+
+
+
+    <!-- SSF HEADER -->
+
+    <div class="brand">
+
+
+        <img 
+        src="../assets/logo.png"
+        alt="SSF Logo">
+
+
+
+        <div>
+
+
+            <h1>
+                Slum Swaraj Foundation
+            </h1>
+
+
+            <p>
+                Empowering Education Through Volunteers
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- CARD -->
+
+
+    <div class="announcement-card">
+
+
+
+        <div class="card-header">
+
+
+            <span>
+                📢
+            </span>
+
+
+            <h2>
+                Create Announcement
+            </h2>
+
+
+        </div>
+
+
+
+
+
+
+
+
+        <form id="announcementForm">
+
+
+
+
+
+
+
+            <!-- TITLE -->
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Announcement Title
+                </label>
+
+
+
+                <input
+
+                type="text"
+
+                id="title"
+
+                placeholder="Enter announcement title"
+
+                required>
+
+
+            </div>
+
+
+
+
+
+
+
+
+            <!-- MESSAGE -->
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Announcement Message
+                </label>
+
+
+
+                <textarea
+
+                id="message"
+
+                rows="6"
+
+                placeholder="Write announcement message"
+
+                required></textarea>
+
+
+            </div>
+
+
+
+
+
+
+
+
+
+            <!-- TARGET -->
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Send Announcement To
+                </label>
+
+
+
+
+                <select id="targetType">
+
+
+                    <option value="ALL">
+
+                        All Volunteers
+
+                    </option>
+
+
+
+
+                    <option value="MAHAGUN">
+
+                        Mahagun Camp
+
+                    </option>
+
+
+
+
+
+                    <option value="GOLFLINK">
+
+                        Golflink Camp
+
+                    </option>
+
+
+
+
+
+                    <option value="BOTH">
+
+                        Both Camps
+
+                    </option>
+
+
+
+                </select>
+
+
+            </div>
+
+
+
+
+
+
+
+
+
+            <!-- PREVIEW -->
+
+
+            <div class="preview-box">
+
+
+                <h3>
+                    Preview
+                </h3>
+
+
+                <p id="previewTitle">
+                    Title will appear here
+                </p>
+
+
+                <p id="previewMessage">
+                    Message will appear here
+                </p>
+
+
+                <span id="previewTarget">
+                    Target: All Volunteers
+                </span>
+
+
+            </div>
+
+
+
+
+
+
+
+
+
+            <!-- BUTTON -->
+
+
+            <button
+
+            type="submit"
+
+            id="submitBtn">
+
+
+                📢 Send Announcement
+
+
+            </button>
+
+
+
+
+
+
+        </form>
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+<script src="../js/config.js"></script>
+
+<script src="../js/add-announcement.js"></script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Volunteer Attendance | SSF</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/tables.css">
+    <link rel="stylesheet" href="../css/volunteer-attendance.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="dashboard-header">
+
+        <div class="header-left">
+
+            <h2>Volunteer Attendance</h2>
+
+            <p>
+                View daily volunteer attendance
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="secondary-btn"
+            onclick="window.location.href='../admin-dashboard.html'"
+        >
+            ← Dashboard
+        </button>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="dashboard-container">
+
+
+        <!-- ================= FILTERS ================= -->
+
+        <section class="filter-card">
+
+            <h2>Attendance Filter</h2>
+
+            <div class="filter-grid">
+
+                <!-- Date -->
+
+                <div class="form-group">
+
+                    <label for="attendanceDate">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="attendanceDate"
+                    >
+
+                </div>
+
+
+                <!-- Camp -->
+
+                <div class="form-group">
+
+                    <label for="campId">
+                        Camp
+                    </label>
+
+                    <select id="campId">
+
+                        <option value="">
+                            All Camps
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Group -->
+
+                <div class="form-group">
+
+                    <label for="groupId">
+                        Group
+                    </label>
+
+                    <select id="groupId">
+
+                        <option value="">
+                            All Groups
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Button -->
+
+                <div class="form-group filter-button-group">
+
+                    <button
+                        type="button"
+                        id="loadAttendanceBtn"
+                        class="primary-btn"
+                    >
+                        View Attendance
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>Scheduled</h3>
+
+                <h2 id="totalVolunteers">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Present</h3>
+
+                <h2 id="presentVolunteers">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Absent</h3>
+
+                <h2 id="absentVolunteers">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Attendance</h3>
+
+                <h2 id="attendancePercentage">
+                    0%
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REPORT ================= -->
+
+        <section class="attendance-report">
+
+            <div class="report-header">
+
+                <div>
+
+                    <h2>
+                        Attendance Report
+                    </h2>
+
+                    <p id="reportDate">
+                        Select a date to view attendance
+                    </p>
+
+                </div>
+
+
+                <input
+                    type="text"
+                    id="searchVolunteer"
+                    placeholder="Search volunteer..."
+                >
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Volunteer</th>
+
+                            <th>Camp</th>
+
+                            <th>Group</th>
+
+                            <th>Subject</th>
+
+                            <th>Time</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="attendanceTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                style="text-align:center;"
+                            >
+                                Select a date to view attendance.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+<script src="../js/config.js"></script>
+    <script src="../js/volunteer-attendance.js"></script>
+
+</body>
+
+</html>

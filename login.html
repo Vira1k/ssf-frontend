@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Slum Swaraj Foundation</title>
+
+   <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/login.css">
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <a href="index.html" class="back-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back
+
+            </a>
+
+            <img
+                src="assets/logo.png"
+                class="logo"
+                alt="SSF Logo">
+
+            <h1>
+
+                Slum Swaraj Foundation
+
+            </h1>
+
+            <p class="subtitle">
+
+                Teaching Management System
+
+            </p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label>
+
+                        Mobile Number
+
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="mobile"
+                            maxlength="10"
+                            placeholder="Enter Mobile Number"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Password
+
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter Password"
+                            required>
+
+                        <i
+                            class="fa-solid fa-eye eye-icon"
+                            id="togglePassword">
+
+                        </i>
+
+                    </div>
+
+                </div>
+
+                 
+
+                <button
+                    type="submit"
+                    class="login-btn">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <div class="divider">
+
+                <span>
+
+                    OR
+
+                </span>
+
+            </div>
+
+            <div class="bottom-text">
+
+                Don't have an account?
+
+                <a href="register.html">
+
+                    Register Here
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+  <script src="js/auth.js"></script>
+<script src="js/config.js"></script>
+<script src="js/login.js"></script>
+</body>
+
+</html>

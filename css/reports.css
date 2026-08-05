@@ -1,0 +1,1536 @@
+/* =========================================================
+   REPORTS PAGE CSS
+   Slum Swaraj Foundation
+========================================================= */
+
+/* ================= ROOT VARIABLES ================= */
+*,
+*::before,
+*::after{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+:root{
+
+    --primary:#2E7D32;
+    --primary-dark:#1B5E20;
+    --primary-light:#43A047;
+
+    --secondary:#1976D2;
+
+    --success:#2E7D32;
+    --warning:#F9A825;
+    --danger:#D32F2F;
+
+    --white:#ffffff;
+
+    --bg:#F5F7FA;
+
+    --card:#ffffff;
+
+    --text:#1F2937;
+
+    --text-light:#6B7280;
+
+    --border:#E5E7EB;
+
+    --shadow:0 10px 25px rgba(0,0,0,.08);
+
+    --radius:18px;
+
+    --transition:.3s ease;
+
+}
+
+/* ================= PAGE ================= */
+
+body{
+
+    margin:0;
+
+    padding:0;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:"Poppins",sans-serif;
+
+}
+
+/* ================= LINKS ================= */
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+/* ================= BUTTON ================= */
+
+button{
+
+    font-family:inherit;
+
+}
+
+/* ================= SECTION ================= */
+
+section{
+
+    margin-bottom:30px;
+
+}
+
+/* ================= HEADINGS ================= */
+
+h1,h2,h3,h4{
+
+    margin:0;
+
+}
+
+p{
+
+    margin:0;
+
+    color:var(--text-light);
+
+}
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.reports-hero{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:50px;
+
+    padding:45px;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary-dark),
+        var(--primary),
+        var(--primary-light)
+    );
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.12);
+
+    color:#fff;
+
+}
+
+/* Decorative Circles */
+
+.reports-hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:280px;
+
+    height:280px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    top:-120px;
+
+    right:-100px;
+
+}
+
+.reports-hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.05);
+
+    bottom:-70px;
+
+    left:-60px;
+
+}
+
+/* Left Side */
+
+.hero-left{
+
+    position:relative;
+
+    z-index:2;
+
+    flex:1;
+
+}
+
+/* Badge */
+
+.hero-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    margin-bottom:20px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(10px);
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+/* Heading */
+
+.hero-left h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+    color:#fff;
+
+}
+
+/* Description */
+
+.hero-left p{
+
+    max-width:650px;
+
+    line-height:1.8;
+
+    color:rgba(255,255,255,.92);
+
+    font-size:17px;
+
+}
+
+/* Right Side */
+
+.hero-right{
+
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+/* =========================================================
+   HERO STATISTICS
+========================================================= */
+
+.hero-stats{
+
+    display:flex;
+
+    gap:20px;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+/* Individual Card */
+
+.hero-stat{
+
+    min-width:150px;
+
+    padding:22px 20px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:var(--transition);
+
+    cursor:default;
+
+}
+
+/* Hover */
+
+.hero-stat:hover{
+
+    transform:translateY(-6px);
+
+    background:rgba(255,255,255,.22);
+
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+
+}
+
+/* Number */
+
+.hero-stat h2{
+
+    font-size:36px;
+
+    font-weight:700;
+
+    color:#fff;
+
+    margin-bottom:8px;
+
+}
+
+/* Label */
+
+.hero-stat span{
+
+    display:block;
+
+    font-size:14px;
+
+    color:rgba(255,255,255,.9);
+
+    letter-spacing:.5px;
+
+}
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:24px;
+
+    margin:35px 0;
+
+}
+
+.cards .card{
+
+    position:relative;
+
+    background:var(--card);
+
+    border-radius:20px;
+
+    padding:28px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+    border-top:5px solid var(--primary);
+
+}
+
+.cards .card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+
+}
+
+/* Top Icon */
+
+.cards .card i{
+
+    width:60px;
+
+    height:60px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:16px;
+
+    font-size:26px;
+
+    margin-bottom:18px;
+
+    color:#fff;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+}
+
+/* Title */
+
+.cards .card h3{
+
+    font-size:16px;
+
+    color:var(--text-light);
+
+    margin-bottom:12px;
+
+    font-weight:600;
+
+}
+
+/* Value */
+
+.cards .card h1{
+
+    font-size:36px;
+
+    font-weight:700;
+
+    color:var(--primary-dark);
+
+    margin-bottom:8px;
+
+}
+
+/* Small Description */
+
+.cards .card p{
+
+    font-size:14px;
+
+    color:var(--text-light);
+
+}
+/* =========================================================
+   CARD COLORS
+========================================================= */
+
+/* Card 1 */
+
+.cards .card:nth-child(1){
+
+    border-top-color:#2E7D32;
+
+}
+
+.cards .card:nth-child(1) i{
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+
+}
+
+/* Card 2 */
+
+.cards .card:nth-child(2){
+
+    border-top-color:#1976D2;
+
+}
+
+.cards .card:nth-child(2) i{
+
+    background:linear-gradient(135deg,#1976D2,#42A5F5);
+
+}
+
+/* Card 3 */
+
+.cards .card:nth-child(3){
+
+    border-top-color:#F9A825;
+
+}
+
+.cards .card:nth-child(3) i{
+
+    background:linear-gradient(135deg,#F9A825,#FDD835);
+
+}
+
+/* Card 4 */
+
+.cards .card:nth-child(4){
+
+    border-top-color:#8E24AA;
+
+}
+
+.cards .card:nth-child(4) i{
+
+    background:linear-gradient(135deg,#8E24AA,#BA68C8);
+
+}
+/* =========================================================
+   FILTER SECTION
+========================================================= */
+
+.filter-section{
+
+    background:var(--card);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.filter-header{
+
+    margin-bottom:25px;
+
+}
+
+.filter-header h2{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--primary-dark);
+
+    font-size:24px;
+
+    margin-bottom:8px;
+
+}
+
+.filter-header p{
+
+    color:var(--text-light);
+
+    font-size:15px;
+
+}
+
+.filter-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+    gap:18px;
+
+    align-items:center;
+
+}
+/* =========================================================
+   FILTER BOX
+========================================================= */
+
+.filter-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    background:#F9FAFB;
+
+    border:2px solid var(--border);
+
+    border-radius:14px;
+
+    padding:0 16px;
+
+    height:56px;
+
+    transition:var(--transition);
+
+}
+
+.filter-box:hover{
+
+    border-color:var(--primary);
+
+}
+
+.filter-box:focus-within{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 4px rgba(46,125,50,.15);
+
+}
+
+.filter-box i{
+
+    color:var(--primary);
+
+    font-size:17px;
+
+    width:20px;
+
+    text-align:center;
+
+}
+
+.filter-box input,
+
+.filter-box select{
+
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    font-size:15px;
+
+    color:var(--text);
+
+    font-family:inherit;
+
+}
+/* =========================================================
+   FILTER BUTTONS
+========================================================= */
+
+.filter-container .btn{
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+}
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.btn-primary:hover{
+
+    background:var(--primary-dark);
+
+    transform:translateY(-3px);
+
+}
+
+.btn-secondary{
+
+    background:#ECEFF1;
+
+    color:var(--text);
+
+}
+
+.btn-secondary:hover{
+
+    background:#CFD8DC;
+
+    transform:translateY(-3px);
+
+}
+/* =========================================================
+   REPORTS TABLE
+========================================================= */
+
+.reports-table-section{
+
+    background:var(--card);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+
+    border:1px solid var(--border);
+
+}
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+.table-header {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+
+.table-header > div {
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:5px;
+
+}
+
+
+@media(max-width:700px){
+
+    .table-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:15px;
+
+    }
+
+}
+
+.table-header h2{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--primary-dark);
+
+    font-size:24px;
+
+}
+
+.table-header span{
+
+    background:#E8F5E9;
+
+    color:var(--primary-dark);
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+}
+/* =========================================================
+   TABLE CONTAINER
+========================================================= */
+
+.table-responsive{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    scrollbar-width:thin;
+
+    scrollbar-color:var(--primary) #E5E7EB;
+
+}
+
+.table-responsive::-webkit-scrollbar{
+
+    height:8px;
+
+}
+
+.table-responsive::-webkit-scrollbar-track{
+
+    background:#E5E7EB;
+
+    border-radius:20px;
+
+}
+
+.table-responsive::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary-dark);
+
+}
+/* =========================================================
+   TABLE
+========================================================= */
+.reports-table{
+
+    width:100%;
+
+    min-width:950px;
+
+    border-collapse:separate;
+
+    border-spacing:0;
+
+    table-layout:auto;
+
+}
+
+.reports-table thead{
+
+    background:var(--primary-dark);
+
+    color:#fff;
+
+}
+.reports-table th{
+
+    padding:18px;
+
+    text-align:left;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:10;
+
+    white-space:nowrap;
+
+    letter-spacing:.3px;
+
+    user-select:none;
+
+}
+.reports-table td{
+
+    padding:18px;
+
+    border-bottom:1px solid var(--border);
+
+    font-size:15px;
+
+    color:var(--text);
+
+    vertical-align:middle;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    max-width:220px;
+
+    transition:background .3s,color .3s;
+
+}
+/* =========================================================
+   TABLE ROWS
+========================================================= */
+.reports-table tbody tr{
+
+    transition:background-color .3s ease,
+               transform .2s ease,
+               box-shadow .3s ease;
+
+}
+
+.reports-table tbody tr:nth-child(even){
+
+    background:#FAFAFA;
+
+}
+
+.reports-table tbody tr:hover{
+
+    background:#F1F8E9;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 22px rgba(0,0,0,.10);
+
+    cursor:pointer;
+
+}
+/* =========================================================
+   VOLUNTEER INFO
+========================================================= */
+
+.volunteer-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.volunteer-info img{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+.volunteer-name{
+
+    font-weight:600;
+
+}
+
+.volunteer-phone{
+
+    font-size:13px;
+
+    color:var(--text-light);
+
+}
+/* =========================================================
+   ATTENDANCE BADGE
+========================================================= */
+
+.attendance-badge{
+
+    display:inline-block;
+
+    padding:6px 14px;
+
+    border-radius:50px;
+
+    background:#E3F2FD;
+
+    color:#1565C0;
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+/* =========================================================
+   STATUS BADGES
+========================================================= */
+.status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:6px;
+
+    min-width:95px;
+
+    padding:8px 16px;
+
+    border-radius:50px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+
+}
+
+.status.submitted{
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+}
+
+.status.pending{
+
+    background:#FFF8E1;
+
+    color:#F9A825;
+
+}
+
+.status.rejected{
+
+    background:#FFEBEE;
+
+    color:#D32F2F;
+
+}
+/* =========================================================
+   ACTION BUTTON
+========================================================= */
+
+.view-btn:active{
+
+    transform:scale(.96);
+
+}
+
+.btn:active{
+
+    transform:scale(.98);
+
+}
+.view-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:10px 18px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+    white-space:nowrap;
+
+}
+.view-btn:hover{
+
+    background:var(--primary-dark);
+
+    transform:translateY(-2px);
+
+}
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.pagination{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:30px;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+.pagination-info{
+
+    color:var(--text-light);
+
+    font-size:15px;
+
+}
+
+.pagination-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.pagination-buttons button{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#F3F4F6;
+
+    color:var(--text);
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+    font-weight:600;
+
+}
+
+.pagination-buttons button:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 16px rgba(46,125,50,.25);
+
+}
+
+.pagination-buttons button.active{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state{
+
+    text-align:center;
+
+    padding:70px 20px;
+
+}
+
+.empty-state i{
+
+    font-size:70px;
+
+    color:#D1D5DB;
+
+    margin-bottom:20px;
+
+}
+
+.empty-state h3{
+
+    color:var(--text);
+
+    margin-bottom:10px;
+
+}
+
+.empty-state p{
+
+    color:var(--text-light);
+
+    max-width:450px;
+
+    margin:auto;
+
+}
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:60px;
+
+}
+
+.spinner{
+
+    width:55px;
+
+    height:55px;
+
+    border:6px solid #E5E7EB;
+
+    border-top:6px solid var(--primary);
+
+    border-radius:50%;
+
+    animation:spin .8s linear infinite;
+
+}
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+.cards .card,
+.filter-section,
+.reports-table-section,
+.reports-hero{
+
+    animation:fadeIn .5s ease both;
+
+}
+.reports-table tr:last-child td{
+
+    border-bottom:none;
+
+}
+.reports-table td:first-child,
+.reports-table th:first-child{
+
+    padding-left:24px;
+
+}
+
+.reports-table td:last-child,
+.reports-table th:last-child{
+
+    padding-right:24px;
+
+}
+.filter-box input::placeholder{
+
+    color:#9CA3AF;
+
+}
+.hero-stat{
+
+    overflow:hidden;
+
+}
+.cards .card{
+
+    cursor:default;
+
+}
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+::selection{
+
+    background:#2E7D32;
+
+    color:#fff;
+
+}
+/* ================= VIEW REPORT MODAL ================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:9999;
+
+}
+
+.modal.active{
+
+    display:flex;
+
+}
+
+.modal-content{
+
+    width:100%;
+
+    max-width:700px;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+    animation:modalPop .25s ease;
+
+}
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 25px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.modal-header h2{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:24px;
+
+}
+
+.close-btn{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.2);
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+.close-btn:hover{
+
+    background:#fff;
+
+    color:var(--primary);
+
+}
+
+.modal-body{
+
+    padding:25px;
+
+    display:grid;
+
+    gap:18px;
+
+}
+
+.detail-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    padding:14px 18px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    background:#F9FAFB;
+
+}
+
+.detail-item strong{
+
+    color:var(--primary);
+
+    min-width:170px;
+
+}
+
+.detail-item span{
+
+    flex:1;
+
+    text-align:right;
+
+    color:var(--text);
+
+    word-break:break-word;
+
+}
+
+@keyframes modalPop{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+/* =====================================
+   DOWNLOAD PDF BUTTON
+===================================== */
+
+#downloadReportsBtn {
+
+    background: #166534;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 22px;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+#downloadReportsBtn:hover {
+
+    background:#14532d;
+
+}

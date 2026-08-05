@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Group Management | SSF</title>
+
+    <link rel="icon" href="../assets/favicon.png">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/groups.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="page-header">
+
+        <div class="header-left">
+
+            <img src="../assets/logo.png" alt="SSF Logo" class="logo">
+
+            <div>
+                <h2>Slum Swaraj Foundation</h2>
+                <p>Teaching Management System</p>
+            </div>
+
+        </div>
+
+        <button id="dashboardBtn" class="btn-secondary">
+            ← Dashboard
+        </button>
+
+    </header>
+
+    <main class="group-page">
+
+        <!-- ========================= -->
+        <!-- Group Form -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <h2>Group Management</h2>
+
+            <input type="hidden" id="groupId">
+
+            <div class="form-grid">
+
+                <!-- Camp -->
+
+                <div class="form-group">
+
+                    <label>
+                        Camp <span class="required">*</span>
+                    </label>
+
+                    <select id="campId">
+                        <option value="">Select Camp</option>
+                        <option value="3">Mahagun</option>
+                        <option value="4">Golflink</option>
+                    </select>
+
+                </div>
+
+                <!-- Group Name -->
+
+                <div class="form-group">
+
+                    <label>
+                        Group Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="groupName"
+                        placeholder="Example : A">
+
+                </div>
+
+                <!-- Description -->
+
+                <div class="form-group full-width">
+
+                    <label>Description</label>
+
+                    <textarea
+                        id="description"
+                        rows="3"
+                        placeholder="Write Description"></textarea>
+
+                </div>
+
+                <!-- Active -->
+
+                <div class="form-group checkbox-group">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="isActive"
+                            checked>
+
+                        Active Group
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <button
+                    id="saveBtn"
+                    class="btn-primary">
+
+                    Save Group
+
+                </button>
+
+                <button
+                    id="resetBtn"
+                    class="btn-danger"
+                    type="button">
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- Groups Table -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <div class="table-header">
+
+                <h2>All Groups</h2>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search Group / Camp">
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Camp</th>
+                            <th>Group</th>
+                            <th>Volunteer</th>
+                            <th>Teaching</th>
+                            <th>Students</th>
+                            <th>Status</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="groupTableBody">
+
+                        <tr>
+
+                            <td colspan="8" style="text-align:center;">
+                                Loading Groups...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+ <script src="../js/config.js"></script>
+    <script src="../js/groups.js"></script>
+
+</body>
+
+</html>

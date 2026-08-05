@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Student Attendance Report | SSF</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/tables.css">
+    <link rel="stylesheet" href="../css/student-attendance-report.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="dashboard-header">
+
+        <div class="header-left">
+
+            <h2>Student Attendance</h2>
+
+            <p>
+                View student attendance reports
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="secondary-btn"
+            onclick="window.location.href='../admin-dashboard.html'"
+        >
+            ← Dashboard
+        </button>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="dashboard-container">
+
+
+        <!-- ================= FILTER ================= -->
+
+        <section class="filter-card">
+
+            <h2>Attendance Filter</h2>
+
+            <div class="filter-grid">
+
+
+                <!-- CAMP -->
+
+                <div class="form-group">
+
+                    <label for="campId">
+                        Camp
+                    </label>
+
+                    <select id="campId">
+
+                        <option value="">
+                            Select Camp
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- GROUP -->
+
+                <div class="form-group">
+
+                    <label for="groupId">
+                        Group
+                    </label>
+
+                    <select id="groupId">
+
+                        <option value="">
+                            Select Group
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label for="attendanceDate">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="attendanceDate"
+                    >
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <div class="form-group filter-button-group">
+
+                    <button
+                        type="button"
+                        id="viewAttendanceBtn"
+                        class="primary-btn"
+                    >
+                        View Attendance
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>Total Students</h3>
+
+                <h2 id="totalStudents">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Present</h3>
+
+                <h2 id="presentStudents">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Absent</h3>
+
+                <h2 id="absentStudents">
+                    0
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Attendance</h3>
+
+                <h2 id="attendancePercentage">
+                    0%
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REPORT ================= -->
+
+        <section class="attendance-report">
+
+            <div class="report-header">
+
+                <div>
+
+                    <h2>
+                        Student Attendance Report
+                    </h2>
+
+                    <p id="reportInfo">
+                        Select camp, group and date
+                    </p>
+
+                </div>
+
+
+                <input
+                    type="text"
+                    id="searchStudent"
+                    placeholder="Search student..."
+                >
+
+            </div>
+
+
+            <!-- ================= TABLE ================= -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Student Code</th>
+
+                            <th>Student Name</th>
+
+                            <th>Status</th>
+
+                            <th>Homework</th>
+
+                            <th>Remarks</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="attendanceTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                style="text-align:center;"
+                            >
+                                Select a group and date to view attendance.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= SCRIPT ================= -->
+<script src="../js/config.js"></script>
+    <script src="../js/student-attendance-report.js"></script>
+
+</body>
+
+</html>

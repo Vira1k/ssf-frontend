@@ -1,0 +1,81 @@
+/* ==========================================
+   REPORT TABLE
+========================================== */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 30px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+
+}
+
+thead {
+
+    background: #198754;
+
+    color: white;
+
+}
+
+thead th {
+
+    padding: 16px;
+
+    font-size: 15px;
+
+    text-align: center;
+
+}
+
+tbody td {
+
+    padding: 15px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 14px;
+
+}
+
+tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+h2 {
+
+    text-align: center;
+
+    color: #198754;
+
+    margin-bottom: 20px;
+
+}
+
+@media (max-width:768px){
+
+    table{
+
+        display:block;
+
+        overflow-x:auto;
+
+        white-space:nowrap;
+
+    }
+
+}

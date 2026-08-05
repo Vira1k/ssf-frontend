@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>SSF | My Teaching Reports</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tables.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/volunteer-report.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>Slum Swaraj Foundation</h1>
+
+            <p>Teaching Management System</p>
+
+        </div>
+
+        <div class="admin-info">
+
+            <h2 id="volunteerName">
+
+                Volunteer
+
+            </h2>
+
+            <button id="logoutBtn">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="reports-hero">
+
+        <div class="hero-left">
+
+            <span class="hero-badge">
+
+                <i class="fa-solid fa-user"></i>
+
+                Volunteer Dashboard
+
+            </span>
+
+            <h1>
+
+                My Teaching Reports
+
+            </h1>
+
+            <p>
+
+                View all your submitted teaching reports,
+                attendance and teaching history.
+
+            </p>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="hero-stats">
+
+                <div class="hero-stat">
+
+                    <h2 id="heroTotalReports">
+
+                        0
+
+                    </h2>
+
+                    <span>
+
+                        Total Reports
+
+                    </span>
+
+                </div>
+
+                <div class="hero-stat">
+
+                    <h2 id="heroThisMonth">
+
+                        0
+
+                    </h2>
+
+                    <span>
+
+                        This Month
+
+                    </span>
+
+                </div>
+
+                <div class="hero-stat">
+
+                    <h2 id="heroSubjects">
+
+                        0
+
+                    </h2>
+
+                    <span>
+
+                        Subjects
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ================= SUMMARY CARDS ================= -->
+
+<section class="cards">
+
+    <div class="card">
+
+        <h3>
+
+            Total Reports
+
+        </h3>
+
+        <h1 id="totalReports">
+
+            0
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            This Month
+
+        </h3>
+
+        <h1 id="monthlyReports">
+
+            0
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Total Subjects
+
+        </h3>
+
+        <h1 id="totalSubjects">
+
+            0
+
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <h3>
+
+            Last Report
+
+        </h3>
+
+        <h1 id="lastReportDate">
+
+            --
+
+        </h1>
+
+    </div>
+
+</section>
+<!-- ================= SEARCH & FILTER ================= -->
+
+<section class="filter-section">
+
+    <div class="filter-header">
+
+        <h2>
+
+            <i class="fa-solid fa-filter"></i>
+
+            Search My Reports
+
+        </h2>
+
+        <p>
+
+            Search and filter your submitted teaching reports.
+
+        </p>
+
+    </div>
+
+    <div class="filter-container">
+
+        <div class="filter-box">
+
+            <i class="fa-solid fa-book"></i>
+
+            <select id="subjectFilter">
+
+                <option value="">All Subjects</option>
+
+                <option value="ENGLISH">English</option>
+
+                <option value="HINDI">Hindi</option>
+
+                <option value="MATHS">Maths</option>
+
+                <option value="SCIENCE">Science</option>
+
+                <option value="GK">GK</option>
+
+                <option value="COMPUTER">Computer</option>
+
+                <option value="ART">Art</option>
+
+                <option value="ACTIVITY">Activity</option>
+
+                <option value="MORAL_EDUCATION">Moral Education</option>
+
+                <option value="OTHER">Other</option>
+
+            </select>
+
+        </div>
+
+        <div class="filter-box">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <input
+                type="date"
+                id="dateFilter">
+
+        </div>
+
+        <button
+            id="searchBtn"
+            class="btn btn-primary">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Search
+
+        </button>
+
+        <button
+            id="resetBtn"
+            class="btn btn-secondary">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Reset
+
+        </button>
+
+    </div>
+
+</section>
+<!-- ================= MY REPORTS TABLE ================= -->
+
+<section class="reports-table-section">
+
+    <div class="table-header">
+
+        <h2>
+
+            <i class="fa-solid fa-file-lines"></i>
+
+            My Reports
+
+        </h2>
+
+        <span id="reportCount">
+
+            0 Reports
+
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="reports-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+
+                    <th>Camp</th>
+
+                    <th>Group</th>
+
+                    <th>Subject</th>
+
+                    <th>Topic Covered</th>
+
+                    <th>Homework</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="reportsTableBody">
+
+                <!-- Reports will load here -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+<!-- ================= VIEW REPORT MODAL ================= -->
+
+<div id="reportModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                My Teaching Report
+
+            </h2>
+
+            <button id="closeModal" class="close-btn">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="detail-item">
+
+                <strong>Date</strong>
+
+                <span id="modalDate"></span>
+
+            </div>
+
+            <div class="detail-item">
+
+                <strong>Camp</strong>
+
+                <span id="modalCamp"></span>
+
+            </div>
+
+            <div class="detail-item">
+
+                <strong>Group</strong>
+
+                <span id="modalGroup"></span>
+
+            </div>
+
+            <div class="detail-item">
+
+                <strong>Subject</strong>
+
+                <span id="modalSubject"></span>
+
+            </div>
+
+            <div class="detail-item">
+
+                <strong>Topic Covered</strong>
+
+                <span id="modalTopic"></span>
+
+            </div>
+
+            <div class="detail-item">
+
+                <strong>Homework</strong>
+
+                <span id="modalHomework"></span>
+
+            </div>
+
+            <div class="detail-item">
+
+                <strong>Next Class Plan</strong>
+
+                <span id="modalNextPlan"></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/volunteer-report.js"></script>
+
+</body>
+
+</html>

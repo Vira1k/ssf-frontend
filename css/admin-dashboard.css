@@ -1,0 +1,962 @@
+/* =========================================
+   RESET
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef2ff;
+    color:#1f2937;
+    min-height:100vh;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header{
+
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+
+    color:#fff;
+
+    padding:20px 35px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+
+}
+
+
+.header h1{
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+.header p{
+
+    margin-top:5px;
+
+    opacity:.9;
+
+    font-size:15px;
+
+}
+
+.admin-info{
+
+    text-align:right;
+
+}
+
+#logoutBtn{
+
+    margin-top:10px;
+
+    padding:10px 20px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#ef4444;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+#logoutBtn:hover{
+
+    background:#dc2626;
+
+}
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.dashboard-title{
+
+    padding:30px 40px 20px;
+
+}
+
+.dashboard-title h2{
+
+    font-size:36px;
+
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    padding:0 40px 40px;
+
+}
+
+.card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    text-align:center;
+
+    border-left:6px solid #2563eb;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 35px rgba(37,99,235,.18);
+
+}
+
+.card h3{
+
+    color:#6b7280;
+
+    margin-bottom:18px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+.card h1{
+
+    color:#1e3a8a;
+
+    font-size:48px;
+
+}
+
+/* =========================================
+   TABLE SECTION
+========================================= */
+
+.table-section{
+
+    margin:0 40px 40px;
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.table-section h2{
+
+    margin-bottom:20px;
+
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table-container{
+
+    width:100%;
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+
+    min-width:900px;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#1e3a8a;
+
+    color:#fff;
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+td{
+
+    padding:15px;
+
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button{
+
+    border:none;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    color:#fff;
+
+    transition:.3s;
+
+}
+
+.approve{
+
+    background:#16a34a;
+
+}
+
+.approve:hover{
+
+    background:#15803d;
+
+}
+
+.reject{
+
+    background:#dc2626;
+
+}
+
+.reject:hover{
+
+    background:#b91c1c;
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:768px){
+
+    .header{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .admin-info{
+
+        text-align:center;
+
+    }
+
+    .dashboard-title{
+
+        padding:20px;
+
+    }
+
+    .dashboard-title h2{
+
+        font-size:28px;
+
+    }
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+        padding:20px;
+
+    }
+
+    .table-section{
+
+        margin:20px;
+
+        padding:20px;
+
+    }
+
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media(min-width:769px) and (max-width:1024px){
+
+    .cards{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}/* ======================================
+   QUICK ACTIONS
+====================================== */
+
+.quick-card{
+
+    cursor:pointer;
+
+    transition:.3s ease;
+
+    border-radius:14px;
+
+    color:white;
+
+    min-height:140px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.quick-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.18);
+
+}
+/* ==========================================
+   QUICK ACTIONS
+========================================== */
+
+.quick-actions{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:20px;
+
+    margin-top:20px;
+
+}
+
+.quick-card{
+
+    position:relative;
+
+    background:#fff;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:18px;
+
+    padding:24px;
+
+    cursor:pointer;
+
+    transition:all .35s ease;
+
+    overflow:hidden;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+
+}
+.quick-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:18px;
+
+    border:2px solid transparent;
+
+    transition:.35s ease;
+
+    pointer-events:none;
+
+}
+
+.quick-card:hover::before{
+
+    border-color:#111827;
+
+}
+
+.quick-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+0 10px 25px rgba(0,0,0,.08),
+0 20px 50px rgba(0,0,0,.08);
+    border-color:#cbd5e1;
+
+}
+
+.card-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:28px;
+
+}
+
+.card-icon{
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:16px;
+
+    background:#f8fafc;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+    color:#111827;
+
+    transition:.35s;
+
+}
+
+.quick-card:hover .card-icon{
+
+    transform:scale(1.08) rotate(-5deg);
+
+    background:#111827;
+
+    color:#fff;
+
+}
+
+.card-arrow{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#6b7280;
+
+    transition:.35s;
+
+}
+
+.quick-card:hover .card-arrow{
+
+    transform:translateX(10px);
+
+    color:#111827;
+
+}
+
+.card-arrow i{
+
+    transition:.35s;
+
+}
+
+.quick-card:hover .card-arrow i{
+
+    transform:translateX(3px);
+
+}
+.card-body h3{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#111827;
+
+    margin-bottom:8px;
+
+}
+
+.card-body p{
+
+    color:#6b7280;
+
+    line-height:1.6;
+
+    font-size:15px;
+
+}
+
+@media(max-width:768px){
+
+    .quick-actions{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+/* =========================================
+   WHATSAPP TEACHING REMINDER
+========================================= */
+
+
+.whatsapp-reminder-section {
+
+    width:90%;
+
+    margin:35px auto;
+
+    padding:35px;
+
+    background:#ffffff;
+
+    border-radius:24px;
+
+    border:1px solid #e5e7eb;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.08);
+
+}
+
+
+
+.whatsapp-reminder-section h2 {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:28px;
+
+    color:#0f172a;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.whatsapp-reminder-section h2 i {
+
+    color:#16a34a;
+
+}
+
+
+
+.whatsapp-reminder-section p {
+
+    color:#64748b;
+
+    font-size:16px;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.whatsapp-buttons {
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.whatsapp-camp-btn {
+
+
+    min-width:260px;
+
+    padding:16px 25px;
+
+
+    border:none;
+
+
+    border-radius:14px;
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #16a34a,
+        #22c55e
+    );
+
+
+    color:white;
+
+
+    font-size:17px;
+
+
+    font-weight:700;
+
+
+    cursor:pointer;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    gap:10px;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+.whatsapp-camp-btn:hover {
+
+
+    transform:translateY(-4px);
+
+
+    box-shadow:
+
+    0 10px 25px rgba(22,163,74,.35);
+
+
+}
+
+
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+
+.whatsapp-reminder-section{
+
+    width:92%;
+
+    padding:22px;
+
+}
+
+
+
+.whatsapp-reminder-section h2{
+
+    font-size:22px;
+
+}
+
+
+
+.whatsapp-buttons{
+
+    flex-direction:column;
+
+}
+
+
+
+.whatsapp-camp-btn{
+
+    width:100%;
+
+}
+
+
+
+}
+<!-- ================= WHATSAPP REMINDER ================= -->
+
+<section class="whatsapp-reminder-section">
+
+    <h2>
+        <i class="fa-brands fa-whatsapp"></i>
+        Today's Teaching Reminder
+    </h2>
+
+
+    <p>
+        Send today's schedule reminder to volunteers by camp.
+    </p>
+
+
+
+    <div class="whatsapp-buttons">
+
+
+        <button 
+            id="golflinkReminderBtn"
+            class="whatsapp-camp-btn">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            Golflink Reminder
+
+        </button>
+
+
+
+
+
+        <button 
+            id="mahagunReminderBtn"
+            class="whatsapp-camp-btn">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            Mahagun Reminder
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+<!-- ================= REMINDER CONFIRM MODAL ================= -->
+
+<div 
+    id="reminderModal"
+    class="reminder-modal">
+
+
+    <div class="reminder-box">
+
+
+        <div class="reminder-header">
+
+            <h2>
+                <i class="fa-brands fa-whatsapp"></i>
+                Send Reminder
+            </h2>
+
+        </div>
+
+
+
+
+        <div class="reminder-content">
+
+
+            <p id="reminderMessage">
+
+                Loading...
+
+            </p>
+
+
+        </div>
+
+
+
+
+
+        <div class="reminder-actions">
+
+
+            <button
+                id="cancelReminderBtn"
+                class="cancel-reminder">
+
+
+                Cancel
+
+
+            </button>
+
+
+
+
+
+            <button
+                id="confirmReminderBtn"
+                class="confirm-reminder">
+
+
+                Send Reminder
+
+
+            </button>
+
+
+        </div>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+<!-- ================= QUICK ACTIONS ================= -->
+
+
+<section class="table-section">
+
+    <h2>
+        Quick Actions
+    </h2>
+
+
+    <div class="cards quick-actions">
+
+
+
+        <!-- ================= STUDENTS ================= -->
+
+
+        <div class="card quick-card"
+            onclick="window.location.href='pages/students.html'">
+
+
+            <div class="card-top">
+
+
+                <div class="card-icon">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                </div>
+
+
+
+                <div class="card-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </div>
+
+
+            </div>
+
+
+
+
+
+            <div class="card-body">
+
+
+                <h3>
+                    Students
+                </h3>
+
+
+                <p>
+                    Add & Manage Students
+                </p>
+
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</section>

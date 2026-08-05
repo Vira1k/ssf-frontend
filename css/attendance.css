@@ -1,0 +1,71 @@
+.attendance-info{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin:20px 0;
+}
+
+.info-box{
+    background:#fff;
+    border-radius:12px;
+    padding:18px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.info-box span{
+    display:block;
+    color:#666;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.info-box h3{
+    margin:0;
+    color:#1b8f4d;
+    font-size:22px;
+}
+
+.table input[type="checkbox"]{
+    width:18px;
+    height:18px;
+    cursor:pointer;
+}
+
+#saveAttendanceBtn{
+    width:100%;
+    padding:14px;
+    font-size:16px;
+}
+/* =========================================
+   SAVE ATTENDANCE BUTTON
+========================================= */
+
+#saveAttendanceBtn {
+    width: 100%;
+    margin-top: 25px;
+
+    padding: 16px 25px;
+
+    background: #16883a;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#saveAttendanceBtn:hover {
+    background: #106b2d;
+    transform: translateY(-2px);
+}
+
+#saveAttendanceBtn:active {
+    transform: translateY(0);
+}

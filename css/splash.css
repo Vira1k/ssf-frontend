@@ -1,0 +1,45 @@
+#splash-screen{
+    position:fixed;
+    inset:0;
+    background:#ffffff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    transition:opacity .3s ease;
+}
+
+#splash-screen.hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+#splash-screen img{
+    width:120px;
+    height:120px;
+    animation:pop .5s ease;
+}
+
+#splash-screen h1{
+    margin-top:20px;
+    color:#1E8E3E;
+    font-family:Poppins,sans-serif;
+    font-size:30px;
+}
+
+#splash-screen p{
+    color:#666;
+    font-family:Poppins,sans-serif;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}

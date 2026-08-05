@@ -1,0 +1,594 @@
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+    background:#eef4ff;
+
+    color:#1f2937;
+
+    min-height:100vh;
+
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header{
+
+    background:linear-gradient(135deg,#166534,#2563eb);
+
+    color:#fff;
+
+    padding:22px 35px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.header h1{
+
+    font-size:30px;
+
+}
+
+.header p{
+
+    margin-top:5px;
+
+    opacity:.9;
+
+}
+
+#dashboardBtn{
+
+    border:none;
+
+    background:#fff;
+
+    color:#166534;
+
+    padding:12px 24px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+#dashboardBtn:hover{
+
+    background:#22c55e;
+
+    color:#fff;
+
+}
+
+/* ==========================================
+   PAGE TITLE
+========================================== */
+
+.page-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    padding:30px;
+
+}
+
+.page-title h2{
+
+    color:#166534;
+
+    font-size:32px;
+
+}
+
+#newScheduleBtn{
+
+    border:none;
+
+    background:#2563eb;
+
+    color:#fff;
+
+    padding:14px 22px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:bold;
+
+}
+
+#newScheduleBtn:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* ==========================================
+   FORM
+========================================== */
+
+.form-section{
+
+    margin:0 30px 30px;
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.form-section h2{
+
+    color:#166534;
+
+    margin-bottom:25px;
+
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:20px;
+
+}
+
+.grid div{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.grid label{
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+    color:#374151;
+
+}
+
+.grid input,
+.grid select{
+
+    padding:12px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.grid input:focus,
+.grid select:focus{
+
+    outline:none;
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 8px rgba(37,99,235,.2);
+
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.button-area{
+
+    margin-top:30px;
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+.saveBtn{
+
+    background:#16a34a;
+
+    color:#fff;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.saveBtn:hover{
+
+    background:#15803d;
+
+}
+
+.resetBtn{
+
+    background:#6b7280;
+
+    color:#fff;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.resetBtn:hover{
+
+    background:#4b5563;
+
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.table-section{
+
+    margin:0 30px 40px;
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.table-section h2{
+
+    margin-bottom:20px;
+
+    color:#166534;
+
+}
+
+.table-container{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+
+    min-width:1000px;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#2563eb;
+
+    color:#fff;
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+td{
+
+    padding:15px;
+
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.editBtn{
+
+    background:#2563eb;
+
+    color:#fff;
+
+    border:none;
+
+    padding:8px 16px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    margin-right:8px;
+
+}
+
+.deleteBtn{
+
+    background:#dc2626;
+
+    color:#fff;
+
+    border:none;
+
+    padding:8px 16px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.active{
+
+    color:#16a34a;
+
+    font-weight:bold;
+
+}
+
+.inactive{
+
+    color:#dc2626;
+
+    font-weight:bold;
+
+}
+
+/* ==========================================
+   MODAL
+========================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+}
+
+.modal-content{
+
+    background:#fff;
+
+    padding:30px;
+
+    width:90%;
+
+    max-width:420px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+}
+
+.modal-content h3{
+
+    color:#dc2626;
+
+    margin-bottom:15px;
+
+}
+
+.modal-content p{
+
+    margin-bottom:25px;
+
+}
+
+.modal-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+}
+
+.cancelBtn{
+
+    background:#6b7280;
+
+    color:#fff;
+
+    border:none;
+
+    padding:10px 22px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+.cancelBtn:hover{
+
+    background:#4b5563;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+    .header{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .page-title{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .form-section,
+    .table-section{
+
+        margin:20px;
+
+        padding:20px;
+
+    }
+
+    .grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .button-area{
+
+        flex-direction:column;
+
+    }
+
+    .saveBtn,
+    .resetBtn{
+
+        width:100%;
+
+    }
+
+}
+
+@media(min-width:769px) and (max-width:1024px){
+
+    .grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+/* =====================================
+   WhatsApp Button
+===================================== */
+
+.whatsappBtn {
+
+    background:#25D366;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    font-size:14px;
+
+}
+
+
+.whatsappBtn:hover {
+
+    background:#128C7E;
+
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Marks Management</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/admin-marks.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/responsive.css"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        📊 Marks Management
+    </h1>
+
+    <!-- ================= FILTERS ================= -->
+
+    <div class="filters">
+
+        <input
+            type="text"
+            id="studentSearch"
+            placeholder="Search Student..."
+        >
+
+        <select id="groupFilter">
+
+            <option value="">
+                All Groups
+            </option>
+
+        </select>
+
+        <input
+            type="text"
+            id="examFilter"
+            placeholder="Exam"
+        >
+
+        <select id="subjectFilter">
+
+            <option value="">
+                All Subjects
+            </option>
+
+        </select>
+
+        <button id="searchBtn">
+
+            Search
+
+        </button>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+
+    <div class="table-container">
+
+        <table id="marksTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Group</th>
+
+                    <th>Volunteer</th>
+
+                    <th>Exam</th>
+
+                    <th>Subject</th>
+
+                    <th>Marks</th>
+
+                    <th>Max</th>
+
+                    <th>%</th>
+
+                    <th>Remarks</th>
+
+                    <th>Date</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <button
+        type="button"
+        onclick="history.back()"
+    >
+
+        ← Back
+
+    </button>
+
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/admin-marks.js"></script>
+
+</body>
+</html>

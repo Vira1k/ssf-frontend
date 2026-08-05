@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SSF Marks</title>
+
+    <link rel="stylesheet"
+          href="../css/marks.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <h1>📊 Student Marks</h1>
+
+        <button onclick="history.back()">
+            ← Back
+        </button>
+
+    </header>
+
+
+    <section class="marks-form">
+
+        <div class="form-group">
+
+            <label>Exam Name</label>
+
+            <input
+                type="text"
+                id="exam"
+                placeholder="Unit Test 1">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Subject</label>
+
+            <select id="subject">
+
+                <option value="">Select Subject</option>
+
+                <option value="ENGLISH">English</option>
+                <option value="HINDI">Hindi</option>
+                <option value="MATHS">Maths</option>
+                <option value="SCIENCE">Science</option>
+                <option value="GK">GK</option>
+                <option value="COMPUTER">Computer</option>
+                <option value="ART">Art</option>
+                <option value="ACTIVITY">Activity</option>
+                <option value="MORAL_EDUCATION">Moral Education</option>
+                <option value="OTHER">Other</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Maximum Marks</label>
+
+            <input
+                type="number"
+                id="maxMarks"
+                placeholder="20">
+
+        </div>
+
+    </section>
+
+
+    <section>
+
+        <table id="marksTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Marks</th>
+
+                    <th>Remarks</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <div class="save-btn">
+
+        <button id="saveMarksBtn">
+
+            💾 Save Marks
+
+        </button>
+
+    </div>
+<script src="../js/config.js"></script>
+    <script src="../js/marks.js"></script>
+
+</body>
+
+</html>

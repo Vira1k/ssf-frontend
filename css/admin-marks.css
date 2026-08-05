@@ -1,0 +1,213 @@
+/* ===============================
+   PAGE
+=============================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:#f5f7fb;
+    padding:30px;
+
+}
+
+.container{
+
+    max-width:1400px;
+    margin:auto;
+
+}
+
+h1{
+
+    text-align:center;
+    color:#1b5e20;
+    margin-bottom:25px;
+
+}
+
+/* ===============================
+   FILTERS
+=============================== */
+
+.filters{
+
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+
+}
+
+.filters input,
+.filters select{
+
+    flex:1;
+    min-width:180px;
+
+    padding:12px;
+
+    border:1px solid #ddd;
+    border-radius:8px;
+
+}
+
+.filters button{
+
+    padding:12px 30px;
+
+    background:#1b5e20;
+    color:white;
+
+    border:none;
+    border-radius:8px;
+
+    cursor:pointer;
+    font-weight:bold;
+
+}
+
+.filters button:hover{
+
+    background:#2e7d32;
+
+}
+
+/* ===============================
+   TABLE
+=============================== */
+
+.table-container{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+
+}
+
+thead{
+
+    background:#1b5e20;
+    color:white;
+
+}
+
+th,
+td{
+
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+
+}
+
+tbody tr:hover{
+
+    background:#f2f8f2;
+
+}
+
+/* ===============================
+   ACTION BUTTONS
+=============================== */
+
+.edit-btn{
+
+    background:#1976d2;
+    color:white;
+
+    border:none;
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    margin-right:5px;
+
+}
+
+.delete-btn{
+
+    background:#d32f2f;
+    color:white;
+
+    border:none;
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}
+
+.edit-btn:hover{
+
+    background:#1565c0;
+
+}
+
+.delete-btn:hover{
+
+    background:#b71c1c;
+
+}
+
+/* ===============================
+   BACK BUTTON
+=============================== */
+
+.container>button{
+
+    margin-top:20px;
+
+    padding:12px 25px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#1976d2;
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+.container>button:hover{
+
+    background:#1565c0;
+
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+
+@media(max-width:768px){
+
+    .filters{
+
+        flex-direction:column;
+
+    }
+
+    table{
+
+        font-size:13px;
+
+    }
+
+}

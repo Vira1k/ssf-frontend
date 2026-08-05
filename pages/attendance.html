@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance | SSF Volunteer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/attendance.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page-header">
+
+        <h2>✅ Today's Attendance</h2>
+
+        <p>Mark attendance for today's class.</p>
+
+    </div>
+
+    <div class="attendance-info">
+
+        <div class="info-box">
+
+            <span>Date</span>
+
+            <h3 id="attendanceDate">--</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>Group</span>
+
+            <h3 id="groupName">Loading...</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>Present</span>
+
+            <h3 id="presentCount">0</h3>
+
+        </div>
+
+        <div class="info-box">
+
+            <span>Absent</span>
+
+            <h3 id="absentCount">0</h3>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Student Name</th>
+
+                    <th>Present</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="attendanceTableBody">
+
+                <tr>
+
+                    <td colspan="3" style="text-align:center">
+
+                        Loading students...
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <button
+            class="btn btn-primary"
+            id="saveAttendanceBtn">
+
+            Save Attendance
+
+        </button>
+
+    </div>
+
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/attendance.js"></script>
+
+</body>
+
+</html>

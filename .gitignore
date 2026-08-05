@@ -1,0 +1,6 @@
+backend/
+.vscode/
+assets/*.env
+*.exe
+*.msi
+desktop.ini

@@ -1,0 +1,783 @@
+/* ======================================================
+   SSF RESPONSIVE CSS
+   Global Responsive Styles
+====================================================== */
+
+/* ===========================
+   UNIVERSAL
+=========================== */
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    overflow-x:hidden;
+
+}
+
+img,
+video{
+
+    max-width:100%;
+
+    height:auto;
+
+    display:block;
+
+}
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    max-width:100%;
+
+}
+
+button{
+
+    cursor:pointer;
+
+}
+
+.reports-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+ 
+/* ===========================
+   LARGE DESKTOP
+=========================== */
+
+@media (min-width:1400px){
+
+    .container{
+
+        max-width:1400px;
+
+        margin:auto;
+
+    }
+
+}
+
+/* ===========================
+   LAPTOP
+=========================== */
+
+@media (max-width:1200px){
+
+    .container{
+
+        width:95%;
+
+        margin:auto;
+
+    }
+
+}
+
+/* ===========================
+   TABLET
+=========================== */
+
+@media (max-width:1024px){
+
+    /* Dashboard Cards */
+
+    .cards{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+    body{
+
+        overflow-x:hidden;
+
+    }
+
+    /* Header */
+
+    header,
+    .header{
+
+        flex-direction:column;
+
+        align-items:center;
+
+        text-align:center;
+
+        gap:15px;
+
+    }
+
+    /* Navbar */
+
+    .navbar{
+
+        padding:15px;
+
+        flex-wrap:wrap;
+
+    }
+
+    .nav-links{
+
+        display:none;
+
+    }
+
+    .menu-btn{
+
+        display:block;
+
+        font-size:30px;
+
+    }
+
+    /* Logo */
+
+    .logo{
+
+        display:flex;
+
+        align-items:center;
+
+        gap:10px;
+
+    }
+
+    .logo img{
+
+        width:55px;
+
+        height:55px;
+
+    }
+
+    .logo-text h2{
+
+        font-size:18px;
+
+    }
+
+    .logo-text p{
+
+        font-size:12px;
+
+    }
+
+    /* Hero */
+
+    .hero{
+
+        flex-direction:column;
+
+        padding:40px 20px;
+
+        gap:30px;
+
+        text-align:center;
+
+    }
+
+    .hero-left,
+    .hero-right{
+
+        width:100%;
+
+    }
+
+    .hero h1{
+
+        font-size:38px;
+
+        line-height:1.2;
+
+    }
+
+    .hero p{
+
+        font-size:16px;
+
+    }
+
+    .hero-buttons{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .hero-buttons a{
+
+        width:100%;
+
+    }
+.hero-stats{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+    /* Dashboard Cards */
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    /* Tables */
+
+   .reports-table{
+
+    min-width:850px;
+
+}
+
+    /* Sections */
+
+    section{
+
+        padding:15px;
+
+    }
+
+    /* Forms */
+
+    form{
+
+        width:100%;
+
+    }
+
+}
+
+/* ===========================
+   SMALL MOBILE
+=========================== */
+
+@media (max-width:480px){
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    h2{
+
+        font-size:22px;
+
+    }
+
+    h3{
+
+        font-size:18px;
+
+    }
+
+    p{
+
+        font-size:15px;
+
+    }
+
+   .btn{
+
+    width:100%;
+
+}
+
+}
+/* ======================================================
+   HOME PAGE RESPONSIVE
+   (index.html only)
+====================================================== */
+
+/* ---------- Tablet ---------- */
+
+@media (max-width:1024px){
+
+    .hero-container{
+
+        grid-template-columns:1fr;
+
+        text-align:center;
+
+        gap:40px;
+
+    }
+
+    .hero-content{
+
+        order:1;
+
+    }
+
+    .hero-image{
+
+        order:2;
+
+        display:flex;
+
+        justify-content:center;
+
+    }
+
+    .hero-image img{
+
+        max-width:420px;
+
+    }
+
+    .hero-buttons{
+
+        justify-content:center;
+
+        flex-wrap:wrap;
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .mission-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .feature-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .timeline{
+
+        justify-content:center;
+
+        gap:20px;
+
+    }
+
+    .arrow{
+
+        display:none;
+
+    }
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:768px){
+
+    /* Header */
+
+    .header .container{
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:center;
+
+        gap:15px;
+
+        padding:15px;
+
+    }
+
+    .logo-box{
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:center;
+
+        gap:12px;
+
+        text-align:left;
+
+    }
+
+    .logo-box img{
+
+        width:55px;
+
+        height:55px;
+
+    }
+
+    /* NEVER hide heading */
+
+    .logo-text{
+
+        display:block;
+
+    }
+
+    .logo-text h2{
+
+        font-size:22px;
+
+        line-height:1.2;
+
+    }
+
+    .logo-text p{
+
+        font-size:13px;
+
+    }
+
+    nav{
+
+        width:100%;
+
+        display:flex;
+
+        justify-content:center;
+
+        gap:12px;
+
+        flex-wrap:wrap;
+
+    }
+
+    .nav-btn{
+
+        flex:1;
+
+        min-width:140px;
+
+        text-align:center;
+
+    }
+
+    /* Hero */
+
+    .hero{
+
+        padding:50px 0;
+
+    }
+
+    .hero h1{
+
+        font-size:36px;
+
+    }
+
+    .hero p{
+
+        font-size:16px;
+
+        line-height:30px;
+
+    }
+
+    .hero-buttons{
+
+        display:flex;
+
+        justify-content:center;
+
+        flex-wrap:wrap;
+
+    }
+
+    .hero-image img{
+
+        width:90%;
+
+        max-width:330px;
+
+    }
+
+    /* Sections */
+
+    .section-title h2{
+
+        font-size:32px;
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .feature-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .mission-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* ---------- Small Mobile ---------- */
+
+@media (max-width:480px){
+
+    .container{
+
+        width:94%;
+
+    }
+
+    .logo-box{
+
+        gap:10px;
+
+    }
+
+    .logo-box img{
+
+        width:45px;
+
+        height:45px;
+
+    }
+
+    .logo-text h2{
+
+        font-size:18px;
+
+    }
+
+    .logo-text p{
+
+        font-size:11px;
+
+    }
+
+    .hero h1{
+
+        font-size:28px;
+
+    }
+
+    .hero p{
+
+        font-size:15px;
+
+        line-height:28px;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .hero-buttons .btn{
+
+        width:100%;
+
+    }
+
+    .hero-image img{
+
+        width:100%;
+
+        max-width:260px;
+
+    }
+
+    .stat-card{
+
+        padding:25px;
+
+    }
+
+    .mission-card{
+
+        padding:25px;
+
+    }
+
+    .feature-card{
+
+        padding:20px;
+
+    }
+
+    .step{
+
+        width:100%;
+
+    }
+
+    .contact-card{
+
+        padding:25px 18px;
+
+    }
+
+}
+/* ================= HERO RESPONSIVE ================= */
+
+@media (max-width:992px){
+
+    .reports-hero{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .hero-right{
+
+        width:100%;
+
+    }
+
+    .hero-stats{
+
+        width:100%;
+
+        justify-content:space-between;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+  .reports-hero .hero-left h1{
+
+    font-size:34px;
+
+}
+
+.reports-hero .hero-left p{
+
+    font-size:15px;
+
+}
+
+    .hero-stats{
+
+        flex-direction:column;
+
+    }
+
+    .hero-stat{
+
+        width:100%;
+
+    }
+
+}
+@media(max-width:768px){
+
+    .filter-section{
+
+        padding:20px;
+
+    }
+
+    .filter-container{
+
+        grid-template-columns:1fr;
+
+        gap:15px;
+
+    }
+
+    .filter-box{
+
+        height:52px;
+
+    }
+
+    .filter-container .btn{
+
+        width:100%;
+
+    }
+
+}
+/* =========================================================
+   TABLE RESPONSIVE
+========================================================= */
+
+@media(max-width:768px){
+
+    .table-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .reports-table{
+
+        min-width:800px;
+
+    }
+
+}
+@media(max-width:768px){
+
+    .pagination{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .pagination-buttons{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+
+}

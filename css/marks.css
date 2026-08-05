@@ -1,0 +1,220 @@
+/* ===========================
+   PAGE
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:#f5f7fb;
+
+    padding:30px;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.header h1{
+
+    color:#1b5e20;
+
+    font-size:32px;
+
+}
+
+.header button{
+
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#1b5e20;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+.header button:hover{
+
+    background:#2e7d32;
+
+}
+
+/* ===========================
+   FORM
+=========================== */
+
+.marks-form{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+
+    margin-bottom:25px;
+
+}
+
+.form-group{
+
+    margin-bottom:18px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+
+}
+
+thead{
+
+    background:#1b5e20;
+
+    color:white;
+
+}
+
+th,
+td{
+
+    padding:14px;
+
+    text-align:left;
+
+    border-bottom:1px solid #eee;
+
+}
+
+tbody tr:hover{
+
+    background:#f9f9f9;
+
+}
+
+td input{
+
+    width:90px;
+
+    padding:8px;
+
+    border:1px solid #ccc;
+
+    border-radius:6px;
+
+}
+
+td textarea{
+
+    width:100%;
+
+    padding:8px;
+
+    border:1px solid #ccc;
+
+    border-radius:6px;
+
+    resize:vertical;
+
+}
+
+/* ===========================
+   SAVE BUTTON
+=========================== */
+
+.save-btn{
+
+    margin-top:25px;
+
+    text-align:right;
+
+}
+
+.save-btn button{
+
+    background:#2e7d32;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 28px;
+
+    font-size:16px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+.save-btn button:hover{
+
+    background:#1b5e20;
+
+}

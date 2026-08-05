@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>
+        Volunteer Management | SSF
+    </title>
+
+
+    <link rel="stylesheet"
+          href="../css/volunteers.css">
+
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="volunteer-header">
+
+
+    <div>
+
+        <h1>
+            Volunteer Management
+        </h1>
+
+
+        <p>
+            Slum Swaraj Foundation
+        </p>
+
+    </div>
+
+
+
+    <a href="../admin-dashboard.html"
+       class="back-btn">
+
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Dashboard
+
+
+    </a>
+
+
+</header>
+
+
+
+
+
+<!-- ================= SUMMARY ================= -->
+
+
+<section class="summary-cards">
+
+
+    <div class="card">
+
+
+        <h3>
+            Total Volunteers
+        </h3>
+
+
+        <h2 id="totalVolunteers">
+            0
+        </h2>
+
+
+    </div>
+
+
+
+
+
+    <div class="card">
+
+
+        <h3>
+            Pending
+        </h3>
+
+
+        <h2 id="pendingVolunteers">
+            0
+        </h2>
+
+
+    </div>
+
+
+
+
+
+    <div class="card">
+
+
+        <h3>
+            Active
+        </h3>
+
+
+        <h2 id="activeVolunteers">
+            0
+        </h2>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+
+<!-- ================= SEARCH ================= -->
+
+
+<section class="top-bar">
+
+
+    <div class="search-box">
+
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+
+        <input
+
+            type="text"
+
+            id="searchVolunteer"
+
+            placeholder="Search by Name, Mobile, Email or College"
+
+
+        >
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+
+<!-- ================= VOLUNTEER TABLE ================= -->
+
+
+<section class="table-section">
+
+
+<div class="table-container">
+
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+    Name
+</th>
+
+
+<th>
+    Mobile
+</th>
+
+
+<th>
+    Email
+</th>
+
+
+<th>
+    College
+</th>
+
+
+<th>
+    Group
+</th>
+
+
+<th>
+    Status
+</th>
+
+
+<th>
+    Action
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+<tbody id="volunteerTable">
+
+
+<!-- Data will load here -->
+
+
+</tbody>
+
+
+
+
+
+</table>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<script src="../js/config.js"></script>
+<script src="../js/volunteers.js"></script>
+
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Teaching Report</title>
+
+    <link rel="stylesheet" href="../css/add-report.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="report-card">
+
+            <h2>📝 Add Teaching Report</h2>
+
+            <form id="reportForm">
+
+                <div class="form-group">
+
+                    <label>Subject</label>
+
+                    <select id="subject" required>
+
+    <option value="">Select Subject</option>
+
+    <option value="ENGLISH">English</option>
+
+    <option value="HINDI">Hindi</option>
+
+    <option value="MATHS">Maths</option>
+
+    <option value="SCIENCE">Science</option>
+
+    <option value="GK">General Knowledge</option>
+
+    <option value="COMPUTER">Computer</option>
+
+    <option value="ART">Art</option>
+
+    <option value="ACTIVITY">Activity</option>
+
+    <option value="MORAL_EDUCATION">Moral Education</option>
+
+    <option value="OTHER">Other</option>
+
+</select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>What was taught today?</label>
+
+                    <textarea
+                        id="whatTaught"
+                        rows="5"
+                        placeholder="Describe today's class..."
+                        required></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Homework</label>
+
+                    <textarea
+                        id="homework"
+                        rows="3"
+                        placeholder="Homework (Optional)"></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Next Class Plan</label>
+
+                    <textarea
+                        id="nextPlan"
+                        rows="3"
+                        placeholder="Plan for next class (Optional)"></textarea>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button
+                        type="button"
+                        onclick="history.back()">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                        type="submit">
+
+                        Submit Report
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+<script src="../js/config.js"></script>
+    <script src="../js/add-report.js"></script>
+
+</body>
+
+</html>

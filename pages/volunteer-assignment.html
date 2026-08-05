@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Volunteer Assignment | SSF</title>
+
+    <link rel="icon" href="../assets/favicon.png">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/tables.css">
+    <link rel="stylesheet" href="../css/volunteer-assignment.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="page-header">
+
+        <div class="header-left">
+
+            <img src="../assets/logo.png"
+                 class="logo"
+                 alt="SSF Logo">
+
+            <div>
+
+                <h2>Slum Swaraj Foundation</h2>
+                <p>Volunteer Assignment</p>
+
+            </div>
+
+        </div>
+
+        <button id="dashboardBtn" class="btn-secondary">
+            ← Dashboard
+        </button>
+
+    </header>
+
+    <main class="page-container">
+
+        <!-- Assignment Form -->
+
+        <section class="card">
+
+            <h2>Assign Volunteer</h2>
+
+            <input type="hidden" id="assignmentId">
+
+            <div class="form-grid">
+
+                <!-- Camp -->
+
+                <div class="form-group">
+
+                    <label>
+                        Camp <span class="required">*</span>
+                    </label>
+
+                    <select id="campId">
+                        <option value="">Select Camp</option>
+                    </select>
+
+                </div>
+
+                <!-- Group -->
+
+                <div class="form-group">
+
+                    <label>
+                        Group <span class="required">*</span>
+                    </label>
+
+                    <select id="groupId">
+                        <option value="">Select Group</option>
+                    </select>
+
+                </div>
+
+                <!-- Volunteer -->
+
+                <div class="form-group">
+
+                    <label>
+                        Volunteer <span class="required">*</span>
+                    </label>
+
+                    <select id="volunteerId">
+                        <option value="">Select Volunteer</option>
+                    </select>
+
+                </div>
+
+                <!-- Subject -->
+
+                <div class="form-group">
+
+                    <label>
+                        Subject <span class="required">*</span>
+                    </label>
+
+                    <select id="subject">
+
+                        <option value="">Select Subject</option>
+
+                        <option value="ENGLISH">English</option>
+                        <option value="HINDI">Hindi</option>
+                        <option value="MATHS">Maths</option>
+                        <option value="SCIENCE">Science</option>
+                        <option value="GK">General Knowledge</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Teaching Day -->
+
+                <div class="form-group">
+
+                    <label>
+                        Teaching Day <span class="required">*</span>
+                    </label>
+
+                    <select id="teachingDay">
+
+                        <option value="">Select Day</option>
+
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Time -->
+
+                <div class="form-group">
+
+                    <label>
+                        Teaching Time <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="time"
+                        id="teachingTime">
+
+                </div>
+
+                <!-- Active -->
+
+                <div class="form-group checkbox-group">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="isActive"
+                            checked>
+
+                        Active Assignment
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <button
+                    id="saveBtn"
+                    class="btn-primary">
+
+                    Assign Volunteer
+
+                </button>
+
+                <button
+                    id="resetBtn"
+                    class="btn-danger"
+                    type="button">
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Assignment Table -->
+
+        <section class="card">
+
+            <div class="table-header">
+
+                <h2>Volunteer Assignments</h2>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search Assignment">
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Camp</th>
+                            <th>Group</th>
+                            <th>Volunteer</th>
+                            <th>Subject</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="assignmentTableBody">
+
+                        <tr>
+
+                            <td colspan="9" style="text-align:center;">
+                                Loading Assignments...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+<script src="../js/config.js"></script>
+    <script src="../js/volunteer-assignment.js"></script>
+
+</body>
+
+</html>
