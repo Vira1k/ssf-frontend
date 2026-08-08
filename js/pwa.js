@@ -30,8 +30,8 @@ if ("serviceWorker" in navigator) {
 
                 const registration =
                 await navigator.serviceWorker.register(
-                    "/service-worker.js"
-                );
+    "./service-worker.js"
+);
 
 
                 console.log(

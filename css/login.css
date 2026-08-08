@@ -3,7 +3,10 @@
 =================================== */
 
 body{
-    font-family:'Poppins',sans-serif;
+    font-family:
+Segoe UI,
+Arial,
+sans-serif;
     background:linear-gradient(135deg,#f8fafc,#eef7ff);
     min-height:100vh;
     display:flex;
@@ -59,11 +62,11 @@ body{
 }
 
 .logo{
-
+    display:block;
     width:90px;
-
+    height:auto;
     margin:0 auto 15px;
-
+    object-fit:contain;
 }
 
 .login-card h1{
@@ -283,9 +286,8 @@ body{
 }
 
 .logo{
-
     width:75px;
-
+    height:auto;
 }
 
 .options{
@@ -297,5 +299,24 @@ body{
     align-items:flex-start;
 
 }
+
+}
+.input-icon{
+
+    position:absolute;
+
+    left:15px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#9ca3af;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
 
 }

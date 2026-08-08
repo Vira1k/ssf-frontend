@@ -317,7 +317,7 @@ async(e)=>{
 
 
         window.location.href =
-        "login.html";
+        "index.html";
 
 
 

@@ -1,21 +1,9 @@
-// ======================================
-// SSF API CONFIGURATION
-// ======================================
+"use strict";
 
+const IS_LOCAL =
+    location.hostname === "localhost" ||
+    location.hostname === "127.0.0.1";
 
-const API_BASE_URL =
-
-(
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1"
-)
-
-?
-
-// Local Development Backend
-"http://localhost:5000/api"
-
-:
-
-// Production Render Backend
-"https://ssf-backend-afpj.onrender.com/api";
+const API_BASE_URL = IS_LOCAL
+    ? "http://localhost:5000/api"
+    : "https://ssf-backend-afpj.onrender.com/api";

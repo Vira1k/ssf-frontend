@@ -48,7 +48,7 @@ if (!token || !user) {
 
 
     window.location.href =
-    "../login.html";
+    "../index.html";
 
 
 }
@@ -67,7 +67,7 @@ else if(user.role !== "VOLUNTEER"){
 
 
     window.location.href =
-    "../login.html";
+    "../index.html";
 
 
 }

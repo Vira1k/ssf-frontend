@@ -1,332 +1,296 @@
-// ===============================
-// CACHE
-// ===============================
+// ==========================================
+// SSF SERVICE WORKER
+// Optimized Version
+// ==========================================
 
-const CACHE_NAME = "ssf-cache-v3";
+const CACHE_NAME = "ssf-cache-v5";
 
-
-const FILES_TO_CACHE = [
+// Only files required for app startup
+const STATIC_FILES = [
 
     "./",
+
     "./index.html",
-    "./manifest.json",
-    "./assets/logo.png"
+
+    "./admin-dashboard.html",
+
+    "./volunteer-dashboard.html",
+
+    "./manifest.webmanifest",
+
+    "./assets/logo.webp",
+
+    "./css/style.css",
+
+    "./css/login.css",
+
+    "./css/responsive.css",
+
+    "./css/admin-dashboard.css",
+
+    "./css/volunteer-dashboard.css",
+
+    "./js/config.js",
+
+    "./js/auth.js",
+
+    "./js/login.js",
+
+    "./js/admin-dashboard.js",
+
+    "./js/volunteer-dashboard.js"
 
 ];
 
-
-
-
-// ===============================
+// ==========================================
 // INSTALL
-// ===============================
+// ==========================================
 
-self.addEventListener(
-"install",
-event => {
+self.addEventListener("install", event => {
 
+    self.skipWaiting();
 
     event.waitUntil(
 
         caches.open(CACHE_NAME)
 
-        .then(cache => {
-
-            return cache.addAll(
-                FILES_TO_CACHE
-            );
-
-        })
+            .then(cache => cache.addAll(STATIC_FILES))
 
     );
 
-
-    self.skipWaiting();
-
-
 });
 
-
-
-
-
-
-// ===============================
+// ==========================================
 // ACTIVATE
-// ===============================
+// ==========================================
 
-self.addEventListener(
-"activate",
-event => {
-
+self.addEventListener("activate", event => {
 
     event.waitUntil(
 
-        caches.keys()
+        caches.keys().then(keys =>
 
-        .then(keys => {
-
-
-            return Promise.all(
+            Promise.all(
 
                 keys.map(key => {
 
-
-                    if(key !== CACHE_NAME){
+                    if (key !== CACHE_NAME) {
 
                         return caches.delete(key);
 
                     }
 
-
                 })
 
-            );
-
-
-        })
-
-    );
-
-
-    self.clients.claim();
-
-
-});
-
-
-
-
-
-
-
-// ===============================
-// FETCH
-// ===============================
-
-self.addEventListener(
-"fetch",
-event => {
-
-
-    const requestURL =
-    new URL(
-        event.request.url
-    );
-
-
-
-    // Ignore all API requests
-
-    if(
-        requestURL.pathname.startsWith("/api")
-    ){
-
-        return;
-
-    }
-
-
-
-
-    event.respondWith(
-
-        caches.match(event.request)
-
-        .then(response => {
-
-
-            return response ||
-            fetch(event.request);
-
-
-        })
-
-    );
-
-
-});
-
-
-
-
-
-
-
-
-// ===============================
-// PUSH NOTIFICATION
-// ===============================
-
-self.addEventListener(
-"push",
-event => {
-
-
-    let data = {};
-
-
-
-    if(event.data){
-
-
-        data =
-        event.data.json();
-
-
-    }
-
-
-
-    const title =
-    data.title ||
-    "SSF Notification";
-
-
-
-    const options = {
-
-
-        body:
-
-        data.body ||
-
-        data.message ||
-
-        "You have a new notification from SSF.",
-
-
-
-        icon:
-
-        "/assets/logo.png",
-
-
-
-        badge:
-
-        "/assets/logo.png",
-
-
-
-        vibrate:[
-
-            200,
-            100,
-            200
-
-        ],
-
-
-
-        data:{
-
-
-            url:
-
-            data.data?.url ||
-
-            "/volunteer-dashboard.html"
-
-
-        }
-
-
-    };
-
-
-
-
-    event.waitUntil(
-
-
-        self.registration.showNotification(
-
-            title,
-
-            options
+            )
 
         )
 
     );
 
+    self.clients.claim();
 
 });
 
+// ==========================================
+// FETCH
+// ==========================================
 
+self.addEventListener("fetch", event => {
 
+    if (event.request.method !== "GET") return;
 
+    const url = new URL(event.request.url);
 
+    // Never cache API requests
+    if (
 
+        url.pathname.startsWith("/api")
 
+    ) {
 
+        return;
 
-// ===============================
-// NOTIFICATION CLICK
-// ===============================
+    }
 
-self.addEventListener(
-"notificationclick",
-event => {
+    // Network First for HTML
+    if (
 
+        event.request.destination === "document"
 
-    event.notification.close();
+    ) {
 
+        event.respondWith(
 
+            fetch(event.request)
 
-    const url =
+                .then(response => {
 
-    event.notification.data?.url ||
+                    const clone = response.clone();
 
-    "/volunteer-dashboard.html";
+                    caches.open(CACHE_NAME)
 
+                        .then(cache => {
 
+                            cache.put(
 
-    event.waitUntil(
+                                event.request,
 
+                                clone
 
-        clients.matchAll({
+                            );
 
-            type:"window",
+                        });
 
-            includeUncontrolled:true
+                    return response;
 
-        })
+                })
 
-        .then(windowClients => {
+                .catch(() =>
 
+                    caches.match(event.request)
 
+                )
 
-            for(
-                const client of windowClients
-            ){
+        );
 
+        return;
 
-                if(
-                    client.url.includes(
-                        "volunteer-dashboard"
-                    )
-                ){
+    }
 
+    // Cache First for CSS / JS / Images / Fonts
+    event.respondWith(
 
-                    return client.focus();
+        caches.match(event.request)
 
+            .then(cacheResponse => {
+
+                if (cacheResponse) {
+
+                    return cacheResponse;
 
                 }
 
+                return fetch(event.request)
 
-            }
+                    .then(networkResponse => {
 
+                        if (
 
+                            networkResponse.ok
 
+                        ) {
 
-            return clients.openWindow(url);
+                            const clone =
 
+                                networkResponse.clone();
 
+                            caches.open(CACHE_NAME)
 
-        })
+                                .then(cache => {
+
+                                    cache.put(
+
+                                        event.request,
+
+                                        clone
+
+                                    );
+
+                                });
+
+                        }
+
+                        return networkResponse;
+
+                    });
+
+            })
 
     );
 
+});
+
+// ==========================================
+// PUSH NOTIFICATION
+// ==========================================
+
+self.addEventListener("push", event => {
+
+    let data = {};
+
+    if (event.data) {
+
+        data = event.data.json();
+
+    }
+
+    event.waitUntil(
+
+        self.registration.showNotification(
+
+            data.title || "SSF Notification",
+
+            {
+
+                body:
+
+                    data.body ||
+
+                    "New notification",
+
+                icon:
+
+                    "./assets/logo.webp",
+
+                badge:
+
+                    "./assets/logo.webp",
+
+                vibrate:
+
+                    [200,100,200],
+
+                data:{
+
+                    url:
+
+                        data.data?.url ||
+
+                        "./volunteer-dashboard.html"
+
+                }
+
+            }
+
+        )
+
+    );
 
 });
+
+// ==========================================
+// NOTIFICATION CLICK
+// ==========================================
+
+self.addEventListener(
+
+    "notificationclick",
+
+    event => {
+
+        event.notification.close();
+
+        event.waitUntil(
+
+            clients.openWindow(
+
+                event.notification.data.url
+
+            )
+
+        );
+
+    }
+
+);

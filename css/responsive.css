@@ -781,3 +781,308 @@ button{
     }
 
 }
+/* =========================================================
+   SSF ADMIN DASHBOARD
+   FINAL MOBILE CARD FIX
+   Matches current admin-dashboard.html structure
+========================================================= */
+
+/* ---------- QUICK ACTION CARDS ---------- */
+
+.quick-actions.cards {
+    width: min(1400px, calc(100% - 48px));
+    margin: 30px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.quick-actions .quick-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 145px;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border: 1px solid #e7ebf2;
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.07);
+
+    overflow: hidden;
+}
+
+/* Top part: icon + arrow */
+
+.quick-actions .card-top {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+/* Icon */
+
+.quick-actions .card-icon {
+    width: 58px;
+    height: 58px;
+
+    flex: 0 0 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: #edf3ff;
+    color: #2563eb;
+}
+
+.quick-actions .card-icon i {
+    font-size: 25px;
+}
+
+/* Arrow */
+
+.quick-actions .card-arrow {
+    width: 38px;
+    height: 38px;
+
+    flex: 0 0 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f4f7fb;
+    color: #2563eb;
+
+    font-size: 16px;
+}
+
+/* Text */
+
+.quick-actions .card-body {
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 14px;
+}
+
+.quick-actions .card-body h3 {
+    margin: 0;
+
+    color: #14213d;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.quick-actions .card-body p {
+    margin-top: 5px;
+
+    color: #667085;
+
+    font-size: 14px;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 1000px) {
+
+    .quick-actions.cards {
+        width: calc(100% - 36px);
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .quick-actions .quick-card {
+        min-height: 135px;
+        padding: 17px;
+    }
+
+    .quick-actions .card-icon {
+        width: 54px;
+        height: 54px;
+        flex-basis: 54px;
+    }
+
+    .quick-actions .card-body h3 {
+        font-size: 18px;
+    }
+
+    .quick-actions .card-body p {
+        font-size: 13px;
+    }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 600px) {
+
+    .quick-actions.cards {
+        width: calc(100% - 28px);
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        margin-top: 20px;
+    }
+
+    .quick-actions .quick-card {
+        min-height: 115px;
+
+        padding: 15px;
+
+        border-radius: 14px;
+    }
+
+    .quick-actions .card-top {
+        gap: 8px;
+    }
+
+    .quick-actions .card-icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+
+        border-radius: 12px;
+    }
+
+    .quick-actions .card-icon i {
+        font-size: 21px;
+    }
+
+    .quick-actions .card-arrow {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .quick-actions .card-body {
+        margin-top: 10px;
+    }
+
+    .quick-actions .card-body h3 {
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+    .quick-actions .card-body p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+}
+
+/* ---------- SMALL PHONES ---------- */
+
+@media (max-width: 400px) {
+
+    .quick-actions.cards {
+        width: calc(100% - 20px);
+
+        gap: 10px;
+    }
+
+    .quick-actions .quick-card {
+        min-height: 105px;
+
+        padding: 12px;
+
+        border-radius: 12px;
+    }
+
+    .quick-actions .card-icon {
+        width: 43px;
+        height: 43px;
+        flex-basis: 43px;
+
+        border-radius: 10px;
+    }
+
+    .quick-actions .card-icon i {
+        font-size: 19px;
+    }
+
+    .quick-actions .card-arrow {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+
+        font-size: 13px;
+    }
+
+    .quick-actions .card-body {
+        margin-top: 8px;
+    }
+
+    .quick-actions .card-body h3 {
+        font-size: 15px;
+    }
+
+    .quick-actions .card-body p {
+        font-size: 12px;
+    }
+}
+
+/* ---------- VERY SMALL PHONES ---------- */
+
+@media (max-width: 360px) {
+
+    .quick-actions.cards {
+        width: calc(100% - 14px);
+    }
+
+    .quick-actions .quick-card {
+        min-height: 98px;
+        padding: 10px;
+    }
+
+    .quick-actions .card-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    .quick-actions .card-icon i {
+        font-size: 17px;
+    }
+
+    .quick-actions .card-arrow {
+        width: 28px;
+        height: 28px;
+        flex-basis: 28px;
+    }
+
+    .quick-actions .card-body h3 {
+        font-size: 14px;
+    }
+
+    .quick-actions .card-body p {
+        font-size: 11px;
+    }
+}

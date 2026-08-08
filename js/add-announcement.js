@@ -2,323 +2,172 @@
 // ADD ANNOUNCEMENT
 // ======================================
 
-
 const API_URL = API_BASE_URL;
 
+const token = localStorage.getItem("token");
 
-const token =
-localStorage.getItem("token");
-
-
-
-const user =
-JSON.parse(
-localStorage.getItem("user")
-);
-
-
-
-
+const user = JSON.parse(localStorage.getItem("user"));
 
 // ======================================
 // CHECK LOGIN
 // ======================================
 
+if (!user || !token) {
 
-if(!user || !token){
+    alert("Please login first");
 
-
-    alert(
-        "Please login first"
-    );
-
-
-    window.location.href =
-    "../login.html";
-
+    window.location.href = "../index.html";
 
 }
 
-
-
-
-
-
-const title =
-document.getElementById("title");
-
-
-const message =
-document.getElementById("message");
-
-
-const target =
-document.getElementById("targetType");
-
-
-
-
-
-
 // ======================================
-// LIVE PREVIEW
+// FORM ELEMENTS
 // ======================================
 
+const title = document.getElementById("title");
 
-title.addEventListener(
-"input",
-()=>{
+const message = document.getElementById("message");
 
+const target = document.getElementById("targetType");
 
-document
-.getElementById("previewTitle")
-.innerText =
+const form = document.getElementById("announcementForm");
 
-title.value ||
-
-"Title will appear here";
-
-
-});
-
-
-
-
-
-
-message.addEventListener(
-"input",
-()=>{
-
-
-document
-.getElementById("previewMessage")
-.innerText =
-
-message.value ||
-
-"Message will appear here";
-
-
-});
-
-
-
-
-
-
-target.addEventListener(
-"change",
-()=>{
-
-
-let text =
-
-target.options[target.selectedIndex].text;
-
-
-
-document
-.getElementById("previewTarget")
-.innerText =
-
-"Target: " + text;
-
-
-
-});
-
-
-
-
-
-
-
+const button = document.getElementById("submitBtn");
 
 // ======================================
 // SUBMIT ANNOUNCEMENT
 // ======================================
 
+form.addEventListener("submit", async function (e) {
 
-document
-.getElementById("announcementForm")
-.addEventListener(
+    e.preventDefault();
 
-"submit",
+    button.disabled = true;
 
-async function(e){
+    button.innerText = "Sending...";
 
+    // ======================================
+    // VALIDATION
+    // ======================================
 
-e.preventDefault();
+    if (!title.value.trim()) {
 
+        alert("Please enter announcement title.");
 
+        title.focus();
 
+        button.disabled = false;
 
+        button.innerText = "📢 Send Announcement";
 
-const button =
-document.getElementById("submitBtn");
+        return;
 
+    }
 
+    if (!message.value.trim()) {
 
-button.disabled = true;
+        alert("Please enter announcement message.");
 
+        message.focus();
 
-button.innerText =
-"Sending...";
+        button.disabled = false;
 
+        button.innerText = "📢 Send Announcement";
 
+        return;
 
+    }
 
+    // ======================================
+    // REQUEST DATA
+    // ======================================
 
+    const data = {
 
-const data = {
+        title: title.value.trim(),
 
+        message: message.value.trim(),
 
-title:
-title.value.trim(),
+        targetType: target.value,
 
+        createdBy: user.id
 
+    };
 
-message:
-message.value.trim(),
+    try {
 
+        const response = await fetch(
 
+            `${API_URL}/announcements`,
 
-targetType:
-target.value,
+            {
 
+                method: "POST",
 
+                headers: {
 
-createdBy:
-user.id
+                    "Content-Type": "application/json",
 
+                    Authorization: `Bearer ${token}`
 
-};
+                },
 
+                body: JSON.stringify(data)
 
+            }
 
+        );
 
+        const result = await response.json();
 
+        if (!response.ok || !result.success) {
 
+            throw new Error(
 
+                result.message ||
 
-try{
+                "Unable to send announcement."
 
+            );
 
-const response =
+        }
 
-await fetch(
+        // ======================================
+        // SUCCESS
+        // ======================================
 
-`${API_URL}/announcements`,
+        alert("✅ Announcement sent successfully.");
 
-{
+        form.reset();
 
+        setTimeout(() => {
 
-method:"POST",
+            window.location.replace("../admin-dashboard.html");
 
+        }, 500);
 
+    }
 
-headers:{
+    catch (error) {
 
+        console.error(error);
 
-"Content-Type":
-"application/json",
+        alert(
 
+            error.message ||
 
-Authorization:
-`Bearer ${token}`
+            "Failed to send announcement."
 
+        );
 
-},
+    }
 
+    finally {
 
+        button.disabled = false;
 
-body:
-JSON.stringify(data)
+        button.innerText = "📢 Send Announcement";
 
-
-
-}
-
-);
-
-
-
-
-
-
-
-const result =
-await response.json();
-
-
-
-
-
-
-alert(
-result.message
-);
-
-
-
-
-
-
-
-if(result.success){
-
-
-document
-.getElementById("announcementForm")
-.reset();
-
-
-}
-
-
-
-
-
-
-}
-
-
-
-catch(error){
-
-
-console.error(
-error
-);
-
-
-
-alert(
-"Failed to send announcement"
-);
-
-
-
-}
-
-
-
-finally{
-
-
-button.disabled = false;
-
-
-
-button.innerText =
-
-"📢 Send Announcement";
-
-
-
-}
-
-
+    }
 
 });

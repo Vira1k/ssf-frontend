@@ -2,284 +2,132 @@
 // SSF AUTH MANAGEMENT
 // ======================================
 
+"use strict";
 
 // ======================================
-// GET TOKEN AND USER
+// STORAGE
 // ======================================
 
-const token =
-localStorage.getItem("token");
+const STORAGE = {
+    TOKEN: "token",
+    USER: "user"
+};
 
+// ======================================
+// GET TOKEN
+// ======================================
+
+function getToken() {
+    return localStorage.getItem(STORAGE.TOKEN);
+}
+
+// ======================================
+// GET USER
+// ======================================
 
 let user = null;
 
-
 try {
 
-    user =
-    JSON.parse(
-        localStorage.getItem("user")
-    );
+    const userData = localStorage.getItem(STORAGE.USER);
+    user = userData ? JSON.parse(userData) : null;
+
+} catch (error) {
+
+    console.error("Invalid user data.");
+    localStorage.removeItem(STORAGE.USER);
 
 }
-catch(error){
 
-    localStorage.removeItem("user");
+// ======================================
+// PROTECTED PAGES
+// ======================================
 
+const protectedPages = new Set([
+    "admin-dashboard.html",
+    "volunteer-dashboard.html",
+    "groups.html",
+    "students.html",
+    "attendance.html",
+    "schedule.html",
+    "reports.html",
+    "profile.html",
+    "settings.html"
+]);
+
+const currentPage = location.pathname.split("/").pop();
+
+// ======================================
+// AUTH CHECK
+// ======================================
+
+if (protectedPages.has(currentPage)) {
+    checkAuthentication();
 }
 
+async function checkAuthentication() {
 
+    const token = getToken();
 
-
-
-// ======================================
-// PUBLIC PAGES
-// ======================================
-
-
-const publicPages = [
-
-    "login.html",
-
-    "register.html",
-
-    "index.html"
-
-];
-
-
-
-const page =
-location.pathname
-.split("/")
-.pop();
-
-
-
-
-
-// ======================================
-// VERIFY AUTH
-// ======================================
-
-
-(async()=>{
-
-
-    // User not logged in
-
-    if(
-        !token ||
-        !user
-    ){
-
-
-        if(
-            !publicPages.includes(page)
-        ){
-
-
-            location.replace(
-                "login.html"
-            );
-
-
-        }
-
-
+    if (!token || !user) {
+        logout();
         return;
-
-
     }
 
+    try {
 
+        const response = await fetch(`${API_BASE_URL}/auth/verify`, {
 
+            method: "GET",
 
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
 
-    try{
+            cache: "default"
 
+        });
 
-        const response =
-        await fetch(
+        if (!response.ok) {
+            throw new Error("Authentication failed");
+        }
 
-            `${API_BASE_URL}/auth/verify`,
+        const data = await response.json();
 
-            {
+        if (!data.success) {
+            throw new Error(data.message || "Session expired");
+        }
 
-                method:"GET",
+        if (data.user) {
 
-                headers:{
+            user = data.user;
 
-
-                    Authorization:
-                    `Bearer ${token}`
-
-
-                }
-
-
-            }
-
-        );
-
-
-
-
-
-
-        if(!response.ok){
-
-
-            throw new Error(
-                "Token expired"
+            localStorage.setItem(
+                STORAGE.USER,
+                JSON.stringify(data.user)
             );
 
-
         }
 
+    } catch (error) {
 
+        console.error("Authentication Error:", error);
 
-
-
-        const data =
-        await response.json();
-
-
-
-
-
-
-        localStorage.setItem(
-
-            "user",
-
-            JSON.stringify(
-                data.user
-            )
-
-        );
-
-
-
-
-
-
-
-
-        // Redirect logged user from public pages
-
-
-        if(
-            publicPages.includes(page)
-        ){
-
-
-
-            if(
-                data.user.role === "ADMIN"
-            ){
-
-
-                location.replace(
-                    "admin-dashboard.html"
-                );
-
-
-            }
-
-
-            else{
-
-
-                location.replace(
-                    "volunteer-dashboard.html"
-                );
-
-
-            }
-
-
-        }
-
-
-
+        logout();
 
     }
 
-
-
-    catch(error){
-
-
-
-        console.error(
-            "Auth Error:",
-            error
-        );
-
-
-
-        localStorage.removeItem(
-            "token"
-        );
-
-
-        localStorage.removeItem(
-            "user"
-        );
-
-
-
-
-
-        if(
-            !publicPages.includes(page)
-        ){
-
-
-            location.replace(
-                "login.html"
-            );
-
-
-        }
-
-
-
-    }
-
-
-
-})();
-
-
-
-
-
+}
 
 // ======================================
 // LOGOUT
 // ======================================
 
+function logout() {
 
-function logout(){
+    localStorage.removeItem(STORAGE.TOKEN);
+    localStorage.removeItem(STORAGE.USER);
 
-
-
-    localStorage.removeItem(
-        "token"
-    );
-
-
-    localStorage.removeItem(
-        "user"
-    );
-
-
-
-    location.replace(
-        "login.html"
-    );
-
+    location.replace("index.html");
 
 }

@@ -30,10 +30,11 @@ async function loadStudents(){
     try{
 
 
+
         const response =
         await fetch(
 
-            `${API_URL}/volunteers/my-students`,
+            `${API_URL}/marks/my-students`,
 
             {
 
@@ -55,9 +56,7 @@ async function loadStudents(){
         await response.json();
 
 
-
-
-        console.log(result);
+ 
 
 
 
@@ -75,87 +74,44 @@ async function loadStudents(){
 
         }
 
+        const rows = result.students.map(student => `
 
+    <tr>
 
-
-        tbody.innerHTML = "";
-
-
-
-
-
-        result.students.forEach(student=>{
-
-
-            tbody.innerHTML += `
-
-
-            <tr>
-
-
-            <td>
-
+        <td>
             ${student.fullName}
+        </td>
 
-            </td>
-
-
-
-
-
-            <td>
-
+        <td>
 
             <input
-
-            type="number"
-
-            class="marks"
-
-            data-id="${student.id}"
-
-            min="0"
-
-            placeholder="0"
-
+                type="number"
+                class="marks"
+                data-id="${student.id}"
+                min="0"
+                placeholder="0"
             >
 
+        </td>
 
-            </td>
-
-
-
-
-
-
-            <td>
-
+        <td>
 
             <input
-
-            type="text"
-
-            class="remarks"
-
-            placeholder="Remarks"
-
+                type="text"
+                class="remarks"
+                placeholder="Remarks"
             >
 
+        </td>
 
-            </td>
+    </tr>
 
+`).join("");
 
-
-
-
-            </tr>
-
-
-            `;
+tbody.innerHTML = rows;
 
 
-
-        });
+       
 
 
 

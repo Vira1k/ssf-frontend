@@ -32,7 +32,7 @@ if(!token || !user){
 
 
     window.location.href =
-    "../login.html";
+    "../index.html";
 
 
 }
@@ -49,9 +49,9 @@ if(!token || !user){
 
 let currentGroupId = null;
 
-
-
-loadTodayClass();
+requestAnimationFrame(() => {
+    loadTodayClass();
+});
 
 
 
@@ -66,8 +66,7 @@ async function loadTodayClass(){
         const response =
         await fetch(
 
-            `${API_URL}/volunteers/dashboard`,
-
+          `${API_URL}/volunteers/today-class`,
             {
 
                 headers:{

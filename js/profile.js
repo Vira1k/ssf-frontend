@@ -43,7 +43,7 @@ if (!token || !loggedInUser) {
     alert("Please login first.");
 
     window.location.href =
-        "../login.html";
+        "../index.html";
 
 }
 

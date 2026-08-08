@@ -2,18 +2,20 @@
 // VOLUNTEER DASHBOARD
 // ======================================
 
-
 const API_URL = API_BASE_URL;
 
-
-const token =
-localStorage.getItem("token");
-
+const token = localStorage.getItem("token");
 
 let user = null;
 
+// ======================================
+// DASHBOARD CACHE
+// ======================================
 
+let dashboardCache = null;
+let dashboardCacheTime = 0;
 
+const DASHBOARD_CACHE_DURATION = 60000; // 60 Seconds
 
 // ======================================
 // GET USER SAFELY
@@ -21,798 +23,354 @@ let user = null;
 
 try {
 
-    user =
-    JSON.parse(
-        localStorage.getItem("user")
-    );
+    user = JSON.parse(localStorage.getItem("user"));
+
+} catch (error) {
+
+    console.error("Invalid user data:", error);
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    window.location.replace("index.html");
 
 }
-catch(error){
-
-    console.error(
-        "Invalid user data:",
-        error
-    );
-
-}
-
-
-
-
 
 // ======================================
 // CHECK LOGIN
 // ======================================
 
-if(!token || !user){
+if (!token || !user) {
 
-
-    alert(
-        "Please login first."
-    );
-
-
-    window.location.href =
-    "login.html";
-
+    window.location.replace("index.html");
 
 }
 
-else if(user.role !== "VOLUNTEER"){
+else if (user.role !== "VOLUNTEER") {
 
-
-    alert(
-        "Access Denied!"
-    );
-
-
-    window.location.href =
-    "login.html";
-
+    window.location.replace("index.html");
 
 }
 
-else{
+else {
 
+    const volunteerName =
+        document.getElementById("volunteerName");
 
-    const name =
-    document.getElementById(
-        "volunteerName"
-    );
+    if (volunteerName) {
 
-
-    if(name){
-
-        name.innerText =
-        user.fullName ||
-        "Volunteer";
+        volunteerName.textContent =
+            user.fullName || "Volunteer";
 
     }
 
-
-    loadVolunteerDashboard();
-
+    // Load Dashboard + Announcements Together
+    Promise.all([
+        loadVolunteerDashboard(),
+        loadAnnouncements()
+    ]);
 
 }
-
-
-
-
-
-
-
 // ======================================
-// LOAD DASHBOARD
+// LOAD VOLUNTEER DASHBOARD
 // ======================================
 
+async function loadVolunteerDashboard() {
 
-async function loadVolunteerDashboard(){
+    try {
 
+        // Return Cached Dashboard
+        if (
+            dashboardCache &&
+            (Date.now() - dashboardCacheTime) < DASHBOARD_CACHE_DURATION
+        ) {
 
-try{
+            renderDashboard(dashboardCache);
+            return;
 
+        }
 
-const response =
-await fetch(
+        const response = await fetch(
+            `${API_URL}/volunteers/dashboard`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
 
-`${API_URL}/volunteers/dashboard`,
+        if (!response.ok) {
+            throw new Error("Unable to load dashboard.");
+        }
 
-{
+        const data = await response.json();
 
-method:"GET",
+        if (!data.success) {
+            throw new Error(
+                data.message || "Dashboard load failed."
+            );
+        }
 
-headers:{
+        // Save Cache
+        dashboardCache = data;
+        dashboardCacheTime = Date.now();
 
+        // Render Dashboard
+        renderDashboard(data);
 
-"Content-Type":
-"application/json",
+    }
 
+    catch (error) {
 
-Authorization:
-`Bearer ${token}`
+        console.error(
+            "Dashboard Error:",
+            error
+        );
 
-
-}
-
-}
-
-);
-
-
-
-
-
-const data =
-await response.json();
-
-
-
-
-
-console.log(
-"FULL DASHBOARD RESPONSE:",
-JSON.stringify(
-data,
-null,
-2
-)
-);
-
-
-
-
-
-
-if(
-!response.ok ||
-!data.success
-){
-
-console.error(data);
-
-return;
+    }
 
 }
-
-
-
-
-
-
 // ======================================
-// TODAY CLASS
+// LOAD ANNOUNCEMENTS
 // ======================================
 
+async function loadAnnouncements() {
 
-if(data.todayClass){
+    try {
 
+        const response = await fetch(
+            `${API_URL}/announcements/volunteer`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
 
+        if (!response.ok) {
+            throw new Error("Unable to load announcements.");
+        }
 
-const today =
-data.todayClass;
+        const result = await response.json();
 
+        const container =
+            document.getElementById("announcementContainer");
 
+        if (!container) return;
 
+        if (
+            !result.success ||
+            !Array.isArray(result.data) ||
+            result.data.length === 0
+        ) {
 
-setText(
+            container.innerHTML = `
+                <div class="announcement-card">
+                    <p>📢 No announcements available</p>
+                </div>
+            `;
 
-"groupName",
+            return;
 
-today.group?.name || "-"
+        }
 
-);
+    let html = "";
 
+for (const announcement of result.data) {
 
+    html += `
+        <div class="announcement-card">
 
+            <div class="announcement-title">
+                <h3>📢 Announcement</h3>
+            </div>
 
-setText(
+            <p class="announcement-message">
+                ${announcement.message}
+            </p>
 
-"subjectName",
+            <p class="announcement-date">
+                📅 ${new Date(
+                    announcement.createdAt
+                ).toLocaleDateString("en-IN")}
+            </p>
 
-today.subject || "-"
-
-);
-
-
-
-
-
-setText(
-
-"teachingDay",
-
-formatDay(
-today.teachingDay
-)
-
-);
-
-
-
-
-
-setText(
-
-"teachingTime",
-
-today.teachingTime || "-"
-
-);
-
-
+        </div>
+    `;
 
 }
 
+        container.innerHTML = html;
 
+    }
 
+    catch (error) {
 
+        console.error(
+            "Announcement Error:",
+            error
+        );
 
-
-
-// ======================================
-// PREVIOUS CLASS
-// ======================================
-
-
-if(data.previousClass){
-
-
-
-const previous =
-data.previousClass;
-
-
-
-
-setText(
-
-"lastSubject",
-
-previous.subject || "-"
-
-);
-
-
-
-
-
-setText(
-
-"lastTopic",
-
-previous.whatTaught || "-"
-
-);
-
-
-
-
-
-setText(
-
-"lastHomework",
-
-previous.homework || "-"
-
-);
-
-
-
-
-
-
-if(previous.volunteer){
-
-
-setText(
-
-"lastTeacher",
-
-previous.volunteer.fullName
-
-);
-
+    }
 
 }
-
-
-
-
-
-
-if(previous.reportDate){
-
-
-
-setText(
-
-"lastDate",
-
-
-new Date(
-previous.reportDate
-)
-.toLocaleDateString(
-"en-IN"
-)
-
-
-);
-
-
-}
-
-
-
-}
-
-
-
-
-
-}
-
-catch(error){
-
-
-console.error(
-
-"Dashboard Error:",
-
-error
-
-);
-
-
-}
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ======================================
-// ANNOUNCEMENTS
-// ======================================
-
-
-async function loadAnnouncements(){
-
-
-try{
-
-
-
-const response =
-await fetch(
-
-`${API_URL}/announcements/volunteer`,
-
-{
-
-headers:{
-
-
-Authorization:
-`Bearer ${token}`
-
-
-}
-
-}
-
-);
-
-
-
-
-
-const result =
-await response.json();
-
-
-
-
-
-
-console.log(
-
-"Announcement Response:",
-
-result
-
-);
-
-
-
-
-
-
-const container =
-document.getElementById(
-"announcementContainer"
-);
-
-
-
-
-
-
-if(!container){
-
-return;
-
-}
-
-
-
-
-
-
-
-if(
-
-!result.success ||
-
-!result.data ||
-
-result.data.length===0
-
-){
-
-
-
-container.innerHTML = `
-
-
-<div class="announcement-card">
-
-
-<p>
-
-📢 No announcements available
-
-</p>
-
-
-</div>
-
-
-`;
-
-
-
-return;
-
-
-}
-
-
-
-
-
-
-
-
-container.innerHTML="";
-
-
-
-
-
-
-
-result.data.forEach(
-
-announcement=>{
-
-
-
-container.innerHTML += `
-
-
-<div class="announcement-card">
-
-
-
-<div class="announcement-title">
-
-
-
-<img
-
-src="assets/logo.png"
-
-alt="SSF Logo"
-
->
-
-
-
-<h3>
-
-${announcement.title}
-
-</h3>
-
-
-
-</div>
-
-
-
-
-
-
-<p class="announcement-message">
-
-${announcement.message}
-
-</p>
-
-
-
-
-
-
-
-<p class="announcement-date">
-
-
-📅
-
-${new Date(
-announcement.createdAt
-)
-.toLocaleDateString(
-"en-IN"
-)}
-
-
-
-</p>
-
-
-
-
-
-
-</div>
-
-
-
-`;
-
-
-
-}
-
-);
-
-
-
-
-
-}
-
-catch(error){
-
-
-console.error(
-
-"Announcement Error:",
-
-error
-
-);
-
-
-}
-
-
-
-}
-
-
-
-
-
-
-
-
 
 // ======================================
 // HELPERS
 // ======================================
 
+function setText(id, value) {
 
-function setText(
-id,
-value
-){
+    const element =
+        document.getElementById(id);
 
+    if (!element) return;
 
-const element =
-document.getElementById(id);
+    if (element.textContent !== value) {
 
+        element.textContent = value;
 
-
-if(element){
-
-
-element.innerText =
-value;
-
+    }
 
 }
 
+// ======================================
+// FORMAT DAY
+// ======================================
+
+function formatDay(day) {
+
+    if (!day) return "-";
+
+    return day.charAt(0).toUpperCase() +
+           day.slice(1).toLowerCase();
 
 }
+// ======================================
+// RENDER DASHBOARD
+// ======================================
 
+function renderDashboard(data) {
 
+    // ------------------------------
+    // TODAY CLASS
+    // ------------------------------
 
+    const today = data.todayClass;
 
+    if (today) {
 
+        setText(
+            "groupName",
+            today.group?.name || "-"
+        );
 
+        setText(
+            "subjectName",
+            today.subject || "-"
+        );
 
-function formatDay(day){
+        setText(
+            "teachingDay",
+            formatDay(today.teachingDay)
+        );
 
+        setText(
+            "teachingTime",
+            today.teachingTime || "-"
+        );
 
-if(!day){
+    }
 
-return "-";
+    // ------------------------------
+    // PREVIOUS CLASS
+    // ------------------------------
+
+    const previous = data.previousClass;
+
+    if (previous) {
+
+        setText(
+            "lastSubject",
+            previous.subject || "-"
+        );
+
+        setText(
+            "lastTopic",
+            previous.whatTaught || "-"
+        );
+
+        setText(
+            "lastHomework",
+            previous.homework || "-"
+        );
+
+        setText(
+            "lastTeacher",
+            previous.volunteer?.fullName || "-"
+        );
+
+        setText(
+            "lastDate",
+            previous.reportDate
+                ? new Date(previous.reportDate)
+                    .toLocaleDateString("en-IN")
+                : "-"
+        );
+
+    }
 
 }
-
-
-
-return (
-
-day.charAt(0)
-.toUpperCase()
-
-+
-
-day.slice(1)
-.toLowerCase()
-
-);
-
-
-}
-
-
-
-
-
-
-
 
 // ======================================
 // LOGOUT
 // ======================================
 
-
 const logoutBtn =
-document.getElementById(
-"logoutBtn"
-);
+    document.getElementById("logoutBtn");
 
+if (logoutBtn) {
 
+    logoutBtn.addEventListener("click", () => {
 
-if(logoutBtn){
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
 
+        window.location.replace("index.html");
 
-
-logoutBtn.onclick =
-()=>{
-
-
-localStorage.removeItem(
-"token"
-);
-
-
-
-localStorage.removeItem(
-"user"
-);
-
-
-
-window.location.href =
-"login.html";
-
-
-
-};
-
-
+    });
 
 }
 
-
-
-
-
-
-
-
-
 // ======================================
-// PWA SERVICE WORKER
+// REGISTER SERVICE WORKER
 // ======================================
 
+if ("serviceWorker" in navigator) {
 
-if(
-"serviceWorker" in navigator
-){
+    window.addEventListener("load", async () => {
 
+        try {
 
-window.addEventListener(
+            await navigator.serviceWorker.register(
+                "service-worker.js"
+            );
 
-"load",
+            console.log(
+                "Service Worker Registered"
+            );
 
-()=>{
+        }
 
+        catch (error) {
 
-navigator.serviceWorker
-.register(
-"service-worker.js"
-)
+            console.error(
+                "Service Worker Error:",
+                error
+            );
 
-.then(()=>{
+        }
 
-
-console.log(
-"PWA Service Worker Registered"
-);
-
-
-})
-
-.catch(error=>{
-
-
-console.log(
-
-"Service Worker Error:",
-
-error
-
-);
-
-
-});
-
-
+    });
 
 }
-
-);
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ======================================
-// LOAD DATA
-// ======================================
-
-
-loadAnnouncements();

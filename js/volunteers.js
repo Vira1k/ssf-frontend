@@ -34,100 +34,72 @@ document.getElementById("searchVolunteer");
 
 let allVolunteers = [];
 
-
-
-
 // ======================================
 // LOAD ALL VOLUNTEERS
 // ======================================
 
+async function loadVolunteers() {
 
-async function loadVolunteers(){
+    try {
 
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    Loading volunteers...
+                </td>
+            </tr>
+        `;
 
-    try{
-
-
-        const response =
-        await fetch(
-
+        const response = await fetch(
             `${API_URL}/admin/volunteers`,
-
             {
-
-                headers:{
-
-                    Authorization:
-                    `Bearer ${token}`
-
+                headers: {
+                    Authorization: `Bearer ${token}`
                 }
-
             }
-
         );
 
-
-
-
-        const data =
-        await response.json();
-
-
-
-
-        if(!data.success){
-
-
-            alert(
-                "Unable to load volunteers."
-            );
-
-
-            return;
-
-
+        if (!response.ok) {
+            throw new Error("Failed to fetch volunteers");
         }
 
+        const data = await response.json();
 
+        if (!data.success) {
 
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7">
+                        Unable to load volunteers.
+                    </td>
+                </tr>
+            `;
 
-        allVolunteers =
-        data.volunteers;
+            return;
+        }
 
+        allVolunteers = data.volunteers || [];
 
+        updateCards(allVolunteers);
 
-        updateCards(
-            allVolunteers
-        );
-
-
-
-        renderVolunteers(
-            allVolunteers
-        );
-
-
-
-    }
-
-
-    catch(error){
-
-
-        console.error(
-            error
-        );
-
-
-        alert(
-            "Unable to load volunteers."
-        );
-
+        renderVolunteers(allVolunteers);
 
     }
+    catch (error) {
 
+        console.error(error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    Unable to load volunteers.
+                </td>
+            </tr>
+        `;
+    }
 
 }
+ 
 // ======================================
 // UPDATE SUMMARY CARDS
 // ======================================
@@ -190,214 +162,141 @@ function updateCards(volunteers){
 
 
 
-
-
-
 // ======================================
 // RENDER TABLE
 // ======================================
 
-
-function renderVolunteers(volunteers){
-
+function renderVolunteers(volunteers) {
 
     table.innerHTML = "";
 
-
-
-
-    if(volunteers.length === 0){
-
+    if (volunteers.length === 0) {
 
         table.innerHTML = `
-
-        <tr>
-
-        <td colspan="7">
-
-        No volunteers found.
-
-        </td>
-
-        </tr>
-
+            <tr>
+                <td colspan="7">
+                    No volunteers found.
+                </td>
+            </tr>
         `;
-
 
         return;
-
-
     }
 
+    let html = "";
 
+    volunteers.forEach(volunteer => {
 
-
-
-
-    volunteers.forEach(
-    volunteer=>{
-
-
-        table.innerHTML += `
-
+        html += `
 
         <tr>
 
+            <td>
+                ${volunteer.fullName}
+            </td>
 
-        <td>
-        ${volunteer.fullName}
-        </td>
+            <td>
+                ${volunteer.mobile}
+            </td>
 
+            <td>
+                ${volunteer.email || "-"}
+            </td>
 
+            <td>
+                ${volunteer.college || "-"}
+            </td>
 
-        <td>
-        ${volunteer.mobile}
-        </td>
+            <td>
+                -
+            </td>
 
+            <td>
 
+                <span class="status ${volunteer.status.toLowerCase()}">
 
-        <td>
-        ${volunteer.email || "-"}
-        </td>
+                    ${volunteer.status}
 
+                </span>
 
+            </td>
 
-        <td>
-        ${volunteer.college || "-"}
-        </td>
+            <td>
 
+                <button
+                    class="view-profile"
+                    onclick="viewVolunteerProfile(${volunteer.id})">
 
+                    View Profile
 
-        <td>
-        -
-        </td>
+                </button>
 
+                ${
+                    volunteer.status === "PENDING"
 
+                    ?
 
-        <td>
+                    `
 
+                    <button
+                        class="approve"
+                        onclick="approveVolunteer(${volunteer.id})">
 
-        <span class="status ${volunteer.status.toLowerCase()}">
+                        Approve
 
-        ${volunteer.status}
+                    </button>
 
-        </span>
+                    <button
+                        class="reject"
+                        onclick="rejectVolunteer(${volunteer.id})">
 
+                        Reject
 
-        </td>
+                    </button>
 
+                    `
 
+                    :
 
+                    volunteer.status === "APPROVED"
 
-        <td>
+                    ?
 
+                    `
 
-        <button
+                    <span style="color:green;font-weight:bold;">
 
-        class="view-profile"
+                        ✔ Approved
 
-        onclick="viewVolunteerProfile(${volunteer.id})">
+                    </span>
 
+                    `
 
-        View Profile
+                    :
 
+                    `
 
-        </button>
+                    <span style="color:red;font-weight:bold;">
 
+                        ✖ Rejected
 
+                    </span>
 
+                    `
 
+                }
 
-        ${
-            volunteer.status === "PENDING"
-
-            ?
-
-            `
-
-            <button
-
-            class="approve"
-
-            onclick="approveVolunteer(${volunteer.id})">
-
-            Approve
-
-            </button>
-
-
-
-
-
-            <button
-
-            class="reject"
-
-            onclick="rejectVolunteer(${volunteer.id})">
-
-            Reject
-
-            </button>
-
-
-            `
-
-
-            :
-
-
-            volunteer.status === "APPROVED"
-
-            ?
-
-            `
-
-            <span style="color:green;font-weight:bold;">
-
-            ✔ Approved
-
-            </span>
-
-            `
-
-
-            :
-
-
-            `
-
-            <span style="color:red;font-weight:bold;">
-
-            ✖ Rejected
-
-            </span>
-
-            `
-
-
-        }
-
-
-
-        </td>
-
+            </td>
 
         </tr>
 
-
         `;
-
 
     });
 
+    table.innerHTML = html;
 
 }
-
-
-
-
-
-
 
 // ======================================
 // VIEW VOLUNTEER PROFILE
@@ -424,79 +323,40 @@ function viewVolunteerProfile(id){
 // SEARCH
 // ======================================
 
+if (searchInput) {
 
-if(searchInput){
+    let searchTimeout;
 
+    searchInput.addEventListener("input", () => {
 
-searchInput.addEventListener(
+        clearTimeout(searchTimeout);
 
-"input",
+        searchTimeout = setTimeout(() => {
 
-()=>{
+            const value = searchInput.value.trim().toLowerCase();
 
+            if (!value) {
+                renderVolunteers(allVolunteers);
+                return;
+            }
 
-    const value =
-    searchInput.value
-    .toLowerCase();
+            const filtered = allVolunteers.filter(volunteer =>
 
+                volunteer.fullName?.toLowerCase().includes(value) ||
 
+                volunteer.mobile?.includes(value) ||
 
+                volunteer.email?.toLowerCase().includes(value) ||
 
-    const filtered =
+                volunteer.college?.toLowerCase().includes(value)
 
-    allVolunteers.filter(
-    volunteer=>{
+            );
 
+            renderVolunteers(filtered);
 
-        return (
-
-
-            volunteer.fullName
-            ?.toLowerCase()
-            .includes(value)
-
-
-
-            ||
-
-
-            volunteer.mobile
-            ?.includes(value)
-
-
-
-            ||
-
-
-            volunteer.email
-            ?.toLowerCase()
-            .includes(value)
-
-
-
-            ||
-
-
-            volunteer.college
-            ?.toLowerCase()
-            .includes(value)
-
-
-
-        );
-
+        }, 200);
 
     });
-
-
-
-    renderVolunteers(
-        filtered
-    );
-
-
-});
-
 
 }
 // ======================================

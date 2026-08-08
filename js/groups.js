@@ -653,8 +653,9 @@ function renderGroups(data){
 
 
 
-    data.forEach(
-    (group,index)=>{
+ let html = "";
+
+data.forEach((group,index)=>{
 
 
         const schedule =
@@ -694,7 +695,7 @@ function renderGroups(data){
 
 
 
-        tableBody.innerHTML += `
+       html += `
 
 
         <tr>
@@ -730,7 +731,7 @@ function renderGroups(data){
 
 
         <td>
-        ${group.students?.length || 0}
+      ${group._count?.students || 0}
         </td>
 
 
@@ -819,6 +820,7 @@ function renderGroups(data){
 
 
     });
+    tableBody.innerHTML = html;
 
 
 }

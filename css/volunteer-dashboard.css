@@ -1,1058 +1,1245 @@
-/* =====================================
-   SSF VOLUNTEER DASHBOARD
-===================================== */
-
-
-*{
-
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-
-}
-
-
-
-body{
-
-
-    font-family:
-    "Segoe UI",
-    Arial,
-    sans-serif;
-
-
-    background:#f3f8f4;
-
-
-    color:#222;
-
-
-}
-
-
-
-
-
-
-/* =====================================
-   CLASS NOTIFICATION
-===================================== */
-
-
-.notification-card{
-
-
-    margin:20px;
-
-    background:white;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-
-    box-shadow:
-    0 8px 25px rgba(0,0,0,0.12);
-
-
-}
-
-
-
-.notification-header{
-
-
-    background:#1b5e20;
-
-    color:white;
-
-    padding:18px 25px;
-
-
-}
-
-
-.notification-header h2{
-
-
-    font-size:24px;
-
-}
-
-
-
-
-
-.notification-body{
-
-
-    padding:25px;
-
-
-}
-
-
-
-.class-details{
-
-
-    margin:20px 0;
-
-    background:#f5faf5;
-
-    padding:20px;
-
-    border-radius:15px;
-
-
-}
-
-
-
-.class-details p{
-
-
-    margin:10px 0;
-
-    font-size:16px;
-
-
-}
-
-
-
-
-.notify-buttons{
-
-
-    display:flex;
-
-    gap:15px;
-
-    margin-top:20px;
-
-
-}
-
-
-
-.notify-buttons button{
-
-
-    flex:1;
-
-    padding:14px;
-
-    border:none;
-
-    border-radius:12px;
-
-    cursor:pointer;
-
-    font-weight:600;
-
-    font-size:15px;
-
-
-}
-
-
-
-.yes-btn{
-
-
-    background:#2e7d32;
-
-    color:white;
-
-
-}
-
-
-
-.no-btn{
-
-
-    background:#e53935;
-
-    color:white;
-
-
-}
-
-
-
-
-
-
-
-
-
-/* =====================================
-   ANNOUNCEMENT SECTION
-===================================== */
-
-
-.announcement-section{
-
-
-    margin:25px;
-
-    padding:25px;
-
-
-    background:#f8fcf8;
-
-
-    border-radius:22px;
-
-
-}
-
-
-
-
-
-.announcement-header{
-
-
-    display:flex;
-
-    align-items:center;
-
-    gap:15px;
-
-
-    background:white;
-
-
-    padding:20px;
-
-
-    border-radius:18px;
-
-
-    box-shadow:
-    0 5px 15px rgba(0,0,0,0.08);
-
-
-    margin-bottom:20px;
-
-
-}
-
-
-
-
-
-.announcement-header img{
-
-
-    width:60px;
-
-    height:60px;
-
-    object-fit:contain;
-
-
-}
-
-
-
-
-
-.announcement-header h2{
-
-
-    color:#1b5e20;
-
-    font-size:28px;
-
-
-}
-
-
-
-
-
-.announcement-header p{
-
-
-    color:#777;
-
-    margin-top:5px;
-
-
-}
-
-
-
-
-
-
-
-.announcement-card{
-
-
-    background:white;
-
-
-    padding:22px;
-
-
-    border-radius:18px;
-
-
-    margin-bottom:18px;
-
-
-    border-left:
-
-    6px solid #1b5e20;
-
-
-
-    box-shadow:
-
-    0 8px 20px rgba(0,0,0,0.10);
-
-
-
-}
-
-
-
-.announcement-title{
-
-
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
-
-}
-
-
-
-.announcement-title img{
-
-
-    width:40px;
-
-    height:40px;
-
-
-}
-
-
-
-
-.announcement-title h3{
-
-
-    color:#1b5e20;
-
-    font-size:22px;
-
-
-}
-
-
-
-
-
-.announcement-message{
-
-
-    margin-top:15px;
-
-    font-size:16px;
-
-    line-height:1.6;
-
-
-}
-
-
-
-
-
-.announcement-date{
-
-
-    margin-top:15px;
-
-    color:#777;
-
-    font-size:14px;
-
-
-}
-
-
-
-
-
-
-
-
-
-/* =====================================
-   MAIN HEADER
-===================================== */
-
-
-.header{
-
+/* ======================================
+   VOLUNTEER DASHBOARD HEADER
+   ====================================== */
+
+.header {
 
     background:
+        linear-gradient(
+            135deg,
+            #1b5e20,
+            #20b358
+        );
 
-    linear-gradient(
-    135deg,
-    #1b5e20,
-    #20b358
-    );
+    color: #ffffff;
 
+    min-height: 170px;
 
-    color:white;
-
-
-    padding:30px;
-
-
-    display:flex;
-
-
-    justify-content:space-between;
-
-
-    align-items:center;
-
-
-}
-
-
-
-.header h1{
-
-
-    font-size:36px;
-
-
-}
-
-
-
-.header p{
-
-
-    font-size:18px;
-
-}
-
-
-
-
-.user-box{
-
-
-    text-align:center;
-
-
-}
-
-
-
-.user-box h2{
-
-
-    margin-bottom:15px;
-
-
-}
-
-
-
-#logoutBtn{
-
-
-    padding:12px 25px;
-
-
-    border:none;
-
-    border-radius:10px;
-
-
-    background:#ff5252;
-
-
-    color:white;
-
-
-    cursor:pointer;
-
-
-    font-weight:600;
-
-
-}
-
-
-
-
-
-
-
-
-/* =====================================
-   TODAY CLASS
-===================================== */
-
-
-.today-class,
-.last-class,
-.actions{
-
-
-    margin:25px;
-
-
-}
-
-
-
-
-.today-class h2,
-.last-class h2,
-.actions h2{
-
-
-    color:#1b5e20;
-
-    font-size:28px;
-
-    margin-bottom:20px;
-
-
-}
-
-
-
-
-
-.today-grid{
-
-
-    display:grid;
-
-
-    grid-template-columns:
-
-    repeat(4,1fr);
-
-
-    gap:20px;
-
-
-}
-
-
-
-
-
-.info-card{
-
-
-    background:white;
-
-
-    padding:25px;
-
-
-    border-radius:18px;
-
-
-    border-left:
-
-    6px solid #20b358;
-
-
-
-    box-shadow:
-
-    0 6px 18px rgba(0,0,0,0.1);
-
-
-}
-
-
-
-
-
-.info-card span{
-
-
-    color:#555;
-
-
-}
-
-
-
-.info-card h3{
-
-
-    margin-top:15px;
-
-    color:#1b5e20;
-
-    font-size:24px;
-
-
-}
-
-
-
-
-
-
-
-
-
-/* =====================================
-   PREVIOUS CLASS
-===================================== */
-
-
-
-.summary-card{
-
-
-    background:white;
-
-
-    padding:25px;
-
-
-    border-radius:18px;
-
-
-    box-shadow:
-
-    0 6px 18px rgba(0,0,0,0.1);
-
-
-}
-
-
-
-
-.summary-card p{
-
-
-    margin:12px 0;
-
-    font-size:16px;
-
-
-}
-
-
-
-
-
-.absent-students ul{
-
-
-    margin-top:10px;
-
-    padding-left:20px;
-
-
-}
-
-
-
-
-
-
-
-
-
-/* =====================================
-   QUICK ACTIONS
-===================================== */
-
-
-.button-grid{
-
-
-    display:grid;
-
-
-    grid-template-columns:
-
-    repeat(3,1fr);
-
-
-    gap:20px;
-
-
-}
-
-
-
-
-.button-grid button{
-
-
-    padding:18px;
-
-
-    border:none;
-
-
-    border-radius:15px;
-
-
-    background:#1b5e20;
-
-
-    color:white;
-
-
-    font-size:17px;
-
-
-    cursor:pointer;
-
-
-    transition:.3s;
-
-
-}
-
-
-
-
-
-.button-grid button:hover{
-
-
-    background:#154a19;
-
-
-    transform:translateY(-3px);
-
-
-}
-
-
-
-
-
-
-
-
-
-/* =====================================
-   MOBILE
-===================================== */
-
-
-@media(max-width:900px){
-
-
-
-.header{
-
-
-    flex-direction:column;
-
-    gap:20px;
-
-    text-align:center;
-
-
-}
-
-
-
-.today-grid{
-
-
-    grid-template-columns:
-
-    repeat(2,1fr);
-
-
-}
-
-
-
-.button-grid{
-
-
-    grid-template-columns:
-
-    repeat(2,1fr);
-
-
-}
-
-
-
-}
-
-
-
-
-@media(max-width:600px){
-
-
-
-.notification-card,
-.announcement-section,
-.today-class,
-.last-class,
-.actions{
-
-
-    margin:15px;
-
-
-}
-
-
-
-
-.header h1{
-
-
-    font-size:28px;
-
-
-}
-
-
-
-.today-grid{
-
-
-    grid-template-columns:1fr;
-
-
-}
-
-
-
-.button-grid{
-
-
-    grid-template-columns:1fr;
-
-
-}
-
-
-
-.announcement-header h2{
-
-
-    font-size:22px;
-
-
-}
-
-
-
-.notify-buttons{
-
-
-    flex-direction:column;
-
-
-}
-
-
-}
-/* =====================================
-   ENABLE NOTIFICATION BUTTON
-===================================== */
-
-.notification-btn {
-
-    background: linear-gradient(
-        135deg,
-        #ffffff,
-        #f1f8e9
-    );
-
-    color: #1b5e20;
-
-    border: 2px solid #1b5e20;
-
-    padding: 14px 28px;
-
-    border-radius: 14px;
-
-    font-size: 16px;
-
-    font-weight: 700;
-
-    cursor: pointer;
+    padding: 22px 32px;
 
     display: flex;
 
+    justify-content: space-between;
+
     align-items: center;
+
+    gap: 30px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.12);
+
+}
+
+
+/* ======================================
+   HEADER LEFT
+   ====================================== */
+
+.header > div:first-child {
+
+    flex: 1;
+
+}
+
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: clamp(
+        28px,
+        3vw,
+        42px
+    );
+
+    line-height: 1.15;
+
+}
+
+
+.header p {
+
+    margin: 8px 0 0;
+
+    font-size: clamp(
+        16px,
+        1.8vw,
+        22px
+    );
+
+    opacity: 0.95;
+
+}
+
+
+/* ======================================
+   USER BOX
+   ====================================== */
+
+.user-box {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 230px;
+
+}
+
+
+.user-box h2 {
+
+    margin: 0;
+
+    font-size: clamp(
+        20px,
+        2vw,
+        28px
+    );
+
+    text-align: center;
+
+}
+
+
+/* ======================================
+   NOTIFICATION BUTTON
+   ====================================== */
+
+.notification-btn {
+
+    width: 100%;
+
+    max-width: 270px;
+
+    padding: 11px 18px;
+
+    border: 2px solid #1b5e20;
+
+    border-radius: 14px;
+
+    background: #f7faf1;
+
+    color: #145a1d;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+/* ======================================
+   LOGOUT BUTTON
+   ====================================== */
+
+#logoutBtn {
+
+    width: 115px;
+
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #ff1744;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+/* ======================================
+   TABLET
+   ====================================== */
+
+@media (max-width: 768px) {
+
+    .header {
+
+        min-height: auto;
+
+        padding: 18px 20px;
+
+        gap: 18px;
+
+    }
+
+
+    .user-box {
+
+        min-width: 190px;
+
+        gap: 9px;
+
+    }
+
+
+    .notification-btn {
+
+        max-width: 220px;
+
+        padding: 9px 14px;
+
+        font-size: 14px;
+
+    }
+
+
+    #logoutBtn {
+
+        width: 105px;
+
+        padding: 9px 14px;
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* ======================================
+   MOBILE
+   ====================================== */
+
+@media (max-width: 600px) {
+
+    .header {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        text-align: center;
+
+        padding: 18px 14px;
+
+        gap: 14px;
+
+    }
+
+
+    .header > div:first-child {
+
+        text-align: center;
+
+    }
+
+
+    .user-box {
+
+        width: 100%;
+
+        min-width: 0;
+
+        gap: 9px;
+
+    }
+
+
+    .notification-btn {
+
+        width: min(
+            100%,
+            300px
+        );
+
+    }
+
+
+    #logoutBtn {
+
+        width: min(
+            100%,
+            180px
+        );
+
+    }
+
+}
+/* ======================================
+   USER AREA
+   ====================================== */
+
+.user-box {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
 
     justify-content: center;
 
     gap: 10px;
 
-    transition: all 0.3s ease;
-
-    box-shadow:
-        0 5px 15px rgba(0,0,0,0.15);
+    min-width: 190px;
 
 }
 
 
-/* Hover */
+/* ======================================
+   VOLUNTEER NAME
+   ====================================== */
+
+.user-box h2 {
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    text-align: right;
+
+}
+
+
+/* ======================================
+   NOTIFICATION BUTTON
+   ====================================== */
+
+.notification-btn {
+
+    width: 220px;
+
+    min-height: 46px;
+
+    padding: 10px 16px;
+
+    border: 2px solid #1b5e20;
+
+    border-radius: 12px;
+
+    background: #f7faf1;
+
+    color: #145a1d;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+
+}
+
 
 .notification-btn:hover {
 
-    background: #1b5e20;
-
-    color: white;
-
-    transform: translateY(-3px);
+    transform: translateY(-1px);
 
     box-shadow:
-        0 8px 20px rgba(0,0,0,0.25);
+        0 4px 10px rgba(0,0,0,0.12);
 
 }
 
 
-
-/* Click effect */
-
-.notification-btn:active {
-
-    transform: scale(0.96);
-
-}
-
-
-
-/* =====================================
-   USER ACTION BUTTON GROUP
-===================================== */
-
-
-.user-actions {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 18px;
-
-    margin-top: 15px;
-
-}
-
-
-
-/* Logout Button */
+/* ======================================
+   LOGOUT
+   ====================================== */
 
 #logoutBtn {
 
+    width: 115px;
 
-    background: linear-gradient(
-        135deg,
-        #ff5252,
-        #ff1744
-    );
+    min-height: 44px;
+
+    padding: 10px 16px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #ff1744;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+
+}
 
 
-    color:white;
+#logoutBtn:hover {
 
-    border:none;
+    transform: translateY(-1px);
 
+    opacity: 0.92;
 
-    padding:14px 32px;
-
-
-    border-radius:14px;
+}
 
 
-    font-size:16px;
+/* ======================================
+   MOBILE
+   ====================================== */
+
+@media (max-width: 600px) {
+
+    .user-box {
+
+        width: 100%;
+
+        min-width: 0;
+
+        align-items: center;
+
+        gap: 8px;
+
+    }
 
 
-    font-weight:700;
+    .user-box h2 {
+
+        font-size: 20px;
+
+        text-align: center;
+
+    }
 
 
-    cursor:pointer;
+    .notification-btn {
+
+        width: min(
+            100%,
+            280px
+        );
+
+        min-height: 44px;
+
+        font-size: 14px;
+
+    }
 
 
-    transition:0.3s;
+    #logoutBtn {
 
+        width: min(
+            100%,
+            180px
+        );
+
+        min-height: 42px;
+
+        font-size: 14px;
+
+    }
+
+}
+/* ======================================
+   MAIN SECTION SPACING
+   ====================================== */
+
+.announcement-section,
+.today-class,
+.last-class,
+.actions {
+
+    margin: 20px;
+
+}
+
+
+/* ======================================
+   ANNOUNCEMENT
+   ====================================== */
+
+.announcement-section {
+
+    width: auto;
+
+}
+
+
+.announcement-card {
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    margin-bottom: 14px;
+
+    border-left: 5px solid #20b358;
 
     box-shadow:
-    0 5px 15px rgba(255,0,0,0.25);
+        0 4px 14px rgba(0, 0, 0, .07);
 
 }
 
 
+.announcement-title h3 {
 
-#logoutBtn:hover{
+    color: #1b5e20;
+
+    font-size: 19px;
+
+    margin: 0;
+
+}
 
 
-    transform:translateY(-3px);
+.announcement-message {
 
+    margin-top: 10px;
+
+    color: #333;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+}
+
+
+.announcement-date {
+
+    margin-top: 10px;
+
+    color: #777;
+
+    font-size: 13px;
+
+}
+
+
+/* ======================================
+   SECTION HEADINGS
+   ====================================== */
+
+.today-class h2,
+.last-class h2,
+.actions h2 {
+
+    color: #1b5e20;
+
+    font-size: 26px;
+
+    margin-bottom: 16px;
+
+}
+
+
+/* ======================================
+   TODAY CLASS GRID
+   ====================================== */
+
+.today-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+}
+
+
+.info-card {
+
+    background: #ffffff;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    border-left: 5px solid #20b358;
 
     box-shadow:
-    0 8px 20px rgba(255,0,0,0.35);
+        0 4px 14px rgba(0, 0, 0, .07);
+
+    min-width: 0;
 
 }
 
 
+.info-card span {
 
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
+    color: #666;
 
-
-@media(max-width:600px){
-
-
-.user-actions{
-
-
-    flex-direction:column;
-
-
-    width:100%;
-
+    font-size: 14px;
 
 }
 
 
-.notification-btn,
-#logoutBtn{
+.info-card h3 {
 
+    margin-top: 10px;
 
-    width:90%;
+    color: #1b5e20;
 
+    font-size: 21px;
+
+    overflow-wrap: anywhere;
 
 }
 
+
+/* ======================================
+   PREVIOUS CLASS
+   ====================================== */
+
+.summary-card {
+
+    background: #ffffff;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, .07);
+
+}
+
+
+.summary-card p {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #eeeeee;
+
+    font-size: 15px;
+
+}
+
+
+.summary-card p:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.summary-card strong {
+
+    color: #1b5e20;
+
+}
+
+
+.summary-card span {
+
+    text-align: right;
+
+    color: #333;
+
+}
+
+
+/* ======================================
+   ABSENT STUDENTS
+   ====================================== */
+
+.absent-students {
+
+    margin-top: 16px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #eeeeee;
+
+}
+
+
+.absent-students strong {
+
+    color: #1b5e20;
+
+}
+
+
+.absent-students ul {
+
+    margin-top: 8px;
+
+    padding-left: 20px;
+
+}
+
+
+/* ======================================
+   QUICK ACTIONS
+   ====================================== */
+
+.button-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+
+.button-grid button {
+
+    background: #ffffff;
+
+    color: #1b5e20;
+
+    border: none;
+
+    border-left: 5px solid #20b358;
+
+    border-radius: 15px;
+
+    padding: 20px 15px;
+
+    min-height: 82px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, .07);
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease;
+
+}
+
+
+.button-grid button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, .11);
+
+}
+
+
+/* ======================================
+   TABLET
+   ====================================== */
+
+@media (max-width: 1000px) {
+
+    .today-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .button-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ======================================
+   MOBILE
+   ====================================== */
+
+@media (max-width: 600px) {
+
+    .announcement-section,
+    .today-class,
+    .last-class,
+    .actions {
+
+        margin: 14px;
+
+    }
+
+
+    .today-class h2,
+    .last-class h2,
+    .actions h2 {
+
+        font-size: 23px;
+
+        margin-bottom: 12px;
+
+    }
+
+
+    .today-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+    }
+
+
+    .info-card {
+
+        padding: 16px;
+
+        border-radius: 13px;
+
+    }
+
+
+    .info-card h3 {
+
+        font-size: 20px;
+
+    }
+
+
+    .button-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+    }
+
+
+    .button-grid button {
+
+        min-height: 65px;
+
+        padding: 15px;
+
+        font-size: 15px;
+
+    }
+
+
+    .summary-card {
+
+        padding: 16px;
+
+        border-radius: 13px;
+
+    }
+
+
+    .summary-card p {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 3px;
+
+    }
+
+
+    .summary-card span {
+
+        text-align: left;
+
+    }
+
+
+    .announcement-card {
+
+        padding: 15px;
+
+        border-radius: 13px;
+
+    }
+
+
+    .announcement-message {
+
+        font-size: 14px;
+
+    }
+
+}
+/* ======================================
+   SMALL DEVICES
+====================================== */
+
+@media (max-width: 400px) {
+
+    .header {
+
+        padding: 12px 10px;
+
+        gap: 6px;
+
+    }
+
+
+    .header h1 {
+
+        font-size: 23px;
+
+        line-height: 1.15;
+
+    }
+
+
+    .header p {
+
+        font-size: 13px;
+
+        margin-top: 2px;
+
+    }
+
+
+    .user-box {
+
+        gap: 6px;
+
+    }
+
+
+    .user-box h2 {
+
+        font-size: 18px;
+
+    }
+
+
+    .notification-btn {
+
+        width: 100%;
+
+        max-width: 270px;
+
+        min-height: 40px;
+
+        padding: 8px 12px;
+
+        font-size: 13px;
+
+        border-radius: 10px;
+
+    }
+
+
+    #logoutBtn {
+
+        width: 130px;
+
+        min-height: 40px;
+
+        padding: 8px 12px;
+
+        font-size: 13px;
+
+        border-radius: 10px;
+
+    }
+
+
+    /* ==============================
+       MAIN SECTIONS
+    ============================== */
+
+    .announcement-section,
+    .today-class,
+    .last-class,
+    .actions {
+
+        margin: 12px;
+
+    }
+
+
+    /* ==============================
+       ANNOUNCEMENT
+    ============================== */
+
+    .announcement-card {
+
+        padding: 14px;
+
+        border-radius: 12px;
+
+    }
+
+
+    .announcement-title h3 {
+
+        font-size: 17px;
+
+    }
+
+
+    .announcement-message {
+
+        font-size: 14px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .announcement-date {
+
+        font-size: 12px;
+
+    }
+
+
+    /* ==============================
+       SECTION HEADINGS
+    ============================== */
+
+    .today-class h2,
+    .last-class h2,
+    .actions h2 {
+
+        font-size: 21px;
+
+        margin-bottom: 10px;
+
+    }
+
+
+    /* ==============================
+       TODAY CLASS
+    ============================== */
+
+    .today-grid {
+
+        gap: 9px;
+
+    }
+
+
+    .info-card {
+
+        padding: 14px;
+
+        border-radius: 12px;
+
+    }
+
+
+    .info-card span {
+
+        font-size: 13px;
+
+    }
+
+
+    .info-card h3 {
+
+        font-size: 19px;
+
+        margin-top: 7px;
+
+    }
+
+
+    /* ==============================
+       PREVIOUS CLASS
+    ============================== */
+
+    .summary-card {
+
+        padding: 14px;
+
+        border-radius: 12px;
+
+    }
+
+
+    .summary-card p {
+
+        padding: 8px 0;
+
+        font-size: 14px;
+
+    }
+
+
+    .absent-students {
+
+        margin-top: 12px;
+
+        padding-top: 12px;
+
+    }
+
+
+    /* ==============================
+       QUICK ACTIONS
+    ============================== */
+
+    .button-grid {
+
+        gap: 8px;
+
+    }
+
+
+    .button-grid button {
+
+        min-height: 60px;
+
+        padding: 13px;
+
+        border-radius: 12px;
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* ======================================
+   EXTRA SMALL PHONES
+   320px - 360px
+====================================== */
+
+@media (max-width: 360px) {
+
+    .header h1 {
+
+        font-size: 21px;
+
+    }
+
+
+    .header p {
+
+        font-size: 12px;
+
+    }
+
+
+    .user-box h2 {
+
+        font-size: 17px;
+
+    }
+
+
+    .notification-btn {
+
+        max-width: 250px;
+
+        font-size: 12px;
+
+        min-height: 38px;
+
+    }
+
+
+    #logoutBtn {
+
+        width: 120px;
+
+        min-height: 38px;
+
+        font-size: 12px;
+
+    }
+
+
+    .announcement-section,
+    .today-class,
+    .last-class,
+    .actions {
+
+        margin: 10px;
+
+    }
+
+
+    .today-class h2,
+    .last-class h2,
+    .actions h2 {
+
+        font-size: 20px;
+
+    }
+
+
+    .info-card {
+
+        padding: 13px;
+
+    }
+
+
+    .info-card h3 {
+
+        font-size: 18px;
+
+    }
+
+
+    .button-grid button {
+
+        min-height: 56px;
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* ======================================
+   LARGE DESKTOP
+====================================== */
+
+@media (min-width: 1400px) {
+
+    .header,
+    .announcement-section,
+    .today-class,
+    .last-class,
+    .actions {
+
+        max-width: 1400px;
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
 
 }

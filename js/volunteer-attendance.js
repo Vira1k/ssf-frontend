@@ -48,7 +48,7 @@ if(!token || !user){
 
 
     window.location.href =
-    "../login.html";
+    "../index.html";
 
 
 }
@@ -63,7 +63,7 @@ else if(user.role !== "ADMIN"){
 
 
     window.location.href =
-    "../login.html";
+    "../index.html";
 
 
 }

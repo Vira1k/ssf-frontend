@@ -1,1060 +1,879 @@
 // ======================================
 // STUDENT MANAGEMENT
+// PART 1
 // ======================================
-
 
 const API_URL = API_BASE_URL;
 
+const token = localStorage.getItem("token");
 
-const token =
-localStorage.getItem("token");
-
-
+// ======================================
+// CACHE
+// ======================================
 
 let students = [];
-
 let groups = [];
 
 let editStudentId = null;
-
 let deleteStudentId = null;
 
+let studentCache = null;
+let studentCacheTime = 0;
 
-
-
+const STUDENT_CACHE_DURATION = 60000; // 60 Seconds
 
 // ======================================
 // DOM ELEMENTS
 // ======================================
 
+const mahagunTable =
+    document.getElementById("mahagunTable");
 
-const studentTable =
-document.getElementById("studentTable");
+const golflinkTable =
+    document.getElementById("golflinkTable");
 
+const mahagunCount =
+    document.getElementById("mahagunCount");
+
+const golflinkCount =
+    document.getElementById("golflinkCount");
 
 const searchInput =
-document.getElementById("searchStudent");
-
+    document.getElementById("searchStudent");
 
 const studentModal =
-document.getElementById("studentModal");
-
+    document.getElementById("studentModal");
 
 const deleteModal =
-document.getElementById("deleteModal");
-
+    document.getElementById("deleteModal");
 
 const studentForm =
-document.getElementById("studentForm");
-
+    document.getElementById("studentForm");
 
 const modalTitle =
-document.getElementById("modalTitle");
+    document.getElementById("modalTitle");
 
+const groupSelect =
+    document.getElementById("groupId");
 
+// ======================================
+// LOGIN CHECK
+// ======================================
 
+if (!token) {
 
+    window.location.replace("../index.html");
 
+}
 
 // ======================================
 // HEADERS
 // ======================================
 
-
-function authHeaders(){
+function authHeaders() {
 
     return {
 
-        Authorization:
-        `Bearer ${token}`
+        Authorization: `Bearer ${token}`
 
     };
 
 }
 
-
-
-function jsonHeaders(){
+function jsonHeaders() {
 
     return {
 
-        "Content-Type":
-        "application/json",
+        "Content-Type": "application/json",
 
-        Authorization:
-        `Bearer ${token}`
+        Authorization: `Bearer ${token}`
 
     };
 
 }
 
+// ======================================
+// HELPERS
+// ======================================
 
+function closeStudentModal() {
 
+    studentModal.style.display = "none";
 
+    studentForm.reset();
 
+    editStudentId = null;
+
+}
+
+function closeDeleteModal() {
+
+    deleteModal.style.display = "none";
+
+    deleteStudentId = null;
+
+}
 // ======================================
 // LOAD GROUPS
 // ======================================
 
+async function loadGroups() {
 
-async function loadGroups(){
+    try {
 
-
-    try{
-
-
-        const response =
-        await fetch(
-
-            `${API_URL}/groups`,
-
+        const response = await fetch(
+            `${API_URL}/groups/dropdown`,
             {
-
-                headers:
-                authHeaders()
-
+                headers: authHeaders()
             }
-
         );
 
+        if (!response.ok) {
+            throw new Error("Unable to load groups.");
+        }
 
+        const result = await response.json();
 
-        const result =
-        await response.json();
-
-
-
-        const groupSelect =
-        document.getElementById("groupId");
-
-
-
-        if(!groupSelect)
-        return;
-
-
+        if (!groupSelect) return;
 
         groupSelect.innerHTML = `
-
-        <option value="">
-        Select Group
-        </option>
-
+            <option value="">
+                Select Group
+            </option>
         `;
 
+        if (!result.success) return;
 
-
-        if(result.success){
-
-
-            groups =
+        groups =
             result.groups ||
             result.data ||
             [];
 
+        let options = "";
 
+        for (const group of groups) {
 
-            groups.forEach(group=>{
-
-
-                groupSelect.innerHTML += `
-
+            options += `
                 <option value="${group.id}">
-
-                ${group.name}
-
+                    ${group.name}
                 </option>
-
-                `;
-
-
-            });
-
+            `;
 
         }
 
+        groupSelect.innerHTML += options;
 
     }
 
-
-    catch(error){
-
+    catch (error) {
 
         console.error(
             "Load Groups Error:",
             error
         );
 
-
     }
 
-
 }
-
-
-
-
-
 
 // ======================================
 // LOAD STUDENTS
 // ======================================
 
+async function loadStudents(forceRefresh = false) {
 
-async function loadStudents(){
+    try {
 
+        // Return Cached Data
+        if (
+            !forceRefresh &&
+            studentCache &&
+            (Date.now() - studentCacheTime) <
+                STUDENT_CACHE_DURATION
+        ) {
 
-    try{
+            students = studentCache;
 
+            renderStudents(students);
 
-        const response =
-        await fetch(
+            return;
 
+        }
+
+        const response = await fetch(
             `${API_URL}/students`,
-
             {
-
-                headers:
-                authHeaders()
-
+                headers: authHeaders()
             }
-
         );
 
+        if (!response.ok) {
+            throw new Error("Unable to load students.");
+        }
 
+        const result = await response.json();
 
-        const result =
-        await response.json();
+        if (!result.success) {
+            throw new Error(result.message);
+        }
 
-
-
-        if(result.success){
-
-
-            students =
+        students =
             result.students ||
             result.data ||
             [];
 
+            console.log("Students:", students);
 
+console.log("Total Students:", students.length);
 
-            renderStudents(
-                students
-            );
+console.log("First Student:", students[0]);
 
+        // Save Cache
+        studentCache = students;
+        studentCacheTime = Date.now();
 
-        }
-
+        renderStudents(students);
 
     }
 
-
-    catch(error){
-
+    catch (error) {
 
         console.error(
             "Load Students Error:",
             error
         );
 
-
-        alert(
-            "Unable to load students."
-        );
-
-
     }
 
-
 }
-
-
-
-
-
-
 // ======================================
 // RENDER STUDENTS
 // ======================================
 
+function renderStudents(list) {
 
-function renderStudents(list){
+    const mahagunStudents = [];
+    const golflinkStudents = [];
 
+    for (const student of list) {
 
-    studentTable.innerHTML = "";
+        const camp =
+            (student.group?.camp?.name || "")
+                .toLowerCase();
 
+        if (camp === "mahagun") {
 
+            mahagunStudents.push(student);
 
-    if(list.length === 0){
+        }
 
+        else if (camp === "golflink") {
 
-        studentTable.innerHTML = `
+            golflinkStudents.push(student);
 
-        <tr>
+        }
 
-        <td colspan="8">
+    }
 
-        No Students Found
+    mahagunCount.textContent =
+        `${mahagunStudents.length} Students`;
 
-        </td>
+    golflinkCount.textContent =
+        `${golflinkStudents.length} Students`;
 
-        </tr>
+    renderTable(
+        mahagunTable,
+        mahagunStudents
+    );
 
+    renderTable(
+        golflinkTable,
+        golflinkStudents
+    );
+
+}
+
+// ======================================
+// RENDER TABLE
+// ======================================
+
+function renderTable(table, list) {
+
+    if (!table) return;
+
+    if (list.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    No Students Found
+                </td>
+            </tr>
         `;
-
 
         return;
 
     }
 
+    let html = "";
 
+    for (const student of list) {
 
-
-    list.forEach(student=>{
-
-
-        studentTable.innerHTML += `
-
+        html += `
 
         <tr>
 
+            <td>${student.studentCode || "-"}</td>
 
-        <td>
-        ${student.studentCode || "-"}
-        </td>
+            <td>${student.fullName}</td>
 
+            <td>${student.fatherName || "-"}</td>
 
+            <td>${student.gender || "-"}</td>
 
-        <td>
+            <td>${student.group?.name || "-"}</td>
 
-        <img
+            <td>
 
-        src="${
-        student.profilePhoto ||
-        "../assets/student.png"
-        }"
+                ${
+                    student.isActive
+                        ? `<span class="active-badge">Active</span>`
+                        : `<span class="inactive-badge">Inactive</span>`
+                }
 
-        width="45"
+            </td>
 
-        height="45"
+            <td>
 
-        style="
-        border-radius:50%;
-        object-fit:cover;
-        "
+                <button
+                    class="edit-btn"
+                    onclick="editStudent(${student.id})">
 
-        >
+                    Edit
 
-        </td>
+                </button>
 
+                <button
+                    class="delete-btn"
+                    onclick="deleteStudent(${student.id})">
 
+                    Delete
 
+                </button>
 
-        <td>
-        ${student.fullName}
-        </td>
-
-
-
-
-        <td>
-        ${student.fatherName || "-"}
-        </td>
-
-
-
-
-        <td>
-        ${student.gender || "-"}
-        </td>
-
-
-
-
-        <td>
-        ${student.group?.name || "-"}
-        </td>
-
-
-
-
-        <td>
-
-        ${
-        student.isActive
-
-        ?
-
-        `<span class="active-badge">
-        Active
-        </span>`
-
-        :
-
-        `<span class="inactive-badge">
-        Inactive
-        </span>`
-
-        }
-
-        </td>
-
-
-
-
-        <td>
-
-
-        <button
-
-        class="edit-btn"
-
-        onclick="editStudent(${student.id})">
-
-        Edit
-
-        </button>
-
-
-
-
-        <button
-
-        class="delete-btn"
-
-        onclick="deleteStudent(${student.id})">
-
-        Delete
-
-        </button>
-
-
-
-        </td>
-
-
+            </td>
 
         </tr>
 
-
         `;
 
+    }
 
-    });
+    table.innerHTML = html;
 
+}
+// ======================================
+// RENDER STUDENTS
+// ======================================
+
+function renderStudents(list) {
+
+    const mahagunStudents = [];
+    const golflinkStudents = [];
+
+    for (const student of list) {
+
+        const camp =
+            (student.group?.camp?.name || "")
+                .toLowerCase();
+
+        if (camp === "mahagun") {
+
+            mahagunStudents.push(student);
+
+        }
+
+        else if (camp === "golflink") {
+
+            golflinkStudents.push(student);
+
+        }
+
+    }
+
+    mahagunCount.textContent =
+        `${mahagunStudents.length} Students`;
+
+    golflinkCount.textContent =
+        `${golflinkStudents.length} Students`;
+
+    renderTable(
+        mahagunTable,
+        mahagunStudents
+    );
+
+    renderTable(
+        golflinkTable,
+        golflinkStudents
+    );
 
 }
 
+// ======================================
+// RENDER TABLE
+// ======================================
 
+function renderTable(table, list) {
 
+    if (!table) return;
 
+    if (list.length === 0) {
 
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    No Students Found
+                </td>
+            </tr>
+        `;
 
+        return;
 
+    }
+
+    let html = "";
+
+    for (const student of list) {
+
+        html += `
+
+        <tr>
+
+            <td>${student.studentCode || "-"}</td>
+
+            <td>${student.fullName}</td>
+
+            <td>${student.fatherName || "-"}</td>
+
+            <td>${student.gender || "-"}</td>
+
+            <td>${student.group?.name || "-"}</td>
+
+            <td>
+
+                ${
+                    student.isActive
+                        ? `<span class="active-badge">Active</span>`
+                        : `<span class="inactive-badge">Inactive</span>`
+                }
+
+            </td>
+
+            <td>
+
+                <button
+                    class="edit-btn"
+                    onclick="editStudent(${student.id})">
+
+                    Edit
+
+                </button>
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteStudent(${student.id})">
+
+                    Delete
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    }
+
+    table.innerHTML = html;
+
+}
 // ======================================
 // EDIT STUDENT
 // ======================================
 
-
-function editStudent(id){
-
+function editStudent(id) {
 
     const student =
-    students.find(
-        item=>item.id===id
-    );
+        students.find(student => student.id === id);
 
+    if (!student) return;
 
+    editStudentId = id;
 
-    if(!student)
-    return;
-
-
-
-    editStudentId=id;
-
-
-
-    modalTitle.textContent =
-    "Edit Student";
-
-
+    modalTitle.textContent = "Edit Student";
 
     document.getElementById("fullName").value =
-    student.fullName || "";
-
+        student.fullName || "";
 
     document.getElementById("fatherName").value =
-    student.fatherName || "";
-
+        student.fatherName || "";
 
     document.getElementById("motherName").value =
-    student.motherName || "";
-
+        student.motherName || "";
 
     document.getElementById("gender").value =
-    student.gender || "";
-
+        student.gender || "";
 
     document.getElementById("dob").value =
-    student.dob
-    ?
-    student.dob.substring(0,10)
-    :
-    "";
-
+        student.dob
+            ? student.dob.substring(0, 10)
+            : "";
 
     document.getElementById("phone").value =
-    student.phone || "";
-
+        student.phone || "";
 
     document.getElementById("address").value =
-    student.address || "";
-
+        student.address || "";
 
     document.getElementById("profilePhoto").value =
-    student.profilePhoto || "";
-
+        student.profilePhoto || "";
 
     document.getElementById("groupId").value =
-    student.groupId || "";
-
+        student.groupId || "";
 
     document.getElementById("isActive").value =
-    String(student.isActive);
+        String(student.isActive);
 
-
-
-    studentModal.style.display =
-    "flex";
-
+    studentModal.style.display = "flex";
 
 }
 
+// ======================================
+// OPEN ADD STUDENT MODAL
+// ======================================
 
+function openAddStudentModal() {
 
+    editStudentId = null;
 
+    studentForm.reset();
 
+    modalTitle.textContent = "Add Student";
 
+    document.getElementById("isActive").value = "true";
 
+    studentModal.style.display = "flex";
+
+}
 // ======================================
 // SAVE STUDENT
 // ======================================
 
+studentForm.addEventListener("submit", async function (e) {
 
-studentForm.addEventListener(
-"submit",
+    e.preventDefault();
 
-async function(e){
+    const saveBtn =
+        studentForm.querySelector("button[type='submit']");
 
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
 
-e.preventDefault();
+    const data = {
 
+        fullName:
+            document.getElementById("fullName").value.trim(),
 
+        fatherName:
+            document.getElementById("fatherName").value.trim(),
 
+        motherName:
+            document.getElementById("motherName").value.trim(),
 
-const data={
+        gender:
+            document.getElementById("gender").value,
 
+        dob:
+            document.getElementById("dob").value,
 
-fullName:
-document.getElementById("fullName").value.trim(),
+        phone:
+            document.getElementById("phone").value.trim(),
 
+        address:
+            document.getElementById("address").value.trim(),
 
-fatherName:
-document.getElementById("fatherName").value.trim(),
+        profilePhoto:
+            document.getElementById("profilePhoto").value.trim(),
 
+        groupId:
+            Number(
+                document.getElementById("groupId").value
+            ),
 
-motherName:
-document.getElementById("motherName").value.trim(),
+        isActive:
+            document.getElementById("isActive").value === "true"
 
+    };
 
-gender:
-document.getElementById("gender").value,
+    try {
 
+        let response;
 
-dob:
-document.getElementById("dob").value,
+        if (editStudentId) {
 
+            response = await fetch(
 
-phone:
-document.getElementById("phone").value.trim(),
+                `${API_URL}/students/${editStudentId}`,
 
+                {
 
-address:
-document.getElementById("address").value.trim(),
+                    method: "PUT",
 
+                    headers: jsonHeaders(),
 
-profilePhoto:
-document.getElementById("profilePhoto").value.trim(),
+                    body: JSON.stringify(data)
 
+                }
 
-groupId:
-Number(
-document.getElementById("groupId").value
-),
+            );
 
+        }
 
-isActive:
-document.getElementById("isActive").value==="true"
+        else {
 
+            response = await fetch(
 
-};
+                `${API_URL}/students`,
 
+                {
 
+                    method: "POST",
 
+                    headers: jsonHeaders(),
 
-try{
+                    body: JSON.stringify(data)
 
+                }
 
-let response;
+            );
 
+        }
 
+        const result = await response.json();
 
-if(editStudentId){
+        if (!response.ok || !result.success) {
 
+            throw new Error(
+                result.message || "Unable to save student."
+            );
 
-response =
-await fetch(
+        }
 
-`${API_URL}/students/${editStudentId}`,
+        // Clear Cache
+        studentCache = null;
+        studentCacheTime = 0;
 
-{
+        closeStudentModal();
 
-method:"PUT",
+        saveBtn.textContent = "Saved";
 
-headers:
-jsonHeaders(),
+        await loadStudents(true);
 
-body:
-JSON.stringify(data)
+    }
 
-}
+    catch (error) {
 
-);
+        console.error(error);
 
+    }
 
-}
+    finally {
 
-else{
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Student";
 
-
-response =
-await fetch(
-
-`${API_URL}/students`,
-
-{
-
-method:"POST",
-
-headers:
-jsonHeaders(),
-
-body:
-JSON.stringify(data)
-
-}
-
-);
-
-
-}
-
-
-
-
-const result =
-await response.json();
-
-
-
-
-if(!result.success){
-
-
-alert(
-result.message
-);
-
-return;
-
-
-}
-
-
-
-alert(
-result.message
-);
-
-
-
-studentModal.style.display =
-"none";
-
-
-studentForm.reset();
-
-
-editStudentId=null;
-
-
-loadStudents();
-
-
-
-}
-
-
-catch(error){
-
-
-console.error(error);
-
-
-alert(
-"Unable to save student."
-);
-
-
-}
-
-
+    }
 
 });
-
-
-
-
-
-
-
-
 // ======================================
 // DELETE STUDENT
 // ======================================
 
+function deleteStudent(id) {
 
-function deleteStudent(id){
+    deleteStudentId = id;
 
-
-deleteStudentId=id;
-
-
-deleteModal.style.display =
-"flex";
-
+    deleteModal.style.display = "flex";
 
 }
 
-
-
-
-
-
+// ======================================
+// CONFIRM DELETE
+// ======================================
 
 document
 .getElementById("confirmDelete")
-.addEventListener(
+.addEventListener("click", async () => {
 
-"click",
+    if (!deleteStudentId) return;
 
-async()=>{
+    const deleteBtn =
+        document.getElementById("confirmDelete");
 
+    deleteBtn.disabled = true;
+    deleteBtn.textContent = "Deleting...";
 
-if(!deleteStudentId)
-return;
+    try {
 
+        const response = await fetch(
 
+            `${API_URL}/students/${deleteStudentId}`,
 
-try{
+            {
 
+                method: "DELETE",
 
-const response =
-await fetch(
+                headers: authHeaders()
 
-`${API_URL}/students/${deleteStudentId}`,
+            }
 
-{
+        );
 
-method:"DELETE",
+        const result = await response.json();
 
-headers:
-authHeaders()
+        if (!response.ok || !result.success) {
 
-}
+            throw new Error(
+                result.message ||
+                "Unable to delete student."
+            );
 
-);
+        }
 
+        // Clear Cache
+        studentCache = null;
+        studentCacheTime = 0;
 
+        closeDeleteModal();
 
+        await loadStudents(true);
 
-const result =
-await response.json();
+    }
 
+    catch (error) {
 
+        console.error(error);
 
-alert(
-result.message
-);
+    }
 
+    finally {
 
+        deleteBtn.disabled = false;
+        deleteBtn.textContent = "Delete";
 
-deleteModal.style.display =
-"none";
+    }
 
-
-deleteStudentId=null;
-
-
-loadStudents();
-
-
-
-}
-
-catch(error){
-
-
-console.error(error);
-
-
-alert(
-"Unable to delete student."
-);
-
-
-}
-
-
-
-}
-
-);
-
-
-
-
-
-
+});
 
 // ======================================
 // CANCEL DELETE
 // ======================================
 
-
 document
 .getElementById("cancelDelete")
-.addEventListener(
-
-"click",
-
-()=>{
-
-
-deleteModal.style.display =
-"none";
-
-
-deleteStudentId=null;
-
-
-}
-
-);
-
-
-
-
-
-
+.addEventListener("click", closeDeleteModal);
 
 // ======================================
 // CLOSE MODAL
 // ======================================
 
-
 document
 .getElementById("closeModal")
-.addEventListener(
-
-"click",
-
-()=>{
-
-
-studentModal.style.display =
-"none";
-
-
-studentForm.reset();
-
-
-editStudentId=null;
-
-
-}
-
-);
-
-
-
-
+.addEventListener("click", closeStudentModal);
 
 document
 .getElementById("cancelBtn")
-.addEventListener(
-
-"click",
-
-()=>{
-
-
-studentModal.style.display =
-"none";
-
-
-studentForm.reset();
-
-
-editStudentId=null;
-
-
-}
-
-);
-
-
-
-
-
-
+.addEventListener("click", closeStudentModal);
 
 // ======================================
-// SEARCH
+// SEARCH (Debounced)
 // ======================================
 
+let searchTimer = null;
 
-searchInput.addEventListener(
+searchInput.addEventListener("input", () => {
 
-"keyup",
+    clearTimeout(searchTimer);
 
-()=>{
+    searchTimer = setTimeout(() => {
 
+        const keyword =
+            searchInput.value
+                .trim()
+                .toLowerCase();
 
-const keyword =
-searchInput.value
-.toLowerCase();
+        if (!keyword) {
 
+            renderStudents(students);
 
+            return;
 
-const filtered =
-students.filter(student=>{
+        }
 
+        const filtered = students.filter(student =>
 
-return (
+            student.fullName
+                ?.toLowerCase()
+                .includes(keyword)
 
-student.fullName
-?.toLowerCase()
-.includes(keyword)
+            ||
 
+            student.studentCode
+                ?.toLowerCase()
+                .includes(keyword)
 
-||
+            ||
 
-student.studentCode
-?.toLowerCase()
-.includes(keyword)
+            (student.fatherName || "")
+                .toLowerCase()
+                .includes(keyword)
 
+            ||
 
-||
+            (student.group?.name || "")
+                .toLowerCase()
+                .includes(keyword)
 
-(student.fatherName || "")
-.toLowerCase()
-.includes(keyword)
+        );
 
+        renderStudents(filtered);
 
-||
-
-(student.group?.name || "")
-.toLowerCase()
-.includes(keyword)
-
-
-);
-
+    }, 200);
 
 });
-
-
-
-renderStudents(filtered);
-
-
-
-}
-
-);
-
-
-
-
-
-
 
 // ======================================
 // OUTSIDE CLICK
 // ======================================
 
+window.addEventListener("click", (e) => {
 
-window.addEventListener(
-"click",
+    if (e.target === studentModal) {
 
-(e)=>{
+        closeStudentModal();
 
+    }
 
-if(e.target===studentModal){
+    if (e.target === deleteModal) {
 
-studentModal.style.display="none";
+        closeDeleteModal();
 
-}
+    }
 
+});
+console.log("students.js loaded");
 
+loadGroups();
 
-if(e.target===deleteModal){
-
-deleteModal.style.display="none";
-
-}
-
-
-}
-
-);
-
-
-
-
-
-
-
-// ======================================
-// INIT
-// ======================================
-
-
-document.addEventListener(
-
-"DOMContentLoaded",
-
-async()=>{
-
-
-await loadGroups();
-
-
-await loadStudents();
-
-
-}
-
-);
+loadStudents();

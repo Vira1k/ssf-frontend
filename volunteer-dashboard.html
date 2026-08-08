@@ -4,333 +4,47 @@
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
 <link rel="manifest" href="manifest.json">
-
 <meta name="theme-color" content="#1b5e20">
-
 
 <title>SSF Volunteer Dashboard</title>
 
-
-<link rel="icon" 
-type="image/png" 
-href="assets/logo.png">
-
-
+<link rel="icon"
+      type="image/png"
+      href="assets/logo.webp">
 
 <link rel="stylesheet" href="css/volunteer-dashboard.css">
-
 <link rel="stylesheet" href="css/responsive.css">
-
-
 
 </head>
 
-
 <body>
-
-
-
-<!-- ================= CLASS NOTIFICATION ================= -->
-
-
-<section class="notification-card" id="classNotification">
-
-
-<div class="notification-header">
-
-<h2>
-🔔 Class Reminder
-</h2>
-
-</div>
-
-
-
-<div class="notification-body">
-
-
-<p id="greetingText">
-Good Morning 👋
-</p>
-
-
-
-<p>
-You have SSF class today.
-</p>
-
-
-
-<div class="class-details">
-
-
-<p>
-🏕 Camp:
-<span id="notifyCamp">-</span>
-</p>
-
-
-
-<p>
-👥 Group:
-<span id="notifyGroup">-</span>
-</p>
-
-
-
-<p>
-📚 Subject:
-<span id="notifySubject">-</span>
-</p>
-
-
-
-<p>
-⏰ Time:
-<span id="notifyTime">-</span>
-</p>
-
-
-
-</div>
-
-
-
-
-<h3>
-Will you be available?
-</h3>
-
-
-
-<div class="notify-buttons">
-
-
-<button 
-id="availableBtn"
-class="yes-btn">
-
-✅ YES, I WILL COME
-
-</button>
-
-
-
-
-<button 
-id="unavailableBtn"
-class="no-btn">
-
-❌ NO, UNAVAILABLE
-
-</button>
-
-
-</div>
-
-
-
-
-
-
-<div 
-id="unavailableForm"
-class="unavailable-form"
-style="display:none;">
-
-
-
-<h3>
-Why are you unavailable?
-</h3>
-
-
-
-<select id="unavailableReason">
-
-
-<option value="">
-Select Reason
-</option>
-
-
-<option value="HEALTH_ISSUE">
-Health Issue
-</option>
-
-
-<option value="COLLEGE_EXAM">
-College / Exam
-</option>
-
-
-<option value="PERSONAL_WORK">
-Personal Work
-</option>
-
-
-<option value="EMERGENCY">
-Emergency
-</option>
-
-
-<option value="OTHER">
-Other
-</option>
-
-
-</select>
-
-
-
-
-<input
-id="alternativeName"
-type="text"
-placeholder="Alternative Volunteer Name">
-
-
-
-<input
-id="alternativeMobile"
-type="text"
-placeholder="Alternative Mobile Number">
-
-
-
-<textarea
-id="alternativeMessage"
-placeholder="Message"></textarea>
-
-
-
-
-<button id="submitUnavailableBtn">
-
-Submit
-
-</button>
-
-
-
-</div>
-
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-<!-- ================= ANNOUNCEMENT ================= -->
-
-
-<section class="announcement-section">
-
-
-
-<div class="announcement-header">
-
-
-<img
-src="assets/logo.png"
-alt="SSF Logo">
-
-
-<div>
-
-
-<h2>
-Latest Announcements
-</h2>
-
-
-<p>
-Important updates from SSF
-</p>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-<div id="announcementContainer">
-
-
-
-<div class="loading-announcement">
-
-Loading announcements...
-
-</div>
-
-
-
-</div>
-
-
-
-
-</section>
-
-
-
-
-
-
-
 
 <!-- ================= HEADER ================= -->
 
-
 <header class="header">
 
-
 <div>
-
 
 <h1>
 Slum Swaraj Foundation
 </h1>
 
-
 <p>
 Volunteer Dashboard
 </p>
 
-
 </div>
 
-
-
 <div class="user-box">
-
 
 <h2 id="volunteerName">
 Volunteer
 </h2>
 
-
-
-<button 
+<button
 id="enableNotificationBtn"
 class="notification-btn">
 
@@ -338,44 +52,44 @@ class="notification-btn">
 
 </button>
 
-
-
-
 <button id="logoutBtn">
 
 Logout
 
 </button>
 
-
 </div>
-
-
 
 </header>
 
 
 
+<!-- ================= ANNOUNCEMENT ================= -->
 
+<section class="announcement-section">
 
+ 
 
+<div id="announcementContainer">
 
+<div class="loading-announcement">
 
+ 
 
+</div>
+
+</div>
+
+</section>
 <!-- ================= TODAY CLASS ================= -->
 
 <section class="today-class">
-
 
 <h2>
 📅 Today's Class
 </h2>
 
-
-
-
 <div class="today-grid">
-
 
 <div class="info-card">
 
@@ -383,76 +97,55 @@ Logout
 👥 Group
 </span>
 
-
 <h3 id="groupName">
 Not Assigned
 </h3>
-
 
 </div>
 
 
 
-
-
 <div class="info-card">
-
 
 <span>
 📚 Subject
 </span>
 
-
 <h3 id="subjectName">
 -
 </h3>
-
 
 </div>
 
 
 
-
-
 <div class="info-card">
-
 
 <span>
 📅 Teaching Day
 </span>
 
-
 <h3 id="teachingDay">
 -
 </h3>
 
-
 </div>
-
-
 
 
 
 <div class="info-card">
 
-
 <span>
 🕒 Teaching Time
 </span>
-
 
 <h3 id="teachingTime">
 -
 </h3>
 
-
 </div>
 
-
-
-
 </div>
-
 
 </section>
 
@@ -460,46 +153,30 @@ Not Assigned
 
 
 
-
-
-
-
 <!-- ================= PREVIOUS CLASS ================= -->
 
-
 <section class="last-class">
-
 
 <h2>
 📖 Previous Class
 </h2>
 
-
-
 <div class="summary-card">
-
-
 
 <p>
 <strong>Date:</strong>
 <span id="lastDate">-</span>
 </p>
 
-
-
 <p>
 <strong>Taken By:</strong>
 <span id="lastTeacher">-</span>
 </p>
 
-
-
 <p>
 <strong>Subject:</strong>
 <span id="lastSubject">-</span>
 </p>
-
-
 
 <p>
 <strong>Topic:</strong>
@@ -508,138 +185,92 @@ No Previous Class
 </span>
 </p>
 
-
-
 <p>
 <strong>Homework:</strong>
 <span id="lastHomework">-</span>
 </p>
-
-
 
 <p>
 <strong>Present:</strong>
 <span id="lastPresent">0</span>
 </p>
 
-
-
 <p>
 <strong>Absent:</strong>
 <span id="lastAbsent">0</span>
 </p>
 
-
-
-
 <div class="absent-students">
-
 
 <strong>
 Absent Students:
 </strong>
 
-
 <ul id="lastAbsentStudents">
-
 
 <li>
 No Data
 </li>
 
-
 </ul>
 
-
-
 </div>
 
-
-
 </div>
-
-
 
 </section>
-
-
-
-
-
-
-
-
-
 <!-- ================= QUICK ACTION ================= -->
 
-
 <section class="actions">
-
 
 <h2>
 Quick Actions
 </h2>
 
-
-
-
 <div class="button-grid">
-
-
 
 <button onclick="location.href='pages/add-report.html'">
 📝 Add Report
 </button>
 
-
-
 <button onclick="location.href='pages/attendance.html'">
 ✅ Take Attendance
 </button>
-
-
 
 <button onclick="location.href='pages/my-students.html'">
 👨‍🎓 My Students
 </button>
 
-
-
 <button onclick="location.href='pages/view-marks.html'">
 📄 View Marks
 </button>
-
-
 
 <button onclick="location.href='pages/marks.html'">
 📊 Marks Entry
 </button>
 
-
-
 <button onclick="location.href='pages/profile.html'">
 👤 My Profile
 </button>
 
-
-
 </div>
-
 
 </section>
 
+
+
+
+
+ 
 
 
 
 
 
 <script src="js/config.js"></script>
-
 <script src="js/volunteer-dashboard.js"></script>
-
 <script src="js/notification.js"></script>
-
 <script src="js/pwa.js"></script>
-</body>
 
+</body>
 </html>

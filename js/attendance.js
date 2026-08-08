@@ -10,16 +10,21 @@ let attendanceData = [];
 document.addEventListener("DOMContentLoaded", () => {
 
     if (!token) {
-        alert("Please login first.");
-        window.location.href = "../login.html";
-        return;
-    }
 
-    loadTodayAttendance();
+        window.location.href = "../index.html";
+        return;
+
+    }
 
     document
         .getElementById("saveAttendanceBtn")
         .addEventListener("click", saveAttendance);
+
+    requestAnimationFrame(() => {
+
+        loadTodayAttendance();
+
+    });
 
 });
 
@@ -43,7 +48,7 @@ async function loadTodayAttendance() {
 
         if (!res.ok) {
 
-            alert(data.message);
+          //  alert(data.message);
 
             return;
 
@@ -77,7 +82,7 @@ async function loadTodayAttendance() {
 
         console.error(error);
 
-        alert("Unable to load attendance.");
+       // alert("Unable to load attendance.");
 
     }
 
@@ -94,9 +99,16 @@ function renderStudents() {
 
     tbody.innerHTML = "";
 
+function renderStudents() {
+
+    const tbody =
+        document.getElementById("attendanceTableBody");
+
+    let html = "";
+
     attendanceData.forEach((student, index) => {
 
-        tbody.innerHTML += `
+        html += `
 
         <tr>
 
@@ -109,7 +121,7 @@ function renderStudents() {
                 <input
                     type="checkbox"
                     checked
-                    onchange="toggleAttendance(${index},this.checked)"
+                    onchange="toggleAttendance(${index}, this.checked)"
                 >
 
             </td>
@@ -119,6 +131,12 @@ function renderStudents() {
         `;
 
     });
+
+    tbody.innerHTML = html;
+
+    updateCounts();
+
+}
 
     updateCounts();
 
@@ -139,20 +157,23 @@ function toggleAttendance(index, checked) {
 // =============================
 // Update Present/Absent Count
 // =============================
-
 function updateCounts() {
 
-    const present =
-        attendanceData.filter(s => s.isPresent).length;
+    let present = 0;
 
-    const absent =
-        attendanceData.length - present;
+    for (const student of attendanceData) {
 
-    document.getElementById("presentCount").textContent =
-        present;
+        if (student.isPresent) {
+            present++;
+        }
 
-    document.getElementById("absentCount").textContent =
-        absent;
+    }
+
+    const absent = attendanceData.length - present;
+
+    document.getElementById("presentCount").textContent = present;
+
+    document.getElementById("absentCount").textContent = absent;
 
 }
 // =============================
@@ -162,6 +183,11 @@ function updateCounts() {
 async function saveAttendance() {
 
     try {
+        const saveBtn =
+    document.getElementById("saveAttendanceBtn");
+
+saveBtn.disabled = true;
+saveBtn.textContent = "Saving...";
 
         const res = await fetch(`${API_URL}/attendance`, {
 
@@ -187,13 +213,13 @@ async function saveAttendance() {
 
         if (!res.ok) {
 
-            alert(data.message || "Unable to save attendance.");
+            //alert(data.message || "Unable to save attendance.");
 
             return;
 
         }
 
-        alert("✅ Attendance saved successfully.");
+       // alert("✅ Attendance saved successfully.");
 
         window.location.href = "../volunteer-dashboard.html";
 
@@ -203,7 +229,7 @@ async function saveAttendance() {
 
         console.error(error);
 
-        alert("Server Error");
+        //alert("Server Error");
 
     }
 

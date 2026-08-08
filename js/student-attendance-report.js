@@ -43,7 +43,7 @@ if (!token || !user) {
     alert("Please login first.");
 
     window.location.href =
-    "../login.html";
+    "../index.html";
 
 }
 else if(user.role !== "ADMIN"){
@@ -53,7 +53,7 @@ else if(user.role !== "ADMIN"){
     );
 
     window.location.href =
-    "../login.html";
+    "../index.html";
 
 }
 

@@ -15,7 +15,7 @@ if (!token) {
 
     alert("Please login first.");
 
-    window.location.href = "../login.html";
+    window.location.href = "../index.html";
 
 }
 
@@ -38,21 +38,19 @@ const refreshAnalyticsBtn =
         "downloadAnalyticsBtn"
     );
 
-// ======================================
-// START PAGE
-// ======================================
-
+ 
 document.addEventListener(
     "DOMContentLoaded",
     async () => {
 
         try {
 
-            await loadCamps();
+            await Promise.all([
+                loadCamps(),
+                loadGroups()
+            ]);
 
-            await loadGroups();
-
-            await loadAnalytics();
+            loadAnalytics();
 
         } catch (error) {
 
@@ -65,7 +63,6 @@ document.addEventListener(
 
     }
 );
-
 
 // ======================================
 // LOAD CAMPS
@@ -478,7 +475,7 @@ async function loadAnalytics() {
             if (response.status === 401) {
 
                 window.location.href =
-                    "../login.html";
+                    "../index.html";
 
             }
 

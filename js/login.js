@@ -1,128 +1,202 @@
+
 // ======================================
 // LOGIN PAGE
 // ======================================
 
+"use strict";
+
+// // ======================================
+// // AUTO LOGIN
+// // ======================================
+
+// const savedToken = localStorage.getItem("token");
+
+// let savedUser = null;
+
+// try {
+
+//     const userData = localStorage.getItem("user");
+//     savedUser = userData ? JSON.parse(userData) : null;
+
+// } catch {
+
+//     localStorage.removeItem("user");
+
+// }
+
+// if (savedToken && savedUser) {
+
+//     if (savedUser.role === "ADMIN") {
+
+//         window.location.replace("admin-dashboard.html");
+
+//     } else {
+
+//         window.location.replace("volunteer-dashboard.html");
+
+//     }
+
+// }
+
+// ======================================
+// ELEMENTS
+// ======================================
+
 const loginForm = document.getElementById("loginForm");
-
 const passwordInput = document.getElementById("password");
-
 const togglePassword = document.getElementById("togglePassword");
+const loginButton = document.querySelector(".login-btn");
 
 // ======================================
 // SHOW / HIDE PASSWORD
 // ======================================
 
-togglePassword.addEventListener("click", () => {
+if (togglePassword && passwordInput) {
 
-    if (passwordInput.type === "password") {
+    const eyeOpen = document.getElementById("eyeOpen");
+    const eyeClosed = document.getElementById("eyeClosed");
 
-        passwordInput.type = "text";
+    togglePassword.addEventListener("click", () => {
 
-        togglePassword.classList.replace("fa-eye", "fa-eye-slash");
+        if (passwordInput.type === "password") {
 
-    } else {
+            passwordInput.type = "text";
 
-        passwordInput.type = "password";
+            if (eyeOpen) eyeOpen.style.display = "none";
+            if (eyeClosed) eyeClosed.style.display = "block";
 
-        togglePassword.classList.replace("fa-eye-slash", "fa-eye");
+        } else {
 
-    }
+            passwordInput.type = "password";
 
-});
+            if (eyeOpen) eyeOpen.style.display = "block";
+            if (eyeClosed) eyeClosed.style.display = "none";
+
+        }
+
+    });
+
+}
 
 // ======================================
 // LOGIN
 // ======================================
 
-loginForm.addEventListener("submit", async (e) => {
+if (loginForm) {
 
-    e.preventDefault();
+    loginForm.addEventListener("submit", async (e) => {
 
-    const mobile = document.getElementById("mobile").value.trim();
+        e.preventDefault();
 
-    const password = passwordInput.value.trim();
+        const mobile = document.getElementById("mobile").value.trim();
+        const password = passwordInput.value.trim();
 
-    if (!/^[6-9]\d{9}$/.test(mobile)) {
+        if (!/^[6-9]\d{9}$/.test(mobile)) {
 
-        alert("Please enter a valid mobile number.");
-
-        return;
-
-    }
-
-    if (password.length < 6) {
-
-        alert("Password must be at least 6 characters.");
-
-        return;
-
-    }
-
-    const loginButton = document.querySelector(".login-btn");
-
-    loginButton.disabled = true;
-
-    loginButton.innerHTML = "Logging In...";
-
-    try {
-
-       const response = await fetch(`${API_BASE_URL}/auth/login`, {
-            method: "POST",
-
-            headers: {
-
-                "Content-Type": "application/json"
-
-            },
-
-            body: JSON.stringify({
-
-                mobile,
-
-                password
-
-            })
-
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-
-            throw new Error(data.message);
+            alert("Please enter a valid mobile number.");
+            return;
 
         }
 
-        localStorage.setItem("token", data.token);
+        if (password.length < 6) {
 
-        localStorage.setItem("user", JSON.stringify(data.user));
-
-        alert("Login Successful!");
-
-        if (data.user.role === "ADMIN") {
-
-            window.location.href = "admin-dashboard.html";
-
-        } else {
-
-            window.location.href = "volunteer-dashboard.html";
+            alert("Password must be at least 6 characters.");
+            return;
 
         }
 
-    }
+        loginButton.disabled = true;
 
-    catch (error) {
+       loginButton.textContent = "Logging In...";
 
-        alert(error.message);
+        try {
 
-    }
+            const response = await fetch(`${API_BASE_URL}/auth/login`, {
 
-    finally {
+                method: "POST",
 
-        loginButton.disabled = false;
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-        loginButton.innerHTML = "Login";
+                body: JSON.stringify({
+                    mobile,
+                    password
+                })
 
-    }
+            });
 
-});
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(data.message || "Login failed.");
+
+            }
+
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("user", JSON.stringify(data.user));
+
+//             const authHeaders = {
+//     Authorization: `Bearer ${data.token}`
+// };
+ 
+// //console.log("Loading Camps...");
+// const campsResponse = await fetch(`${API_BASE_URL}/camps`, {
+//     headers: authHeaders
+// });
+
+// const campsData = await campsResponse.json();
+
+// //console.log("Camps API Response:", campsData);
+
+// if (campsData.success) {
+
+//     sessionStorage.setItem(
+//         "camps",
+//         JSON.stringify(campsData.data)
+//     );
+
+//     //console.log("Camps Cached Successfully");
+
+// } else {
+
+//     //console.log("Camps Not Cached");
+
+// }
+// const groupsResponse = await fetch(`${API_BASE_URL}/groups`, {
+//     headers: authHeaders
+// });
+
+// const groupsData = await groupsResponse.json();
+
+// if (groupsData.success) {
+//     sessionStorage.setItem(
+//         "groups",
+//         JSON.stringify(groupsData.data)
+//     );
+// }
+
+            if (data.user.role === "ADMIN") {
+
+                window.location.replace("admin-dashboard.html");
+
+            } else {
+
+                window.location.replace("volunteer-dashboard.html");
+
+            }
+
+        } catch (error) {
+
+            alert(error.message || "Something went wrong.");
+
+        } finally {
+
+            loginButton.disabled = false;
+            loginButton.textContent = "Login";
+        }
+
+    });
+
+}
