@@ -1792,104 +1792,271 @@ body {
    MOBILE
 ========================================= */
 
+ 
+/* =========================================
+   MOBILE HEADER
+========================================= */
+
 @media (max-width: 600px) {
 
-    /* ==============================
-       HEADER
-    ============================== */
-
     .header {
+        width: 100%;
+        padding: 14px 14px 16px;
 
+        display: flex;
         flex-direction: column;
 
-        align-items: stretch;
+        align-items: center;
+        justify-content: center;
+
+        gap: 14px;
 
         text-align: center;
-
-        padding: 15px 13px;
-
-        gap: 10px;
-
     }
 
 
-    .header-left {
+    /* ==============================
+       LOGO + TITLE
+    ============================== */
 
+    .header-left {
+        width: 100%;
+
+        display: flex;
         flex-direction: column;
 
+        align-items: center;
         justify-content: center;
 
-        gap: 7px;
-
+        gap: 6px;
     }
 
 
     .header-logo {
-
         width: 48px;
-
         height: 48px;
 
-        margin: 0 auto;
+        margin: 0;
 
+        object-fit: contain;
+    }
+
+
+    .header-text {
+        width: 100%;
     }
 
 
     .header-text h1 {
-
         font-size: 22px;
+        line-height: 1.2;
 
+        white-space: nowrap;
     }
 
 
     .header-text p {
-
-        font-size: 12px;
-
         margin-top: 3px;
 
+        font-size: 12px;
+        line-height: 1.3;
     }
 
 
     /* ==============================
-       ADMIN
+       ADMIN + LOGOUT
     ============================== */
 
     .admin-info {
-
         width: 100%;
 
+        display: flex;
+        flex-direction: row;
+
         align-items: center;
+        justify-content: space-between;
 
-        justify-content: center;
+        gap: 12px;
 
-        gap: 7px;
-
+        padding: 0 4px;
     }
 
 
     .admin-info h2 {
+        margin: 0;
 
-        font-size: 18px;
+        font-size: 17px;
+        line-height: 1.2;
 
+        font-weight: 700;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
 
+    /* ==============================
+       LOGOUT BUTTON
+    ============================== */
+
     #logoutBtn {
+        width: auto;
+        min-width: 118px;
 
-        width: 150px;
+        min-height: 42px;
 
-        min-height: 40px;
+        padding: 9px 16px;
 
-        padding: 8px 12px;
+        margin: 0;
+
+        border-radius: 12px;
+
+        font-size: 14px;
+        font-weight: 700;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 7px;
+    }
+
+
+    #logoutBtn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+
+    /* ==============================
+       DASHBOARD TITLE
+    ============================== */
+
+    .dashboard-title {
+        width: calc(100% - 28px);
+
+        margin: 18px auto 14px;
+
+        text-align: center;
+    }
+
+
+    .dashboard-title h2 {
+        justify-content: center;
+
+        font-size: 22px;
+
+        text-align: center;
+    }
+
+
+    .dashboard-title p {
+        font-size: 13px;
+
+        text-align: center;
+    }
+
+
+    /* ==============================
+       STAT CARDS
+    ============================== */
+
+    .cards {
+        width: calc(100% - 28px);
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+    }
+
+
+    .cards > .card {
+        min-height: 88px;
+
+        padding: 14px;
+
+        border-radius: 14px;
+
+        gap: 12px;
+    }
+
+
+    .card-icon {
+        width: 46px;
+        height: 46px;
+
+        border-radius: 12px;
+    }
+
+
+    .card-icon i {
+        font-size: 20px;
+    }
+
+
+    .card-content h3 {
+        font-size: 13px;
+    }
+
+
+    .card-content h1 {
+        font-size: 24px;
+    }
+
+
+    /* ==============================
+       WHATSAPP
+    ============================== */
+
+    .whatsapp-reminder-section {
+        width: calc(100% - 28px);
+
+        margin-top: 18px;
+
+        padding: 15px;
+
+        border-radius: 14px;
+    }
+
+
+    .whatsapp-header h2 {
+        font-size: 20px;
+    }
+
+
+    .whatsapp-header p {
+        font-size: 12px;
+    }
+
+
+    .whatsapp-buttons {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 8px;
+
+        margin-top: 13px;
+    }
+
+
+    .whatsapp-camp-btn {
+        width: 100%;
+
+        min-height: 42px;
+
+        padding: 9px 12px;
 
         font-size: 13px;
 
-        margin: 0 auto;
-
+        justify-content: center;
     }
 
-
+}
     /* ==============================
        DASHBOARD TITLE
     ============================== */
