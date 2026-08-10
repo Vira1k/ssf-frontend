@@ -3,274 +3,523 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1b5e20">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-<title>SSF Volunteer Dashboard</title>
+    <meta
+        name="theme-color"
+        content="#087f3d"
+    >
 
-<link rel="icon"
-      type="image/png"
-      href="assets/logo.webp">
+    <link
+        rel="manifest"
+        href="manifest.json"
+    >
 
-<link rel="stylesheet" href="css/volunteer-dashboard.css">
-<link rel="stylesheet" href="css/responsive.css">
+    <title>SSF Volunteer Dashboard</title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/logo.webp"
+    >
+
+    <!-- ONLY DASHBOARD CSS -->
+    <link
+        rel="stylesheet"
+        href="css/volunteer-dashboard.css"
+    >
 
 </head>
 
+
 <body>
 
-<!-- ================= HEADER ================= -->
 
-<header class="header">
+<!-- ==================================================
+     DASHBOARD HEADER
+================================================== -->
 
-<div>
+<header class="dashboard-header">
 
-<h1>
-Slum Swaraj Foundation
-</h1>
 
-<p>
-Volunteer Dashboard
-</p>
-
-</div>
-
-<div class="user-box">
-
-<h2 id="volunteerName">
-Volunteer
-</h2>
-
-<button
-id="enableNotificationBtn"
-class="notification-btn">
-
-🔔 Enable Notifications
-
+    <!-- MENU -->
+  <button
+    id="menuBtn"
+    class="header-menu"
+    type="button"
+    aria-label="Open Quick Actions"
+    aria-expanded="false"
+>
+    ☰
 </button>
 
-<button id="logoutBtn">
+    <!-- CENTER BRAND -->
+    <div class="header-brand">
 
-Logout
+        <h1>
+            Slum Swaraj Foundation
+        </h1>
 
+        <p>
+            Volunteer Dashboard
+        </p>
+
+    </div>
+
+
+    <!-- NOTIFICATION ICON -->
+ <button
+    id="enableNotificationBtn"
+    class="header-notification"
+    type="button"
+    aria-label="Enable notifications"
+    title="Notifications"
+>
+    🔔
 </button>
 
-</div>
+
+    <!-- USER AREA -->
+    <div class="header-user">
+
+        <div class="welcome-text">
+
+            <span>
+                Welcome,
+            </span>
+
+            <h2 id="volunteerName">
+                Volunteer
+            </h2>
+
+        </div>
+
+
+        <button
+            id="logoutBtn"
+            type="button"
+        >
+            <span class="logout-icon">
+                ⇥
+            </span>
+
+            Logout
+        </button>
+
+    </div>
 
 </header>
 
 
 
-<!-- ================= ANNOUNCEMENT ================= -->
+<!-- ==================================================
+     MAIN CONTENT
+================================================== -->
 
-<section class="announcement-section">
-
- 
-
-<div id="announcementContainer">
-
-<div class="loading-announcement">
-
- 
-
-</div>
-
-</div>
-
-</section>
-<!-- ================= TODAY CLASS ================= -->
-
-<section class="today-class">
-
-<h2>
-📅 Today's Class
-</h2>
-
-<div class="today-grid">
-
-<div class="info-card">
-
-<span>
-👥 Group
-</span>
-
-<h3 id="groupName">
-Not Assigned
-</h3>
-
-</div>
-
-
-
-<div class="info-card">
-
-<span>
-📚 Subject
-</span>
-
-<h3 id="subjectName">
--
-</h3>
-
-</div>
-
-
-
-<div class="info-card">
-
-<span>
-📅 Teaching Day
-</span>
-
-<h3 id="teachingDay">
--
-</h3>
-
-</div>
-
-
-
-<div class="info-card">
-
-<span>
-🕒 Teaching Time
-</span>
-
-<h3 id="teachingTime">
--
-</h3>
-
-</div>
-
-</div>
-
-</section>
+<main class="dashboard-main">
 
 
 
 
+    <!-- ==================================================
+         ANNOUNCEMENTS
+    ================================================== -->
 
-<!-- ================= PREVIOUS CLASS ================= -->
+    <section class="announcement-section">
 
-<section class="last-class">
+        <div id="announcementContainer">
 
-<h2>
-📖 Previous Class
-</h2>
+            <div class="loading-announcement">
+                Loading announcements...
+            </div>
 
-<div class="summary-card">
+        </div>
 
-<p>
-<strong>Date:</strong>
-<span id="lastDate">-</span>
-</p>
+    </section>
 
-<p>
-<strong>Taken By:</strong>
-<span id="lastTeacher">-</span>
-</p>
 
-<p>
-<strong>Subject:</strong>
-<span id="lastSubject">-</span>
-</p>
 
-<p>
-<strong>Topic:</strong>
-<span id="lastTopic">
-No Previous Class
-</span>
-</p>
+    <!-- ==================================================
+         TODAY'S CLASS
+    ================================================== -->
 
-<p>
-<strong>Homework:</strong>
-<span id="lastHomework">-</span>
-</p>
+    <section class="today-class">
 
-<p>
-<strong>Present:</strong>
-<span id="lastPresent">0</span>
-</p>
 
-<p>
-<strong>Absent:</strong>
-<span id="lastAbsent">0</span>
-</p>
+        <h2 class="section-title">
 
-<div class="absent-students">
+            📅
 
-<strong>
-Absent Students:
-</strong>
+            <span>
+                Today's Class
+            </span>
 
-<ul id="lastAbsentStudents">
+        </h2>
 
-<li>
-No Data
-</li>
 
-</ul>
+        <div class="today-grid">
 
-</div>
 
-</div>
+            <!-- GROUP -->
 
-</section>
-<!-- ================= QUICK ACTION ================= -->
+            <div class="info-card">
 
-<section class="actions">
+                <div class="info-icon purple">
+                    👥
+                </div>
 
-<h2>
-Quick Actions
-</h2>
+                <div class="info-content">
 
-<div class="button-grid">
+                    <span>
+                        Group
+                    </span>
 
-<button onclick="location.href='pages/add-report.html'">
-📝 Add Report
+                    <h3 id="groupName">
+                        Not Assigned
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SUBJECT -->
+
+            <div class="info-card">
+
+                <div class="info-icon blue">
+                    📚
+                </div>
+
+                <div class="info-content">
+
+                    <span>
+                        Subject
+                    </span>
+
+                    <h3 id="subjectName">
+                        -
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DAY -->
+
+            <div class="info-card">
+
+                <div class="info-icon orange">
+                    📅
+                </div>
+
+                <div class="info-content">
+
+                    <span>
+                        Teaching Day
+                    </span>
+
+                    <h3 id="teachingDay">
+                        -
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TIME -->
+
+            <div class="info-card">
+
+                <div class="info-icon green">
+                    🕒
+                </div>
+
+                <div class="info-content">
+
+                    <span>
+                        Teaching Time
+                    </span>
+
+                    <h3 id="teachingTime">
+                        -
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         PREVIOUS CLASS
+    ================================================== -->
+
+    <section class="last-class">
+
+
+        <h2 class="section-title">
+
+            📖
+
+            <span>
+                Previous Class
+            </span>
+
+        </h2>
+
+
+        <div class="summary-card">
+
+
+            <p>
+
+                <strong>
+                    Date
+                </strong>
+
+                <span id="lastDate">
+                    -
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Taken By
+                </strong>
+
+                <span id="lastTeacher">
+                    -
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Subject
+                </strong>
+
+                <span id="lastSubject">
+                    -
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Topic
+                </strong>
+
+                <span id="lastTopic">
+                    No Previous Class
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Homework
+                </strong>
+
+                <span id="lastHomework">
+                    -
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Present
+                </strong>
+
+                <span id="lastPresent">
+                    0
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Absent
+                </strong>
+
+                <span id="lastAbsent">
+                    0
+                </span>
+
+            </p>
+
+
+            <div class="absent-students">
+
+                <strong>
+                    Absent Students
+                </strong>
+
+                <ul id="lastAbsentStudents">
+
+                    <li>
+                        No Data
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+<!-- ==================================================
+     QUICK ACTIONS MENU
+================================================== -->
+
+<div
+    id="quickActionsMenu"
+    class="quick-actions-menu"
+>
+
+    <div class="quick-actions-header">
+
+        <h2>
+            ⚡ Quick Actions
+        </h2>
+
+        <button
+            id="closeQuickActions"
+            type="button"
+            aria-label="Close"
+        >
+            ✕
+        </button>
+
+    </div>
+
+
+    <div class="button-grid">
+
+        <button
+            type="button"
+            onclick="location.href='pages/add-report.html'"
+        >
+            📝
+            <span>Add Report</span>
+        </button>
+
+
+        <button
+            type="button"
+            onclick="location.href='pages/attendance.html'"
+        >
+            ✅
+            <span>Take Attendance</span>
+        </button>
+
+
+        <button
+            type="button"
+            onclick="location.href='pages/my-students.html'"
+        >
+            👨‍🎓
+            <span>My Students</span>
+        </button>
+        <button
+    type="button"
+    onclick="location.href='pages/reports.html'"
+>
+    📄
+    <span>View Reports</span>
 </button>
 
-<button onclick="location.href='pages/attendance.html'">
-✅ Take Attendance
+
+<button
+    type="button"
+    onclick="location.href='pages/analytics.html'"
+>
+    📊
+    <span>Analytics</span>
 </button>
 
-<button onclick="location.href='pages/my-students.html'">
-👨‍🎓 My Students
-</button>
 
-<button onclick="location.href='pages/view-marks.html'">
-📄 View Marks
-</button>
+        <button
+            type="button"
+            onclick="location.href='pages/view-marks.html'"
+        >
+            📄
+            <span>View Marks</span>
+        </button>
 
-<button onclick="location.href='pages/marks.html'">
-📊 Marks Entry
-</button>
 
-<button onclick="location.href='pages/profile.html'">
-👤 My Profile
-</button>
+        <button
+            type="button"
+            onclick="location.href='pages/marks.html'"
+        >
+            📊
+            <span>Marks Entry</span>
+        </button>
+
+
+        <button
+            type="button"
+            onclick="location.href='pages/profile.html'"
+        >
+            👤
+            <span>My Profile</span>
+        </button>
+
+    </div>
 
 </div>
 
-</section>
+    
+
+
+</main>
 
 
 
-
-
- 
-
-
-
-
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
 
 <script src="js/config.js"></script>
+
 <script src="js/volunteer-dashboard.js"></script>
+
 <script src="js/notification.js"></script>
+
 <script src="js/pwa.js"></script>
 
+
 </body>
+
 </html>

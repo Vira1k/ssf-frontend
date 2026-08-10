@@ -4,108 +4,139 @@
 
 "use strict";
 
+
 // ======================================
 // AUTO LOGIN
 // ======================================
 
-(async function autoLogin() {
+(function autoLogin() {
 
-    const savedToken = localStorage.getItem("token");
-    const savedUserData = localStorage.getItem("user");
+    const savedToken =
+        localStorage.getItem("token");
 
-    // No saved login
+    const savedUserData =
+        localStorage.getItem("user");
+
+
+    // ======================================
+    // NO SAVED SESSION
+    // ======================================
+
     if (!savedToken || !savedUserData) {
-        return;
-    }
 
-    let savedUser = null;
+    document.documentElement.classList.remove(
+    "session-checking"
+);
 
-    try {
+    return;
+}
 
-        savedUser = JSON.parse(savedUserData);
 
-    } catch (error) {
+    // ======================================
+    // READ SAVED USER
+    // ======================================
 
-        console.error("Invalid saved user data.");
-
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-
-        return;
-    }
+    let savedUser;
 
     try {
 
-        // Verify saved token with backend
-        const response = await fetch(
-            `${API_BASE_URL}/auth/verify`,
-            {
-                method: "GET",
+        savedUser =
+            JSON.parse(savedUserData);
 
-                headers: {
-                    Authorization: `Bearer ${savedToken}`
-                },
+    } 
+   catch (error) {
 
-                cache: "no-store"
-            }
-        );
+    console.error(
+        "Invalid user data."
+    );
 
-        const data = await response.json();
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
 
-        // Token invalid / expired
-        if (!response.ok || !data.success) {
+    document.documentElement.classList.remove(
+    "session-checking"
+);
+    return;
+}
 
-            throw new Error(
-                data.message || "Session expired."
+    // ======================================
+    // CHECK JWT EXPIRY LOCALLY
+    // ======================================
+
+    try {
+
+        const payload =
+            JSON.parse(
+                atob(
+                    savedToken
+                        .split(".")[1]
+                        .replace(/-/g, "+")
+                        .replace(/_/g, "/")
+                )
             );
 
-        }
+        const currentTime =
+            Math.floor(Date.now() / 1000);
 
-        // Update user information
-        if (data.user) {
-
-            savedUser = data.user;
-
-            localStorage.setItem(
-                "user",
-                JSON.stringify(data.user)
-            );
-
-        }
 
         // ======================================
-        // REDIRECT TO DASHBOARD
+        // TOKEN EXPIRED
         // ======================================
 
-        if (savedUser.role === "ADMIN") {
+       if (
+    !payload.exp ||
+    payload.exp <= currentTime
+) {
 
-            window.location.replace(
-                "admin-dashboard.html"
-            );
+    console.log(
+        "Saved session expired."
+    );
 
-        } else {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
 
-            window.location.replace(
-                "volunteer-dashboard.html"
-            );
+  document.documentElement.classList.remove(
+    "session-checking"
+);
 
-        }
+    return;
+}
 
     } catch (error) {
 
-        console.log(
-            "No valid saved session:",
-            error.message
+    console.error(
+        "Invalid saved token."
+    );
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+   document.documentElement.classList.remove(
+    "session-checking"
+);
+    return;
+}
+
+
+    // ======================================
+    // DIRECT REDIRECT
+    // ======================================
+
+    if (savedUser.role === "ADMIN") {
+
+        window.location.replace(
+            "admin-dashboard.html"
         );
 
-        // Clear only invalid session
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+    } else {
+
+        window.location.replace(
+            "volunteer-dashboard.html"
+        );
 
     }
 
 })();
-
 
 // ======================================
 // ELEMENTS

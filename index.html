@@ -5,6 +5,8 @@
 
     <meta charset="UTF-8">
 
+
+
     <link rel="icon" type="image/webp" href="assets/logo.webp">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,10 +24,30 @@
 
     <link rel="stylesheet" href="css/login.css">
 
+   <style>
+    html.session-checking {
+        visibility: hidden;
+    }
+</style>
+
+<script>
+    (function () {
+
+        const token = localStorage.getItem("token");
+        const user = localStorage.getItem("user");
+
+        if (token && user) {
+            document.documentElement.classList.add(
+                "session-checking"
+            );
+        }
+
+    })();
+</script>
+
 </head>
 
 <body>
-
     <div class="login-container">
 
         <div class="login-card">
