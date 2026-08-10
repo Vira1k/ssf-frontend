@@ -2833,3 +2833,43 @@ body {
     }
 
 }
+/* =========================================
+   ADMIN HAMBURGER MENU
+   ========================================= */
+
+.admin-menu-btn {
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    width: 44px;
+    height: 44px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: #ffffff;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 20;
+}
+
+.admin-menu-btn:hover {
+    opacity: 0.8;
+}
+
+.admin-menu-btn:focus,
+.admin-menu-btn:active {
+    outline: none;
+    border: none;
+}

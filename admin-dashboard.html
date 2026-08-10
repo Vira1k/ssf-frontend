@@ -5,67 +5,568 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>SSF Admin Dashboard</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/webp" href="assets/logo.webp">
+    <link
+        rel="icon"
+        type="image/webp"
+        href="assets/logo.webp">
 
     <!-- PWA -->
-    <link rel="manifest" href="manifest.webmanifest">
+    <link
+        rel="manifest"
+        href="manifest.webmanifest">
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
+    <link
+        rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="css/admin-dashboard.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <link
+        rel="stylesheet"
+        href="css/admin-dashboard.css">
+
+    <link
+        rel="stylesheet"
+        href="css/responsive.css">
+
+    <!-- =========================================
+         QUICK ACTION MENU STYLE
+         ========================================= -->
+
+    <style>
+
+        /* =========================================
+           ADMIN HAMBURGER
+           ========================================= */
+
+        .admin-menu-btn {
+
+            position: absolute;
+
+            top: 18px;
+            left: 18px;
+
+            width: 44px;
+            height: 44px;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+            color: #ffffff;
+
+            font-size: 30px;
+            line-height: 1;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            z-index: 20;
+
+            transition:
+                opacity 0.2s ease,
+                transform 0.2s ease;
+
+        }
+
+
+        .admin-menu-btn:hover {
+
+            opacity: 0.8;
+
+        }
+
+
+        .admin-menu-btn:focus,
+        .admin-menu-btn:active {
+
+            outline: none;
+            border: none;
+
+        }
+
+
+        /* =========================================
+           QUICK ACTIONS DRAWER
+           ========================================= */
+
+        .quick-actions-menu {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: min(380px, 90vw);
+            height: 100vh;
+
+            padding: 24px;
+
+            background: #ffffff;
+
+            z-index: 9999;
+
+            overflow-y: auto;
+
+            box-shadow:
+                8px 0 30px rgba(0, 0, 0, 0.15);
+
+            transform:
+                translateX(-105%);
+
+            transition:
+                transform 0.25s ease;
+
+        }
+
+
+        .quick-actions-menu.show {
+
+            transform:
+                translateX(0);
+
+        }
+
+
+        /* =========================================
+           QUICK ACTION HEADER
+           ========================================= */
+
+        .quick-actions-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .quick-actions-header h2 {
+
+            margin: 0;
+
+            color: #08723a;
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+        }
+
+
+        .quick-actions-header h2 i {
+
+            color: #0b9950;
+
+        }
+
+
+        /* =========================================
+           CLOSE BUTTON
+           ========================================= */
+
+        #closeQuickActions {
+
+            width: 40px;
+            height: 40px;
+
+            border: none;
+            outline: none;
+
+            background: #f1f5f2;
+
+            color: #333333;
+
+            border-radius: 10px;
+
+            font-size: 27px;
+            line-height: 1;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+        }
+
+
+        #closeQuickActions:hover {
+
+            background: #e8eee9;
+
+        }
+
+
+        /* =========================================
+           QUICK ACTION CARDS
+           ========================================= */
+
+        .quick-actions-menu .quick-actions {
+
+            width: 100%;
+
+            margin: 0;
+
+            display: grid;
+
+            grid-template-columns: 1fr;
+
+            gap: 12px;
+
+        }
+
+
+        .quick-actions-menu .quick-card {
+
+            width: 100%;
+
+            min-height: 64px;
+
+            padding: 14px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+            gap: 8px;
+
+            background: #f7faf8;
+
+            border: none;
+
+            border-left:
+                5px solid #0b9950;
+
+            border-radius:
+                0 12px 12px 0;
+
+            box-shadow: none;
+
+            cursor: pointer;
+
+        }
+
+
+        .quick-actions-menu .quick-card:hover {
+
+            transform: none;
+
+            background: #edf8f1;
+
+            box-shadow: none;
+
+        }
+
+
+        /* =========================================
+           CARD TOP
+           ========================================= */
+
+        .quick-actions-menu .card-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            width: 100%;
+
+        }
+
+
+        /* =========================================
+           ICON
+           ========================================= */
+
+        .quick-actions-menu .card-icon {
+
+            width: 46px;
+            height: 46px;
+
+            flex: 0 0 46px;
+
+            border-radius: 12px;
+
+            background: #eaf7ef;
+
+            color: #08723a;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .quick-actions-menu
+        .card-icon i {
+
+            font-size: 21px;
+
+        }
+
+
+        /* =========================================
+           ARROW
+           ========================================= */
+
+        .quick-actions-menu .card-arrow {
+
+            width: 30px;
+            height: 30px;
+
+            border-radius: 50%;
+
+            background: #eaf7ef;
+
+            color: #08723a;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           CARD BODY
+           ========================================= */
+
+        .quick-actions-menu .card-body {
+
+            width: 100%;
+
+            margin: 0;
+
+        }
+
+
+        .quick-actions-menu
+        .card-body h3 {
+
+            margin: 0;
+
+            color: #14213d;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            line-height: 1.25;
+
+        }
+
+
+        .quick-actions-menu
+        .card-body p {
+
+            margin-top: 3px;
+
+            color: #667085;
+
+            font-size: 12px;
+
+            line-height: 1.3;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+           ========================================= */
+
+        @media (max-width: 600px) {
+
+            .admin-menu-btn {
+
+                top: 14px;
+                left: 10px;
+
+                width: 40px;
+                height: 40px;
+
+                font-size: 29px;
+
+            }
+
+
+            .quick-actions-menu {
+
+                width: 85vw;
+
+                max-width: 340px;
+
+                padding: 20px;
+
+            }
+
+
+            .quick-actions-header h2 {
+
+                font-size: 21px;
+
+            }
+
+
+            .quick-actions-menu
+            .quick-card {
+
+                min-height: 60px;
+
+                padding: 12px;
+
+            }
+
+
+            .quick-actions-menu
+            .card-icon {
+
+                width: 43px;
+                height: 43px;
+
+                flex-basis: 43px;
+
+            }
+
+
+            .quick-actions-menu
+            .card-icon i {
+
+                font-size: 19px;
+
+            }
+
+
+            .quick-actions-menu
+            .card-body h3 {
+
+                font-size: 15px;
+
+            }
+
+
+            .quick-actions-menu
+            .card-body p {
+
+                font-size: 11px;
+
+            }
+
+        }
+
+    </style>
 
 </head>
 
+
 <body>
+
 
     <!-- ================= HEADER ================= -->
 
     <header class="header">
 
+
+        <!-- HAMBURGER -->
+
+        <button
+            id="adminMenuBtn"
+            class="admin-menu-btn"
+            aria-label="Open Quick Actions"
+            type="button">
+
+            ☰
+
+        </button>
+
+
+        <!-- HEADER LEFT -->
+
         <div class="header-left">
 
-           
             <div class="header-text">
 
-                <h1>Slum Swaraj Foundation</h1>
+                <h1>
+                    Slum Swaraj Foundation
+                </h1>
 
-                <p>Teaching Management System</p>
+                <p>
+                    Teaching Management System
+                </p>
 
             </div>
 
         </div>
 
+
+        <!-- ADMIN INFO -->
+
         <div class="admin-info">
 
             <h2 id="adminName">
-
                 Admin
-
             </h2>
 
+
             <button id="logoutBtn">
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="18"
-     height="18"
-     viewBox="0 0 24 24"
-     fill="none"
-     stroke="currentColor"
-     stroke-width="2"
-     stroke-linecap="round"
-     stroke-linejoin="round">
-    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-    <polyline points="16 17 21 12 16 7"/>
-    <line x1="21" y1="12" x2="9" y2="12"/>
-</svg>
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path
+                        d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+
+                    <polyline
+                        points="16 17 21 12 16 7"/>
+
+                    <line
+                        x1="21"
+                        y1="12"
+                        x2="9"
+                        y2="12"/>
+
+                </svg>
+
                 Logout
 
             </button>
@@ -74,615 +575,1041 @@
 
     </header>
 
+
     <!-- ================= PAGE TITLE ================= -->
 
     <section class="dashboard-title">
 
         <h2>
 
-           <svg xmlns="http://www.w3.org/2000/svg"
-     width="20"
-     height="20"
-     viewBox="0 0 24 24"
-     fill="none"
-     stroke="currentColor"
-     stroke-width="2"
-     stroke-linecap="round"
-     stroke-linejoin="round">
-    <path d="M12 13l4-4"/>
-    <path d="M20.4 15a9 9 0 1 0-16.8 0"/>
-    <path d="M12 21v-1"/>
-</svg>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M12 13l4-4"/>
+
+                <path d="M20.4 15a9 9 0 1 0-16.8 0"/>
+
+                <path d="M12 21v-1"/>
+
+            </svg>
+
             Admin Dashboard
 
         </h2>
 
+
         <p>
 
-            Welcome to the Slum Swaraj Foundation Teaching Management System
+            Welcome to the Slum Swaraj Foundation
+            Teaching Management System
 
         </p>
 
     </section>
+
+
     <!-- ================= DASHBOARD CARDS ================= -->
 
-<section class="cards">
+    <section class="cards">
 
-    <div class="card">
 
-        <div class="card-icon">
-            <i class="fa-solid fa-user-group"></i>
+        <div class="card">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-user-group"></i>
+
+            </div>
+
+            <div class="card-content">
+
+                <h3>
+                    Total Volunteers
+                </h3>
+
+                <h1 id="totalVolunteers">
+                    0
+                </h1>
+
+            </div>
+
         </div>
 
-        <div class="card-content">
-            <h3>Total Volunteers</h3>
-            <h1 id="totalVolunteers">0</h1>
+
+        <div class="card">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+            </div>
+
+            <div class="card-content">
+
+                <h3>
+                    Total Students
+                </h3>
+
+                <h1 id="totalStudents">
+                    0
+                </h1>
+
+            </div>
+
         </div>
 
-    </div>
 
-    <div class="card">
+        <div class="card">
 
-        <div class="card-icon">
-            <i class="fa-solid fa-user-graduate"></i>
+            <div class="card-icon">
+
+                <i class="fa-solid fa-people-group"></i>
+
+            </div>
+
+            <div class="card-content">
+
+                <h3>
+                    Total Groups
+                </h3>
+
+                <h1 id="totalGroups">
+                    0
+                </h1>
+
+            </div>
+
         </div>
 
-        <div class="card-content">
-            <h3>Total Students</h3>
-            <h1 id="totalStudents">0</h1>
+
+        <div class="card">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-user-clock"></i>
+
+            </div>
+
+            <div class="card-content">
+
+                <h3>
+                    Pending Volunteers
+                </h3>
+
+                <h1 id="pendingCount">
+                    0
+                </h1>
+
+            </div>
+
         </div>
 
-    </div>
 
-    <div class="card">
+    </section>
 
-        <div class="card-icon">
-            <i class="fa-solid fa-people-group"></i>
+
+    <!-- ================= WHATSAPP REMINDER ================= -->
+
+    <section class="whatsapp-reminder-section">
+
+
+        <div class="whatsapp-header">
+
+            <h2>
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                Today's Teaching Reminder
+
+            </h2>
+
+
+            <p>
+
+                Send today's schedule reminder
+                to all volunteers.
+
+            </p>
+
         </div>
 
-        <div class="card-content">
-            <h3>Total Groups</h3>
-            <h1 id="totalGroups">0</h1>
+
+        <div class="whatsapp-buttons">
+
+
+            <button
+                id="golflinkReminderBtn"
+                class="whatsapp-camp-btn">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                Golflink Camp
+
+            </button>
+
+
+            <button
+                id="mahagunReminderBtn"
+                class="whatsapp-camp-btn">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                Mahagun Camp
+
+            </button>
+
+
         </div>
 
-    </div>
+    </section>
 
-    <div class="card">
 
-        <div class="card-icon">
-            <i class="fa-solid fa-user-clock"></i>
+    <!-- =========================================
+         QUICK ACTIONS DRAWER
+         ========================================= -->
+
+    <section
+        id="quickActionsMenu"
+        class="quick-actions-menu"
+        aria-hidden="true">
+
+
+        <!-- MENU HEADER -->
+
+        <div class="quick-actions-header">
+
+
+            <h2>
+
+                <i class="fa-solid fa-bolt"></i>
+
+                Quick Actions
+
+            </h2>
+
+
+            <button
+                id="closeQuickActions"
+                type="button"
+                aria-label="Close Quick Actions">
+
+                ×
+
+            </button>
+
+
         </div>
 
-        <div class="card-content">
-            <h3>Pending Volunteers</h3>
-            <h1 id="pendingCount">0</h1>
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="cards quick-actions">
+
+
+            <!-- ================= STUDENTS ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/students.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-user-graduate"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Students
+                    </h3>
+
+                    <p>
+                        Add & Manage Students
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ADD STUDENT ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/add-student.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Add Student
+                    </h3>
+
+                    <p>
+                        Register Student
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= GROUPS ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/groups.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-people-group"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Groups
+                    </h3>
+
+                    <p>
+                        Create & Manage Groups
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SCHEDULE ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/schedule.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Schedule
+                    </h3>
+
+                    <p>
+                        Weekly Teaching Schedule
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= VOLUNTEERS ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/volunteers.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-user-group"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Volunteers
+                    </h3>
+
+                    <p>
+                        Manage Volunteers
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ASSIGN VOLUNTEER ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/volunteer-assignment.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Assign Volunteer
+                    </h3>
+
+                    <p>
+                        Assign Camp & Group
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= STUDENT ATTENDANCE ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/student-attendance.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-clipboard-check"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Student Attendance
+                    </h3>
+
+                    <p>
+                        Mark & View Attendance
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= VOLUNTEER ATTENDANCE ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/volunteer-attendance.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Volunteer Attendance
+                    </h3>
+
+                    <p>
+                        Manage Attendance
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ANALYTICS ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/analytics.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Analytics
+                    </h3>
+
+                    <p>
+                        Reports & Statistics
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= REPORTS ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/reports.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Reports
+                    </h3>
+
+                    <p>
+                        Teaching Reports
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ANNOUNCEMENT ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/add-announcement.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-bullhorn"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Announcement
+                    </h3>
+
+                    <p>
+                        Create Announcement
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= MARKS ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/admin-marks.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Marks
+                    </h3>
+
+                    <p>
+                        Manage Student Marks
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= PROFILE ================= -->
+
+            <div
+                class="card quick-card"
+                onclick="window.location.href='pages/profile.html'">
+
+                <div class="card-top">
+
+                    <div class="card-icon">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+                    <div class="card-arrow">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        Profile
+                    </h3>
+
+                    <p>
+                        Manage Admin Profile
+                    </p>
+
+                </div>
+
+            </div>
+
+
         </div>
 
-    </div>
+    </section>
 
-</section>
 
-<!-- ================= WHATSAPP REMINDER ================= -->
+    <!-- ================= PENDING VOLUNTEERS ================= -->
 
-<section class="whatsapp-reminder-section">
+    <section class="table-section">
 
-    <div class="whatsapp-header">
 
         <h2>
 
-            <i class="fa-brands fa-whatsapp"></i>
+            <i class="fa-solid fa-user-clock"></i>
 
-            Today's Teaching Reminder
+            Pending Volunteers
 
         </h2>
 
-        <p>
 
-            Send today's schedule reminder to all volunteers.
+        <div class="table-container">
 
-        </p>
+            <table>
 
-    </div>
+                <thead>
 
-    <div class="whatsapp-buttons">
+                    <tr>
 
-        <button
-            id="golflinkReminderBtn"
-            class="whatsapp-camp-btn">
+                        <th>Name</th>
 
-            <i class="fa-brands fa-whatsapp"></i>
+                        <th>Mobile</th>
 
-            Golflink Camp
+                        <th>Email</th>
 
-        </button>
+                        <th>Status</th>
 
-        <button
-            id="mahagunReminderBtn"
-            class="whatsapp-camp-btn">
+                        <th>Action</th>
 
-            <i class="fa-brands fa-whatsapp"></i>
+                    </tr>
 
-            Mahagun Camp
+                </thead>
 
-        </button>
 
-    </div>
+                <tbody id="pendingTable">
 
-</section>
+                    <!-- Dynamic Data -->
 
-<!-- ================= QUICK ACTIONS ================= -->
+                </tbody>
 
-<section class="table-section">
-
-    <h2>
-
-        <i class="fa-solid fa-bolt"></i>
-
-        Quick Actions
-
-    </h2>
-
-    <div class="cards quick-actions">
-                <!-- ================= STUDENTS ================= -->
-
-        <div class="card quick-card"
-            onclick="window.location.href='pages/students.html'">
-
-            <div class="card-top">
-
-                <div class="card-icon">
-                    <i class="fa-solid fa-user-graduate"></i>
-                </div>
-
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-            </div>
-
-            <div class="card-body">
-                <h3>Students</h3>
-                <p>Add & Manage Students</p>
-            </div>
+            </table>
 
         </div>
 
-        <!-- ================= ADD STUDENT ================= -->
+    </section>
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/add-student.html'">
 
-            <div class="card-top">
+    <!-- ================= UNAVAILABLE VOLUNTEERS ================= -->
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-user-plus"></i>
-                </div>
+    <section class="table-section">
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
 
-            </div>
+        <h2>
 
-            <div class="card-body">
-                <h3>Add Student</h3>
-                <p>Register Student</p>
-            </div>
+            ⚠️ Unavailable Volunteer Requests
 
-        </div>
+        </h2>
 
-        <!-- ================= GROUPS ================= -->
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/groups.html'">
+        <div class="table-container">
 
-            <div class="card-top">
+            <table>
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-people-group"></i>
-                </div>
+                <thead>
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
+                    <tr>
 
-            </div>
+                        <th>Volunteer</th>
 
-            <div class="card-body">
-                <h3>Groups</h3>
-                <p>Create & Manage Groups</p>
-            </div>
+                        <th>Camp</th>
 
-        </div>
+                        <th>Group</th>
 
-        <!-- ================= SCHEDULE ================= -->
+                        <th>Reason</th>
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/schedule.html'">
+                        <th>Replacement</th>
 
-            <div class="card-top">
+                        <th>Action</th>
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-calendar-days"></i>
-                </div>
+                    </tr>
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
+                </thead>
 
-            </div>
 
-            <div class="card-body">
-                <h3>Schedule</h3>
-                <p>Weekly Teaching Schedule</p>
-            </div>
+                <tbody id="unavailableTable">
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            style="text-align:center">
+
+                            No Requests
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
 
         </div>
 
-        <!-- ================= VOLUNTEERS ================= -->
+    </section>
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/volunteers.html'">
 
-            <div class="card-top">
+    <!-- ================= RECENT REPORTS ================= -->
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-user-group"></i>
-                </div>
+    <section class="table-section">
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
 
-            </div>
+        <h2>
 
-            <div class="card-body">
-                <h3>Volunteers</h3>
-                <p>Manage Volunteers</p>
-            </div>
+            <i class="fa-solid fa-file-lines"></i>
 
-        </div>
+            Recent Reports
 
-        <!-- ================= ASSIGN VOLUNTEER ================= -->
+        </h2>
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/volunteer-assignment.html'">
 
-            <div class="card-top">
+        <div class="table-container">
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-user-check"></i>
-                </div>
+            <table>
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
+                <thead>
 
-            </div>
+                    <tr>
 
-            <div class="card-body">
-                <h3>Assign Volunteer</h3>
-                <p>Assign Camp & Group</p>
-            </div>
+                        <th>Volunteer</th>
 
-        </div>
+                        <th>Group</th>
 
-        <!-- ================= STUDENT ATTENDANCE ================= -->
+                        <th>Date</th>
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/student-attendance.html'">
+                        <th>Status</th>
 
-            <div class="card-top">
+                    </tr>
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-clipboard-check"></i>
-                </div>
+                </thead>
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
 
-            </div>
+                <tbody id="recentReports">
 
-            <div class="card-body">
-                <h3>Student Attendance</h3>
-                <p>Mark & View Attendance</p>
-            </div>
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            style="text-align:center">
+
+                            No Reports Available
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
 
         </div>
 
-        <!-- ================= VOLUNTEER ATTENDANCE ================= -->
+    </section>
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/volunteer-attendance.html'">
 
-            <div class="card-top">
+    <!-- ================= JAVASCRIPT ================= -->
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-user-check"></i>
-                </div>
+    <script
+        src="js/config.js"
+        defer>
+    </script>
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
 
-            </div>
+    <script
+        src="js/admin-dashboard.js"
+        defer>
+    </script>
 
-            <div class="card-body">
-                <h3>Volunteer Attendance</h3>
-                <p>Manage Attendance</p>
-            </div>
 
-        </div>
+    <!-- =========================================
+         QUICK ACTION MENU JS
+         ========================================= -->
 
-        <!-- ================= ANALYTICS ================= -->
+    <script>
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/analytics.html'">
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
 
-            <div class="card-top">
+                const menuButton =
+                    document.getElementById(
+                        "adminMenuBtn"
+                    );
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-chart-column"></i>
-                </div>
+                const quickMenu =
+                    document.getElementById(
+                        "quickActionsMenu"
+                    );
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
+                const closeButton =
+                    document.getElementById(
+                        "closeQuickActions"
+                    );
 
-            </div>
 
-            <div class="card-body">
-                <h3>Analytics</h3>
-                <p>Reports & Statistics</p>
-            </div>
+                if (
+                    !menuButton ||
+                    !quickMenu ||
+                    !closeButton
+                ) {
 
-        </div>
+                    console.error(
+                        "Quick Actions elements not found."
+                    );
 
-        <!-- ================= REPORTS ================= -->
+                    return;
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/reports.html'">
+                }
 
-            <div class="card-top">
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-file-lines"></i>
-                </div>
+                /* ==========================
+                   OPEN MENU
+                   ========================== */
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
+                menuButton.addEventListener(
+                    "click",
+                    function () {
 
-            </div>
+                        quickMenu.classList.add(
+                            "show"
+                        );
 
-            <div class="card-body">
-                <h3>Reports</h3>
-                <p>Teaching Reports</p>
-            </div>
+                        quickMenu.setAttribute(
+                            "aria-hidden",
+                            "false"
+                        );
 
-        </div>
+                    }
+                );
 
-        <!-- ================= ANNOUNCEMENT ================= -->
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/add-announcement.html'">
+                /* ==========================
+                   CLOSE MENU
+                   ========================== */
 
-            <div class="card-top">
+                closeButton.addEventListener(
+                    "click",
+                    function () {
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-bullhorn"></i>
-                </div>
+                        quickMenu.classList.remove(
+                            "show"
+                        );
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
+                        quickMenu.setAttribute(
+                            "aria-hidden",
+                            "true"
+                        );
 
-            </div>
+                    }
+                );
 
-            <div class="card-body">
-                <h3>Announcement</h3>
-                <p>Create Announcement</p>
-            </div>
 
-        </div>
+                /* ==========================
+                   ESCAPE TO CLOSE
+                   ========================== */
 
-        <!-- ================= MARKS ================= -->
+                document.addEventListener(
+                    "keydown",
+                    function (event) {
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/admin-marks.html'">
+                        if (
+                            event.key === "Escape"
+                        ) {
 
-            <div class="card-top">
+                            quickMenu.classList.remove(
+                                "show"
+                            );
 
-                <div class="card-icon">
-                    <i class="fa-solid fa-square-poll-vertical"></i>
-                </div>
+                            quickMenu.setAttribute(
+                                "aria-hidden",
+                                "true"
+                            );
 
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
+                        }
 
-            </div>
+                    }
+                );
 
-            <div class="card-body">
-                <h3>Marks</h3>
-                <p>Manage Student Marks</p>
-            </div>
+            }
+        );
 
-        </div>
+    </script>
 
-        <!-- ================= PROFILE ================= -->
 
-        <div class="card quick-card"
-            onclick="window.location.href='pages/profile.html'">
-
-            <div class="card-top">
-
-                <div class="card-icon">
-                    <i class="fa-solid fa-user-shield"></i>
-                </div>
-
-                <div class="card-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-            </div>
-
-            <div class="card-body">
-                <h3>Profile</h3>
-                <p>Manage Admin Profile</p>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<!-- ================= PENDING VOLUNTEERS ================= -->
-
-<section class="table-section">
-
-    <h2>
-
-        <i class="fa-solid fa-user-clock"></i>
-
-        Pending Volunteers
-
-    </h2>
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>Name</th>
-                    <th>Mobile</th>
-                    <th>Email</th>
-                    <th>Status</th>
-                    <th>Action</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody id="pendingTable">
-
-                <!-- Dynamic Data -->
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</section>
-
-<!-- ================= UNAVAILABLE VOLUNTEERS ================= -->
-
-<section class="table-section">
-
-    <h2>
-
-        ⚠️ Unavailable Volunteer Requests
-
-    </h2>
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>Volunteer</th>
-                    <th>Camp</th>
-                    <th>Group</th>
-                    <th>Reason</th>
-                    <th>Replacement</th>
-                    <th>Action</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody id="unavailableTable">
-
-                <tr>
-
-                    <td colspan="6" style="text-align:center">
-
-                        No Requests
-
-                    </td>
-
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</section>
-
-<!-- ================= RECENT REPORTS ================= -->
-
-<section class="table-section">
-
-    <h2>
-
-        <i class="fa-solid fa-file-lines"></i>
-
-        Recent Reports
-
-    </h2>
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>Volunteer</th>
-                    <th>Group</th>
-                    <th>Date</th>
-                    <th>Status</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody id="recentReports">
-
-                <tr>
-
-                    <td colspan="4" style="text-align:center">
-
-                        No Reports Available
-
-                    </td>
-
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</section>
-
-<!-- ================= JAVASCRIPT ================= -->
-
-<script src="js/config.js" defer></script>
-
-<script src="js/admin-dashboard.js" defer></script>
 </body>
 
 </html>

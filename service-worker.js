@@ -1,46 +1,9 @@
 // ==========================================
 // SSF SERVICE WORKER
-// Optimized Version
+// Stable PWA Version
 // ==========================================
 
-const CACHE_NAME = "ssf-cache-v5";
-
-// Only files required for app startup
-const STATIC_FILES = [
-
-    "./",
-
-    "./index.html",
-
-    "./admin-dashboard.html",
-
-    "./volunteer-dashboard.html",
-
-    "./manifest.webmanifest",
-
-    "./assets/logo.webp",
-
-    "./css/style.css",
-
-    "./css/login.css",
-
-    "./css/responsive.css",
-
-    "./css/admin-dashboard.css",
-
-    "./css/volunteer-dashboard.css",
-
-    "./js/config.js",
-
-    "./js/auth.js",
-
-    "./js/login.js",
-
-    "./js/admin-dashboard.js",
-
-    "./js/volunteer-dashboard.js"
-
-];
+const CACHE_NAME = "ssf-cache-v6";
 
 // ==========================================
 // INSTALL
@@ -48,17 +11,17 @@ const STATIC_FILES = [
 
 self.addEventListener("install", event => {
 
+    console.log("SSF Service Worker: Installing");
+
+    // Activate new worker immediately
     self.skipWaiting();
 
     event.waitUntil(
-
         caches.open(CACHE_NAME)
-
-            .then(cache => cache.addAll(STATIC_FILES))
-
     );
 
 });
+
 
 // ==========================================
 // ACTIVATE
@@ -66,15 +29,22 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
 
+    console.log("SSF Service Worker: Activated");
+
     event.waitUntil(
 
-        caches.keys().then(keys =>
+        caches.keys().then(keys => {
 
-            Promise.all(
+            return Promise.all(
 
                 keys.map(key => {
 
                     if (key !== CACHE_NAME) {
+
+                        console.log(
+                            "Deleting old cache:",
+                            key
+                        );
 
                         return caches.delete(key);
 
@@ -82,9 +52,9 @@ self.addEventListener("activate", event => {
 
                 })
 
-            )
+            );
 
-        )
+        })
 
     );
 
@@ -92,32 +62,37 @@ self.addEventListener("activate", event => {
 
 });
 
+
 // ==========================================
 // FETCH
 // ==========================================
 
 self.addEventListener("fetch", event => {
 
-    if (event.request.method !== "GET") return;
+    // Only GET requests
+    if (event.request.method !== "GET") {
+        return;
+    }
 
     const url = new URL(event.request.url);
 
     // Never cache API requests
-    if (
-
-        url.pathname.startsWith("/api")
-
-    ) {
-
+    if (url.pathname.startsWith("/api")) {
         return;
-
     }
 
-    // Network First for HTML
+    // Only handle same-origin requests
+    if (url.origin !== self.location.origin) {
+        return;
+    }
+
+
+    // ======================================
+    // HTML → NETWORK FIRST
+    // ======================================
+
     if (
-
         event.request.destination === "document"
-
     ) {
 
         event.respondWith(
@@ -126,31 +101,17 @@ self.addEventListener("fetch", event => {
 
                 .then(response => {
 
-                    const clone = response.clone();
-
-                    caches.open(CACHE_NAME)
-
-                        .then(cache => {
-
-                            cache.put(
-
-                                event.request,
-
-                                clone
-
-                            );
-
-                        });
-
                     return response;
 
                 })
 
-                .catch(() =>
+                .catch(() => {
 
-                    caches.match(event.request)
+                    return caches.match(
+                        event.request
+                    );
 
-                )
+                })
 
         );
 
@@ -158,52 +119,47 @@ self.addEventListener("fetch", event => {
 
     }
 
-    // Cache First for CSS / JS / Images / Fonts
+
+    // ======================================
+    // CSS / JS / IMAGES
+    // NETWORK FIRST
+    // ======================================
+
     event.respondWith(
 
-        caches.match(event.request)
+        fetch(event.request)
 
-            .then(cacheResponse => {
+            .then(response => {
 
-                if (cacheResponse) {
+                if (
+                    response &&
+                    response.ok
+                ) {
 
-                    return cacheResponse;
+                    const clone =
+                        response.clone();
+
+                    caches.open(CACHE_NAME)
+                        .then(cache => {
+
+                            cache.put(
+                                event.request,
+                                clone
+                            );
+
+                        });
 
                 }
 
-                return fetch(event.request)
+                return response;
 
-                    .then(networkResponse => {
+            })
 
-                        if (
+            .catch(() => {
 
-                            networkResponse.ok
-
-                        ) {
-
-                            const clone =
-
-                                networkResponse.clone();
-
-                            caches.open(CACHE_NAME)
-
-                                .then(cache => {
-
-                                    cache.put(
-
-                                        event.request,
-
-                                        clone
-
-                                    );
-
-                                });
-
-                        }
-
-                        return networkResponse;
-
-                    });
+                return caches.match(
+                    event.request
+                );
 
             })
 
@@ -211,72 +167,85 @@ self.addEventListener("fetch", event => {
 
 });
 
+
 // ==========================================
 // PUSH NOTIFICATION
 // ==========================================
 
-self.addEventListener("push", event => {
+self.addEventListener(
+    "push",
+    event => {
 
-    let data = {};
+        let data = {};
 
-    if (event.data) {
+        try {
 
-        data = event.data.json();
+            if (event.data) {
 
-    }
-
-    event.waitUntil(
-
-        self.registration.showNotification(
-
-            data.title || "SSF Notification",
-
-            {
-
-                body:
-
-                    data.body ||
-
-                    "New notification",
-
-                icon:
-
-                    "./assets/logo.webp",
-
-                badge:
-
-                    "./assets/logo.webp",
-
-                vibrate:
-
-                    [200,100,200],
-
-                data:{
-
-                    url:
-
-                        data.data?.url ||
-
-                        "./volunteer-dashboard.html"
-
-                }
+                data =
+                    event.data.json();
 
             }
 
-        )
+        }
 
-    );
+        catch (error) {
 
-});
+            console.error(
+                "Push data error:",
+                error
+            );
+
+        }
+
+
+        event.waitUntil(
+
+            self.registration.showNotification(
+
+                data.title ||
+                "SSF Notification",
+
+                {
+
+                    body:
+                        data.body ||
+                        "New notification",
+
+                    icon:
+                        "./assets/logo.webp",
+
+                    badge:
+                        "./assets/logo.webp",
+
+                    vibrate:
+                        [200, 100, 200],
+
+                    data: {
+
+                        url:
+                            data.data?.url ||
+                            "./volunteer-dashboard.html"
+
+                    }
+
+                }
+
+            )
+
+        );
+
+    }
+
+);
+
 
 // ==========================================
 // NOTIFICATION CLICK
 // ==========================================
 
 self.addEventListener(
-
     "notificationclick",
-
     event => {
 
         event.notification.close();
@@ -292,5 +261,4 @@ self.addEventListener(
         );
 
     }
-
 );
